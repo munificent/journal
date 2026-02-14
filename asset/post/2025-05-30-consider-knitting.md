@@ -33,7 +33,7 @@ nerdily argued one.
 <figure>
   <img class="framed" src="/image/2025/05/frog-and-toad.jpg" height="537.75">
   <figcaption>Frog and Toad, from
-    <a href="https://www.frogandcast.com/frog-and-toad-home">this delighful
+    <a href="https://www.frogandcast.com/frog-and-toad-home">this delightful
     pattern</a>. I made these as Christmas presents for my daughters.
   </figcaption>
 </figure>
@@ -232,7 +232,7 @@ shadow puppet of a sewing machine. Your initial experience will be frustrating.
 But you can push through that in an hour or so. In a day, you can learn a basic
 way to cast stitches onto the needles, make knit and purl stitches, and then
 cast off to finish the work. With just those, you can make scarves and
-dishclothes. You are a knitter.
+dishcloths. You are a knitter.
 
 <figure>
   <img class="framed" src="/image/2025/05/toad-trunks.jpg" height="504.5">

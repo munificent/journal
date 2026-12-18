@@ -204,17 +204,17 @@ languages. Let&rsquo;s see:</p>
 <span class="c">// Later...</span>
 <span class="t">Base</span><span class="o">*</span> <span class="i">obj</span> <span class="o">=</span> <span class="k">new</span> <span class="t">Derived</span><span class="p">();</span>
 <span class="i">method</span><span class="p">(</span><span class="i">obj</span><span class="p">);</span></pre>
-<p>Does this also print <code>"Derived!"</code>? Alas, no. With function arguments, the
+<p>Does this also print <code>&quot;Derived!&quot;</code>? Alas, no. With function arguments, the
 overloaded function is chosen at <em>compile</em> time. Since the compiler only knows
 that <code>obj</code> is of type <code>Base*</code>, it binds the call to the version of
 <code>overloaded()</code> that expects that. At runtime, the actual class of the object
 that <code>obj</code> points to is ignored.</p>
 <h3 id="the-receiver-argument"><a href="#the-receiver-argument">The receiver argument<span class="anchor">#the-receiver-argument</span></a></h3>
-<p>When we see a chunk of code like <code>collection.add("item")</code>, we tend to think of
-<code>collection</code> and <code>"item"</code> as being fundamentally different from each other. But
+<p>When we see a chunk of code like <code>collection.add(&quot;item&quot;)</code>, we tend to think of
+<code>collection</code> and <code>&quot;item&quot;</code> as being fundamentally different from each other. But
 really, they&rsquo;re just two arguments being passed to <code>add()</code>. It&rsquo;s just that one
 happens to appear to the left of the method name. It could just as easily be
-<code>add(collection, "item")</code> (which is exactly how it would be in C or Lisp more or
+<code>add(collection, &quot;item&quot;)</code> (which is exactly how it would be in C or Lisp more or
 less).</p>
 <p>From that perspective, single dispatch seems weird. You&rsquo;ve got this special
 behavior that only applies to the first argument passed to every method
@@ -232,7 +232,7 @@ and you wrote this:</p>
 <span class="t">Base</span><span class="o">*</span> <span class="i">a</span> <span class="o">=</span> <span class="k">new</span> <span class="t">Derived</span><span class="p">();</span>
 <span class="t">Base</span><span class="o">*</span> <span class="i">b</span> <span class="o">=</span> <span class="k">new</span> <span class="t">Derived</span><span class="p">();</span>
 <span class="i">method</span><span class="p">(</span><span class="i">a</span><span class="p">,</span> <span class="i">b</span><span class="p">);</span></pre>
-<p>When you ran it, it would print <code>"derived derived"</code> even though the <em>static</em>
+<p>When you ran it, it would print <code>&quot;derived derived&quot;</code> even though the <em>static</em>
 types of <code>a</code> and <code>b</code> are just <code>Base*</code>.</p>
 <h3 id="whats-the-problem-2"><a href="#whats-the-problem">What&rsquo;s the problem?<span class="anchor">#whats-the-problem</span></a></h3>
 <p>I&rsquo;ll give a stronger sales pitch for multiple dispatch later, but I hope you can
@@ -305,8 +305,8 @@ strongly affected by the call. So the above in Magpie would be:</p>
 <p>Semantically, it&rsquo;s pure multiple dispatch. <em>Syntactically</em>, you can specify that
 an argument appears to the left of the method, to the right, or both. A getter,
 like <code>addressBook</code> in <code>planner addressBook</code> is just a method with one argument
-that appears to the left. A method call like <code>add</code> in <code>phoneNumbers add("867-5309")</code> has arguments on both sides. And a straight function call like
-<code>print("hi")</code> just has an argument to the right.</p>
+that appears to the left. A method call like <code>add</code> in <code>phoneNumbers add(&quot;867-5309&quot;)</code> has arguments on both sides. And a straight function call like
+<code>print(&quot;hi&quot;)</code> just has an argument to the right.</p>
 <p>I&rsquo;m still poking at the syntax, but so far I really like it. You get flexibility
 over how your code reads but the uniform semantics of multiple dispatch.</p>
 <h2 id="the-sales-pitch"><a href="#the-sales-pitch">The sales pitch<span class="anchor">#the-sales-pitch</span></a></h2>
@@ -398,7 +398,7 @@ itself</em>&mdash;its <a href="http://www.ifi.uzh.ch/richter/Classes/oose2/05_Me
 <p>That means for every class, (say <code>Int</code>) there&rsquo;s a corresponding metaclass
 (<code>IntMetaclass</code>). When you call a method on an int, like <code>123.sqrt()</code>, the
 runtime finds that method on the <code>Int</code> class. When you call a method on <code>Int</code>
-itself, like <code>Int.parse("123")</code>, it finds that on the <em>meta</em>class.</p>
+itself, like <code>Int.parse(&quot;123&quot;)</code>, it finds that on the <em>meta</em>class.</p>
 <p>Classes are first class in Magpie too, so it worked that way for a while. That
 meant making a pair of classes for each class and <a href="http://en.wikipedia.org/wiki/File:Smalltalk_80_metaclasses.svg">a fairly confusing metaclass
 hierarchy</a>. With multimethods, that all <a href="https://github.com/munificent/magpie/commit/424b2724af47fffc426c1e432c8fae051ce3a0d1#L6L18">just goes away</a>.

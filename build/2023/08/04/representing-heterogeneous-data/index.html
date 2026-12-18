@@ -131,7 +131,8 @@ you&rsquo;ve lost the ability to distinguish ones that can be absent from ones
 that really shouldn&rsquo;t be.</p>
 <p>This is why many newer statically typed languages either don&rsquo;t support
 null at all (Rust and most other statically typed functional languages) or
-support <a href="https://en.wikipedia.org/wiki/Nullable_type">non-nullable types</a> (Dart, Kotlin, and TypeScript).</p></li>
+support <a href="https://en.wikipedia.org/wiki/Nullable_type">non-nullable types</a> (Dart, Kotlin, and TypeScript).</p>
+</li>
 <li>
 <p><strong>Variant types.</strong> A &ldquo;variant&rdquo; type is a type that can hold a value of one
 of multiple different types. You can think of nullable references as a
@@ -156,7 +157,8 @@ data. But the language also stores a <em>tag</em> in there so that it knows at
 runtime which piece of data you have. (This is why they&rsquo;re also called
 &ldquo;tagged unions&rdquo; or &ldquo;discriminated unions&rdquo;.)</p>
 <p>The language uses <a href="https://dart.dev/language/patterns#algebraic-data-types">pattern matching</a> to cleverly prevent you from
-accessing the data as the wrong type.</p></li>
+accessing the data as the wrong type.</p>
+</li>
 <li>
 <p><strong>Subtyping.</strong> The object-oriented dual to sum types is subtyping: either
 inheritance or interface implementation. In an object-oriented language, we

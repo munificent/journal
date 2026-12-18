@@ -217,11 +217,11 @@ patterns, you get destructuring automagically. If we take this value:</p>
 <pre class="highlight language-magpie"><span class="i">name</span><span class="p">:</span> <span class="s">&quot;Dan&quot;</span><span class="p">,</span> <span class="i">pals</span><span class="p">:</span> <span class="p">(</span><span class="s">&quot;Sam&quot;</span><span class="p">,</span> <span class="s">&quot;Ed&quot;</span><span class="p">)</span></pre>
 <p>And match it against this pattern:</p>
 <pre class="highlight language-magpie"><span class="i">name</span><span class="p">:</span> <span class="i">n</span><span class="p">,</span> <span class="i">pals</span><span class="p">:</span> <span class="p">(</span><span class="i">a</span><span class="p">,</span> <span class="i">b</span><span class="p">)</span></pre>
-<p>The match will succeed, and <code>n</code> will be <code>"Dan"</code>, <code>a</code> will be <code>"Sam"</code>, and <code>b</code>
-will be <code>"Ed"</code>.</p>
+<p>The match will succeed, and <code>n</code> will be <code>&quot;Dan&quot;</code>, <code>a</code> will be <code>&quot;Sam&quot;</code>, and <code>b</code>
+will be <code>&quot;Ed&quot;</code>.</p>
 <h2 id="now-what"><a href="#now-what">Now what?<span class="anchor">#now-what</span></a></h2>
 <p>Now we&rsquo;ve got these pattern things, where can we use them? It turns out, lots
-of places. We&rsquo;ll start with the most obvious one: <code>match</code> expressions&mdash;
+of places. We&rsquo;ll start with the most obvious one: <code>match</code> expressions—
 Magpie&rsquo;s souped-up version of <code>switch</code>. Our first example looks like this in
 Magpie:</p>
 <pre class="highlight language-magpie"><span class="k">match</span> <span class="i">i</span>

@@ -79,7 +79,7 @@ class ApostropheSyntax extends InlineSyntax {
       before = parser.charAt(parser.pos - 1);
     }
     var after = -1;
-    if (parser.pos < parser.source!.length - 1) {
+    if (parser.pos < parser.source.length - 1) {
       after = parser.charAt(parser.pos + 1);
     }
 
@@ -117,7 +117,7 @@ class ApostropheSyntax extends InlineSyntax {
     // tag.
 
     var afterNext = -1;
-    if (parser.pos < parser.source!.length - 2) {
+    if (parser.pos < parser.source.length - 2) {
       afterNext = parser.charAt(parser.pos + 2);
     }
 
@@ -146,7 +146,7 @@ class QuoteSyntax extends InlineSyntax {
       before = parser.charAt(parser.pos - 1);
     }
     var after = -1;
-    if (parser.pos < parser.source!.length - 1) {
+    if (parser.pos < parser.source.length - 1) {
       after = parser.charAt(parser.pos + 1);
     }
 
@@ -175,7 +175,7 @@ class QuoteSyntax extends InlineSyntax {
 
     // Handle HTML tags.
     var afterNext = -1;
-    if (parser.pos < parser.source!.length - 2) {
+    if (parser.pos < parser.source.length - 2) {
       afterNext = parser.charAt(parser.pos + 2);
     }
 

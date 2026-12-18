@@ -189,11 +189,14 @@ to built-in behavior? Can we swap out default language-provided behavior with
 our own logic without having to change the calling convention?</p>
 <p>Unfortunately, this is a case where the answer is &ldquo;no.&rdquo; In all of the dominant
 static OOP languages, calling <code>new</code> always returns an instance of a fixed class.
-There&rsquo;s no way to replace it with our own logic. We&rsquo;re stuck with factories.</p><div class="update"><p><em>Update 2021/10/16:</em> <a href="https://dart.dev">Dart</a>, which was
+There&rsquo;s no way to replace it with our own logic. We&rsquo;re stuck with factories.</p>
+<div class="update">
+<p><em>Update 2021/10/16:</em> <a href="https://dart.dev">Dart</a>, which was
 created a couple of years after I wrote this post allows you to define
 <a href="https://dart.dev/guides/language/language-tour#factory-constructors">
 &ldquo;factory&rdquo; constructors</a> that don&lsquo;t implicitly create a new
-instance of the containing class.</p></div>
+instance of the containing class.</p>
+</div>
 <h3 id="interfaces-and-classes"><a href="#interfaces-and-classes">Interfaces and classes<span class="anchor">#interfaces-and-classes</span></a></h3>
 <p>The other example is a messier problem. What does it mean to later replace
 references to a class with references to an interface? In C#, at the least

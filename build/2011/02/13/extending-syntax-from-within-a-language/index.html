@@ -103,7 +103,8 @@ core parser, which is written in Java, is an object-oriented version of a
 top-down operator precedence parser. That sounds intimidating, but it&rsquo;s actually
 the simplest parser technique I&rsquo;ve ever seen. I kind of wish everyone knew about
 them, but I&rsquo;m kind of glad no one does because it makes me feel like I have a
-secret weapon.</p><div class="update">
+secret weapon.</p>
+<div class="update">
 <p><em>Update 2021/10/23:</em> I have
 <a href="http://craftinginterpreters.com/compiling-expressions.html">
 a chapter</a> in my book <em><a href="http://craftinginterpreters.com/">
@@ -314,7 +315,7 @@ Magpie) handle this:</p>
 <p>It evaluates the <code>import</code> and parses and runs <code>repeat.mag</code>.</p>
 </li>
 <li>
-<p>It evaluates the <code>print("Beetlejuice " ~* 3)</code> line.</p>
+<p>It evaluates the <code>print(&quot;Beetlejuice &quot; ~* 3)</code> line.</p>
 </li>
 </ol>
 <p>Crap. It parses <em>all</em> of <code>summon-ghost.mag</code> before it has had a chance to

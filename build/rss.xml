@@ -6,8 +6,8 @@
     <atom:link href="http://journal.stuffwithstuff.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Programming, languages, compilers, games, etc.</description>
     <language>en-us</language>
-    <pubDate>Sat, 14 Feb 2026 20:01:14 GMT</pubDate>
-    <lastBuildDate>Sat, 14 Feb 2026 20:01:14 GMT</lastBuildDate>
+    <pubDate>Fri, 18 Dec 2026 18:04:21 GMT</pubDate>
+    <lastBuildDate>Fri, 18 Dec 2026 18:04:21 GMT</lastBuildDate>
 
 
     <item>
@@ -23,11 +23,13 @@ get it all down in Markdown before it dissolves back into chaos.&lt;/p&gt;
 &lt;p&gt;Like a lot of people these days, I am losing a lot of sleep over &lt;span
 name=&quot;generative&quot;&gt;LLMs&lt;/span&gt; and generative AI. I mean that literally. I&amp;rsquo;ve had
 nights where I tossed and turned worrying about whether AI is going to destroy a
-career I love or wreck modern society until the sun comes up.&lt;/p&gt;&lt;aside name=&quot;generative&quot;&gt;
+career I love or wreck modern society until the sun comes up.&lt;/p&gt;
+&lt;aside name=&quot;generative&quot;&gt;
 &lt;p&gt;For brevity&amp;rsquo;s sake, I&amp;rsquo;ll use &amp;ldquo;AI&amp;rdquo; here mostly to mean &amp;ldquo;generative AI&amp;rdquo;. The stuff
 that LLMs and products like ChatGPT do. I think it&amp;rsquo;s useful to distinguish that
 from other uses of machine learning like categorization and labeling. But here,
-all I care about is the generative stuff.&lt;/p&gt;&lt;/aside&gt;
+all I care about is the generative stuff.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;I keep hoping I&amp;rsquo;ll sort it out in my head enough to reach some inner peace. I&amp;rsquo;m
 not saying I will literally figure it out, like, for &lt;em&gt;the world&lt;/em&gt;. But I keep
 hoping I can at least figure out my own relationship with AI.&lt;/p&gt;
@@ -39,16 +41,20 @@ writing, so here I am.&lt;/p&gt;
 &lt;p&gt;Anyway. Generative AI is about using machine learning to produce digital things.
 For AI to be a &lt;span name=&quot;net&quot;&gt;net good&lt;/span&gt; for the world, at the very
 least, the things it produces must have value. But what does it mean for a thing
-to have &amp;ldquo;value&amp;rdquo;?&lt;/p&gt;&lt;aside name=&quot;net&quot; class=&quot;bottom&quot;&gt;
+to have &amp;ldquo;value&amp;rdquo;?&lt;/p&gt;
+&lt;aside name=&quot;net&quot; class=&quot;bottom&quot;&gt;
 &lt;p&gt;I say &amp;ldquo;at the very least&amp;rdquo; here because even if AI produces valuable things, it
 can still be a &lt;em&gt;net&lt;/em&gt; bad. Societal effects and other externalities matter! But I
-haven&amp;rsquo;t untangled any of that stuff in my head yet, so I&amp;rsquo;ll ignore that here.&lt;/p&gt;&lt;/aside&gt;
+haven&amp;rsquo;t untangled any of that stuff in my head yet, so I&amp;rsquo;ll ignore that here.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;h2 id=&quot;utility&quot;&gt;&lt;a href=&quot;#utility&quot;&gt;Utility&lt;span class=&quot;anchor&quot;&gt;#utility&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;The obvious answer is that a thing has value if it&amp;rsquo;s useful. If it solves some
 material problem in the world or at least creates some joy, that&amp;rsquo;s value. In
-the UX world, they call this &lt;span name=&quot;utility&quot;&gt;&amp;ldquo;utility&amp;rdquo;&lt;/span&gt;: the thing a thing actually does.&lt;/p&gt;&lt;aside name=&quot;utility&quot;&gt;
+the UX world, they call this &lt;span name=&quot;utility&quot;&gt;&amp;ldquo;utility&amp;rdquo;&lt;/span&gt;: the thing a thing actually does.&lt;/p&gt;
+&lt;aside name=&quot;utility&quot;&gt;
 &lt;p&gt;In UX, &amp;ldquo;utility&amp;rdquo; is used to distinguish from &amp;ldquo;usability&amp;rdquo;&amp;mdash;how &lt;em&gt;easy&lt;/em&gt; it is to
-do the thing.&lt;/p&gt;&lt;/aside&gt;
+do the thing.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;An apple has utility. You can eat it and it will give you some calories, some
 hydration, a little fiber. If it&amp;rsquo;s not an oxymoronically named Red Delicious, it
 might even bring you some delight. Material objects have a natural sort of
@@ -58,11 +64,13 @@ online to learn some of the math and algorithms behind digital signal
 processing. That information is useful. Before I read those articles, I couldn&amp;rsquo;t
 program an &lt;a href=&quot;https://en.wikipedia.org/wiki/Frequency_modulation_synthesis&quot;&gt;FM synth&lt;/a&gt;. Now I can. That utility is just as real whether I got
 it from reading a classic article written by Julius O. Smith III, or from asking
-&lt;span name=&quot;correct&quot;&gt;ChatGPT&lt;/span&gt;.&lt;/p&gt;&lt;aside name=&quot;correct&quot;&gt;
+&lt;span name=&quot;correct&quot;&gt;ChatGPT&lt;/span&gt;.&lt;/p&gt;
+&lt;aside name=&quot;correct&quot;&gt;
 &lt;p&gt;There is a whole separate question about whether generative AI even &lt;em&gt;can&lt;/em&gt;
 reliably produce good information. For this article, I&amp;rsquo;m presuming a
 &lt;a href=&quot;https://en.wikipedia.org/wiki/Straw_man#Steelmanning&quot;&gt;steelman&lt;/a&gt; AI. Presume that we have the best version of generative AI that
-does do what it&amp;rsquo;s supposed to. Even then, how should we think about using it?&lt;/p&gt;&lt;/aside&gt;
+does do what it&amp;rsquo;s supposed to. Even then, how should we think about using it?&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;In both the physical and digital worlds, utility really does matter. One
 possible anthropological definition of &amp;ldquo;technology&amp;rdquo; is &lt;em&gt;anything&lt;/em&gt; that enables
 humans to more efficiently generate utility. It&amp;rsquo;s central to human progress.&lt;/p&gt;
@@ -121,8 +129,10 @@ software engineer salary, that number of hours would buy an extremely nice
 scarf. Maybe not &lt;a href=&quot;https://nimble-needles.com/wool-and-tools/vicuna-wool-knitting-with-the-most-expensive-fiber-in-the-world/&quot;&gt;vicuña&lt;/a&gt;, but at least cashmere. Had I dropped a few hundred
 bucks on a scarf, would it have more value? Realistically, it would be a better
 scarf. Softer material, finer stitches. Certainly more &lt;span
-name=&quot;fashion&quot;&gt;fashionable&lt;/span&gt;.&lt;/p&gt;&lt;aside name=&quot;fashion&quot;&gt;
-&lt;p&gt;Fashion is social signalling. Social signals have utility and value too.&lt;/p&gt;&lt;/aside&gt;
+name=&quot;fashion&quot;&gt;fashionable&lt;/span&gt;.&lt;/p&gt;
+&lt;aside name=&quot;fashion&quot;&gt;
+&lt;p&gt;Fashion is social signalling. Social signals have utility and value too.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;You and I know the answer is &amp;ldquo;no&amp;rdquo;. As any parent who lovingly clips their kid&amp;rsquo;s
 objectively terrible art to the fridge knows, the value of a made thing is not
 entirely based on its merits. That scarf has value not because it&amp;rsquo;s a great
@@ -151,20 +161,24 @@ to use some of your time making a thing for someone, &lt;em&gt;you don&amp;rsquo
 back&lt;/em&gt;. It is spent.&lt;/p&gt;
 &lt;p&gt;&lt;span name=&quot;matter&quot;&gt;Choosing&lt;/span&gt; to spend a fraction of our most precious
 resource for someone else is the strongest signal we can send that that person
-matters to us.&lt;/p&gt;&lt;aside name=&quot;matter&quot; class=&quot;bottom&quot;&gt;
+matters to us.&lt;/p&gt;
+&lt;aside name=&quot;matter&quot; class=&quot;bottom&quot;&gt;
 &lt;p&gt;If we want to put our philospher hat on and play &lt;a href=&quot;https://en.wikipedia.org/wiki/Five_whys&quot;&gt;five whys&lt;/a&gt;, we might wonder
 &lt;em&gt;why&lt;/em&gt; someone spending time on us is a thing we value. Why does someone burning
 their life&amp;rsquo;s candle warm our heart?&lt;/p&gt;
 &lt;p&gt;I believe it&amp;rsquo;s because we&amp;rsquo;ve evolved to be a social species and we&amp;rsquo;re hard-wired
-to feel good when we think the tribe wants and values us.&lt;/p&gt;&lt;/aside&gt;
+to feel good when we think the tribe wants and values us.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;I&amp;rsquo;m in my late 40s. I hope I still have a lot of living left to do, but the odds
 are very good that I&amp;rsquo;m past the mid-point of my lifespan. An increasing fraction
 of conversations with my friends revolve around our various medical
 tribulations. I can feel the finiteness of life in my &lt;span
 name=&quot;bone&quot;&gt;bones&lt;/span&gt;, quite literally. When I think about what I want to do
 with my remaining allotment of life, the answer that resonates is taking care of
-and making things for the people I love.&lt;/p&gt;&lt;aside name=&quot;bone&quot;&gt;
-&lt;p&gt;Post-traumatic osteoarthritis sucks.&lt;/p&gt;&lt;/aside&gt;
+and making things for the people I love.&lt;/p&gt;
+&lt;aside name=&quot;bone&quot;&gt;
+&lt;p&gt;Post-traumatic osteoarthritis sucks.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;h2 id=&quot;generating-meaning&quot;&gt;&lt;a href=&quot;#generating-meaning&quot;&gt;Generating meaning&lt;span class=&quot;anchor&quot;&gt;#generating-meaning&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;Generative AI, when wielded deftly, can be an amazing tool for creating things
 with utility faster and more easily than you ever could before. But it can&amp;rsquo;t
@@ -189,17 +203,21 @@ be an objectively better screenplay for a better movie. But &lt;em&gt;because&lt
 screenplay in a tenth of the time thanks to ChatGPT&amp;rsquo;s help, it would hold only a
 tenth of the meaning for my brother. If my hypothesis that meaning comes from
 time sacrifice is true, then by making us more productive, AI eliminates
-meaning.&lt;/p&gt;&lt;aside name=&quot;stranger&quot;&gt;
+meaning.&lt;/p&gt;
+&lt;aside name=&quot;stranger&quot;&gt;
 &lt;p&gt;I mean, if ChatGPT is &lt;a href=&quot;https://www.reddit.com/r/StrangerThings/comments/1qas2q6/the_duffers_were_seen_opening_3_chatgpt_tabs/&quot;&gt;good enough for the Duffer brothers&lt;/a&gt;&amp;mdash;another
-great pair of filmaking bros&amp;mdash;who am I to judge?&lt;/p&gt;&lt;/aside&gt;
+great pair of filmaking bros&amp;mdash;who am I to judge?&lt;/p&gt;
+&lt;/aside&gt;
 &lt;h2 id=&quot;both-kinds-of-value&quot;&gt;&lt;a href=&quot;#both-kinds-of-value&quot;&gt;Both kinds of value&lt;span class=&quot;anchor&quot;&gt;#both-kinds-of-value&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;Most objects, digital or material, have a mixture of both kinds of meaning. My
 favorite &lt;span name=&quot;rice&quot;&gt;gifts&lt;/span&gt; to give or receive are those rare ones
-that are both thoughtful &lt;em&gt;and&lt;/em&gt; useful.&lt;/p&gt;&lt;aside name=&quot;rice&quot;&gt;
+that are both thoughtful &lt;em&gt;and&lt;/em&gt; useful.&lt;/p&gt;
+&lt;aside name=&quot;rice&quot;&gt;
 &lt;p&gt;Many years ago, I had a friend over for dinner. The next time I saw him, he
 handed me a rice cooker. It wasn&amp;rsquo;t a particularly expensive one or anything, but
 he saw the direction my cooking hobby was going and knew I would get a lot of
-use out of it. We&amp;rsquo;ve used that thing a hundred times since.&lt;/p&gt;&lt;/aside&gt;
+use out of it. We&amp;rsquo;ve used that thing a hundred times since.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;An object carries with it the weight of time that was put into making it and has
 a certain heft from what you can do with it. I think of AI as a tool that can
 transmute that former kind of value into the latter. It drains some of the
@@ -248,7 +266,8 @@ whole&amp;mdash;then you don&amp;rsquo;t want to suck out any of its meaning.&lt
 &lt;p&gt;I listen to a lot of electronic music while I work. In some sense, it is
 &lt;span name=&quot;furniture&quot;&gt;&amp;ldquo;utility music&amp;rdquo;&lt;/span&gt;. I just want a vibe to help me
 tune out the world and focus. I can&amp;rsquo;t even handle lyrics while I&amp;rsquo;m programming or
-writing.&lt;/p&gt;&lt;aside name=&quot;furniture&quot;&gt;
+writing.&lt;/p&gt;
+&lt;aside name=&quot;furniture&quot;&gt;
 &lt;p&gt;Erik Satie, the OG of ambient, described his compositions as &lt;a href=&quot;https://en.wikipedia.org/wiki/Furniture_music&quot;&gt;&amp;ldquo;furniture
 music&amp;rdquo;&lt;/a&gt;. He described it in explicitly utilitarian terms:&lt;/p&gt;
 &lt;blockquote&gt;
@@ -259,7 +278,8 @@ them the trouble of paying attention to their own banal remarks. And at the
 same time it would neutralize the street noises which so indiscreetly enter
 into the play of conversation. To make such music would be to respond to a
 need.&lt;/p&gt;
-&lt;/blockquote&gt;&lt;/aside&gt;
+&lt;/blockquote&gt;
+&lt;/aside&gt;
 &lt;p&gt;I have to admit that the genres I listen to are the ones most amenable to being
 automatically generated by machines. I literally do listen to &lt;a href=&quot;https://www.youtube.com/watch?v=RsW4z57yqis&quot;&gt;generative
 ambient&lt;/a&gt; which has been a little corner of the music world since well before
@@ -416,7 +436,8 @@ Reason: tried: &amp;#39;&amp;#47;Users&amp;#47;...&amp;#47;Build&amp;#47;Product
 Versions&amp;#47;A&amp;#47;SDL3&amp;#39; (no such file)&lt;/pre&gt;
 &lt;p&gt;In the target settings, I again added the framework (but this time
 &lt;code&gt;SDL3.framework&lt;/code&gt; not &lt;code&gt;SDL3.xcframework&lt;/code&gt; to &amp;ldquo;Embed frameworks&amp;rdquo;). For reasons
-that are entirely unclear to me, that worked. I hit Command-R and&amp;hellip;&lt;/p&gt;&lt;figure&gt;
+that are entirely unclear to me, that worked. I hit Command-R and&amp;hellip;&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/07/hello.gif&quot;&gt;
 &lt;figcaption&gt;Hallelujah.&lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -516,7 +537,8 @@ code for a living. As a straight male who grew up in a time where knitting was
 very strongly female coded, it for the most part &lt;span
 name=&quot;stitch&quot;&gt;never&lt;/span&gt; occurred to me that knitting was a thing I could do
 and might enjoy. Regardless of your demographic categories and background, it&amp;rsquo;s
-possible that you have also not really considered knitting.&lt;/p&gt;&lt;aside name=&quot;stitch&quot;&gt;
+possible that you have also not really considered knitting.&lt;/p&gt;
+&lt;aside name=&quot;stitch&quot;&gt;
 &lt;p&gt;In retrospect, this is pretty dumb. I &lt;em&gt;did&lt;/em&gt; learn to cross-stitch when I was a
 kid and spent many hours doing that. I was mostly raised by my mom, so I
 learned a lot of crafty stuff.&lt;/p&gt;
@@ -524,11 +546,13 @@ learned a lot of crafty stuff.&lt;/p&gt;
 combination of her being a mean old lady and me being left-handed made that not
 really work out.&lt;/p&gt;
 &lt;p&gt;I made a friend in my twenties who was and is an avid knitter. I certainly
-admired her skills, but didn&amp;rsquo;t think to ask her to teach me.&lt;/p&gt;&lt;/aside&gt;
+admired her skills, but didn&amp;rsquo;t think to ask her to teach me.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;This article exists to get you to do so. Specifically, I&amp;rsquo;ll try to convince you,
 one software person to another, why it might be a good fit for your life and
 brain. This is a pitch for knitting, but&amp;mdash;for better or worse&amp;mdash;an extremely
-nerdily argued one.&lt;/p&gt;&lt;figure&gt;
+nerdily argued one.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/frog-and-toad.jpg&quot; height=&quot;537.75&quot;&gt;
 &lt;figcaption&gt;Frog and Toad, from
 &lt;a href=&quot;https://www.frogandcast.com/frog-and-toad-home&quot;&gt;this delightful
@@ -560,14 +584,17 @@ something.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;My youngest daughter had just picked up knitting, and she taught me. At first it
 was frustrating and annoying. But once I had the basics down, it was like a a
 deep sigh felt in my hands. Knitting is &lt;em&gt;so&lt;/em&gt; touch-centered. Skilled knitters
-can knit without looking at their hands at all&amp;mdash;touch alone is sufficient.&lt;/p&gt;&lt;figure name=&quot;scarf&quot;&gt;
+can knit without looking at their hands at all&amp;mdash;touch alone is sufficient.&lt;/p&gt;
+&lt;figure name=&quot;scarf&quot;&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/scarf.jpg&quot; height=&quot;506&quot;&gt;
 &lt;figcaption&gt;Starting to work on a &lt;a href=&quot;https://www.purlsoho.com/create/2020/02/07/slanting-stripes-scarf/&quot;&gt;slanting stripes scarf&lt;/a&gt; for myself.&lt;/figcaption&gt;
-&lt;/figure&gt;&lt;aside name=&quot;scarf&quot;&gt;
+&lt;/figure&gt;
+&lt;aside name=&quot;scarf&quot;&gt;
 &lt;p&gt;I wish you could reach into this photo and feel how unbelievably soft and
 squishy this scarf is. Wearing it feels like giving myself a warm gentle hug.&lt;/p&gt;
 &lt;p&gt;If I ever become a billionaire, I&amp;rsquo;m going to build an indoor swimming pool and
-fill it with Malabrigo Rios yarn.&lt;/p&gt;&lt;/aside&gt;
+fill it with Malabrigo Rios yarn.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;There are so many different kinds of yarn to work with and they all feel
 different. Cotton is tough and firm, like twine. Wool is soft and springy,
 forgiving as you pull stitches open to work them. Superwash wool is smooth and
@@ -576,7 +603,8 @@ that makes the resulting fabric feel solid and whole. Thin fingering weight yarn
 wraps tightly around your finger like a reminder knot. Working it is like
 performing delicate surgery. Squishy chunky wool spreads your fingers wide and
 works so quickly it&amp;rsquo;s like fabric is spooling out of your hands on its own
-accord.&lt;/p&gt;&lt;figure&gt;
+accord.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/megan-hat.jpg&quot; height=&quot;504.5&quot;&gt;
 &lt;figcaption&gt;The wool for this hat is a mixture of alpaca and sheep&#39;s wool. It&#39;s soft, fuzzy, and just the tiniest bit scratchy.&lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -584,13 +612,16 @@ accord.&lt;/p&gt;&lt;figure&gt;
 clack. Less worrisome to use because stitches don&amp;rsquo;t slide off as easily, but
 harder work to push against the friction. Polished stainless steel where the
 stitches fly off the needles&amp;mdash;good when you are done with those stitches but
-not so much otherwise.&lt;/p&gt;&lt;figure name=&quot;dpn&quot;&gt;
+not so much otherwise.&lt;/p&gt;
+&lt;figure name=&quot;dpn&quot;&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/frog-start.jpg&quot; height=&quot;485&quot;&gt;
 &lt;figcaption&gt;An inauspicious start for our friend Toad.&lt;/figcaption&gt;
-&lt;/figure&gt;&lt;aside name=&quot;dpn&quot;&gt;
+&lt;/figure&gt;
+&lt;aside name=&quot;dpn&quot;&gt;
 &lt;p&gt;I knitted Frog and Toad using lacquered wood size 2 double-pointed needles. It&amp;rsquo;s
 hard to get a sense of scale from this photo, but the needles are only six
-inches long. Like very fancy cocktail toothpicks.&lt;/p&gt;&lt;/aside&gt;
+inches long. Like very fancy cocktail toothpicks.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;Once you&amp;rsquo;ve worked a few thousand stitches into your muscle memory, you can
 watch your fingers form stitches almost of their own accord, hypnotically. Right
 needle opens the stitch and slides in. Left finger wraps the yarn around the
@@ -633,18 +664,21 @@ of yarn, and all sorts of styles and techniques to make them. Don&amp;rsquo;t li
 Fine, you don&amp;rsquo;t ever have to go through a &amp;ldquo;sock making phase&amp;rdquo; to graduate into
 what you really want to make. Find stranded colorwork too fiddly? There&amp;rsquo;s
 intarsia or just buy a ball of self-striping yarn and let the yarn change
-colors for you. Is a sweater too big of a commitment? You can make hats forever.&lt;/p&gt;&lt;figure name=&quot;hats&quot;&gt;
+colors for you. Is a sweater too big of a commitment? You can make hats forever.&lt;/p&gt;
+&lt;figure name=&quot;hats&quot;&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/hats.jpg&quot; height=&quot;504.5&quot;&gt;
 &lt;figcaption&gt;I&#39;ve made a lot of hats. They&#39;re quick projects, only take a
 single skein of yarn, and almost always fit the wearer.&lt;/figcaption&gt;
-&lt;/figure&gt;&lt;aside name=&quot;hats&quot;&gt;
+&lt;/figure&gt;
+&lt;aside name=&quot;hats&quot;&gt;
 &lt;p&gt;The yarn for these hats was a gift from my father and stepmother. I returned the
 favor by turning some of the yarn into these two hats and giving them back. This
 was my first time doing stranded colorwork. That means you are holding two yarns
 at the same time and switching between them frequently. Holding both yarns and
 the project and the two needles feels overwhelming, but once you get the hang of
 it, it&amp;rsquo;s very satisfying being able to switch between the colors at each stitch.
-Like making analog pixel art.&lt;/p&gt;&lt;/aside&gt;
+Like making analog pixel art.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;Once you get past the very basics of getting loops on the needles and making
 stitches, knitting very rarely forces you to slog through something you don&amp;rsquo;t
 want to do in order to reach some other goal. Except weaving in ends, I guess,
@@ -669,7 +703,8 @@ shadow puppet of a sewing machine. Your initial experience will be frustrating.&
 &lt;p&gt;But you can push through that in an hour or so. In a day, you can learn a basic
 way to cast stitches onto the needles, make knit and purl stitches, and then
 cast off to finish the work. With just those, you can make scarves and
-dishcloths. You are a knitter.&lt;/p&gt;&lt;figure&gt;
+dishcloths. You are a knitter.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/toad-trunks.jpg&quot; height=&quot;504.5&quot;&gt;
 &lt;figcaption&gt;Working on a swimsuit for Toad. The legs are stockinette stitch,
 just simple knit stitches over and over, switching colors every few rows.
@@ -683,7 +718,8 @@ independent tricks to learn, each it&amp;rsquo;s own little merit badge serotoni
 long-tail cast on, increases and decreases, cables, etc. So many fun different
 ways to form stitches. Each is one bite-sized lesson and no matter how many or
 few you want to chew on at a time, there is a project out there that will
-satisfy your appetite.&lt;/p&gt;&lt;figure&gt;
+satisfy your appetite.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/holding-hands.jpg&quot; height=&quot;537.75&quot;&gt;
 &lt;figcaption&gt;I learned how to do a picot bind-off to make these tiny frog fingers.&lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -696,14 +732,17 @@ for literally over a thousand years. Knitters have sat there, brain semi-idle,
 while their fingers worked yarn for millions of hours. They had &lt;em&gt;plenty&lt;/em&gt; of time
 to invent all sorts of crazy ways to tangle yarn up. You could knit full-time
 for the rest of your life and never run out of new things to learn. Knitting
-will never stop rewarding you.&lt;/p&gt;&lt;figure name=&quot;chicken&quot;&gt;
+will never stop rewarding you.&lt;/p&gt;
+&lt;figure name=&quot;chicken&quot;&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/chicken.jpg&quot; height=&quot;504.5&quot;&gt;
 &lt;figcaption&gt;This pattern taught me short rows, wrap-and-turns, and cable cast-ons.
 &lt;/figcaption&gt;
-&lt;/figure&gt;&lt;aside name=&quot;chicken&quot;&gt;
+&lt;/figure&gt;
+&lt;aside name=&quot;chicken&quot;&gt;
 &lt;p&gt;Stuffed animals are typically made using crochet which more
 easily handles complex organic shapes, but there are some patterns for
-knitted ones too, like the famous &lt;a href=&quot;https://www.ravelry.com/patterns/library/emotional-support-chicken&quot;&gt;Emotional Support Chicken&lt;/a&gt; giving you the side-eye here.&lt;/p&gt;&lt;/aside&gt;
+knitted ones too, like the famous &lt;a href=&quot;https://www.ravelry.com/patterns/library/emotional-support-chicken&quot;&gt;Emotional Support Chicken&lt;/a&gt; giving you the side-eye here.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;h2 id=&quot;structured-but-not-a-game&quot;&gt;&lt;a href=&quot;#structured-but-not-a-game&quot;&gt;Structured but not a game&lt;span class=&quot;anchor&quot;&gt;#structured-but-not-a-game&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;To be clear, I&amp;rsquo;m talking about knitting and videogames &lt;em&gt;as a metaphor&lt;/em&gt;. I don&amp;rsquo;t
 think of knitting as a game to win. Like a lot of programmers, I am prone to
@@ -713,7 +752,8 @@ the optimal effort/reward ratio.&lt;/p&gt;
 &lt;p&gt;When I knit, I do try to knit efficiently. If it takes 10,000 stitches to finish
 a single scarf, it behooves one to put some thought into the process. At the
 same time, knitting isn&amp;rsquo;t just a pointless exercise to scratch my gamification
-itch. It is a real artform, and I am making real objects.&lt;/p&gt;&lt;figure&gt;
+itch. It is a real artform, and I am making real objects.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/bob-scarf.jpg&quot; height=&quot;504.5&quot;&gt;
 &lt;figcaption&gt;Thousands of stitches, spooled out from time into space.&lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -735,28 +775,32 @@ reliable gratification while accommodating all of the other complexities in my
 life. It takes very little time to make progress knitting. Unlike, say,
 painting, there&amp;rsquo;s almost no set up at the beginning of a session or clean up at
 the end. When I pick up the kids from school, I can get ten minutes of knitting
-in while I wait for the bell.&lt;/p&gt;&lt;figure&gt;
+in while I wait for the bell.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/in-car.jpg&quot; height=&quot;490.5&quot;&gt;
 &lt;figcaption&gt;Working on a blanket square while I wait for the kids.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;Nor does it take up much space. A zip-loc bag with a ball of yarn and two
 needles is basically all you need, which is always in my backpack when I get on
-an &lt;span name=&quot;flight&quot;&gt;airplane&lt;/span&gt; now.&lt;/p&gt;&lt;aside name=&quot;flight&quot;&gt;
+an &lt;span name=&quot;flight&quot;&gt;airplane&lt;/span&gt; now.&lt;/p&gt;
+&lt;aside name=&quot;flight&quot;&gt;
 &lt;p&gt;Conveniently, the TSA &lt;a href=&quot;https://www.tsa.gov/travel/security-screening/whatcanibring/items/knitting-needles&quot;&gt;specifically allows knitting needles on flights&lt;/a&gt;.
 Note that this only applies to domestic flights in the US. Other countries have
 their own rules, though I haven&amp;rsquo;t had any trouble bringing knitting to Denmark
 or Costa Rica.&lt;/p&gt;
 &lt;p&gt;The fact that the TSA is explicitly fine with you bringing a satchel full of
 foot-long sharpened metal spikes onto a plane as long as its accompanied by some
-string really says something about how meaningless these security rules are.&lt;/p&gt;&lt;/aside&gt;
+string really says something about how meaningless these security rules are.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;Knitting expands and contracts around not just physical space, but headspace
 too. Had a long day and want something mindless to help you unwind? Slap
 together a &lt;a href=&quot;https://www.ravelry.com/projects/munificent/slanting-stripes-scarf&quot;&gt;garter stitch scarf&lt;/a&gt; and just do the same stitch over and
 over again. Stressed out by work or grieving a loss and need something consuming
 to take your mind off it? Start a lacework or cable knit project and the chart
-and counting won&amp;rsquo;t leave room to think about anything else.&lt;/p&gt;&lt;figure&gt;
-  &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/chocolate-shop.jpg&quot; height=&quot;504.5&quot;&gt;
-  &lt;figcaption&gt;Working on a little dishcloth while sipping hot cocoa.&lt;/figcaption&gt;
+and counting won&amp;rsquo;t leave room to think about anything else.&lt;/p&gt;
+&lt;figure&gt;
+&lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/chocolate-shop.jpg&quot; height=&quot;504.5&quot;&gt;
+&lt;figcaption&gt;Working on a little dishcloth while sipping hot cocoa.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;Whatever logistical or mental capacities you have, there is a knitting project
 that will tuck neatly into it.&lt;/p&gt;
@@ -773,7 +817,8 @@ with something increasingly elusive these days: &lt;em&gt;care&lt;/em&gt;.&lt;/p
 I can&amp;rsquo;t say it&amp;rsquo;s a great scarf. Kinda cheap acrylic yarn. Not really her color.
 4x4 rib was about all I could handle complexity-wise at the time, and it means
 the scarf tends to bunch up on itself. But when she opened the package on
-Christmas and saw it, her eyes teared up. Mine are tearing up now writing this.&lt;/p&gt;&lt;figure&gt;
+Christmas and saw it, her eyes teared up. Mine are tearing up now writing this.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2025/05/mimi-scarf.jpg&quot; height=&quot;448.25&quot;&gt;
 &lt;figcaption&gt;The scarf.&lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -804,7 +849,8 @@ substitute.&lt;/p&gt;
 There are many ways (a handful, heh heh) to hold the needles and form stitches
 because our anatomy and the texture of our skin varies so much. Watch a few
 videos and don&amp;rsquo;t worry if what works for them doesn&amp;rsquo;t work for you. Eventually,
-you&amp;rsquo;ll find one that does.&lt;/p&gt;&lt;aside name=&quot;hands&quot;&gt;
+you&amp;rsquo;ll find one that does.&lt;/p&gt;
+&lt;aside name=&quot;hands&quot;&gt;
 &lt;p&gt;I knit &amp;ldquo;Continental style&amp;rdquo;. That means I hold the working yarn with my left hand
 and make stitches with my right. In English style knitting, the right hand both
 holds the yarn and makes stitches. That works well if all of your coordination
@@ -814,7 +860,8 @@ the dexterity in both of my hands.&lt;/p&gt;
 don&amp;rsquo;t mirror patterns or make stitches from left to right. If you are sinistral
 as well, I recommend still learning right-handed. It doesn&amp;rsquo;t make that much of a
 difference in terms of dexterity, and it&amp;rsquo;s much easier if you don&amp;rsquo;t have to try
-to mentally mirror every pattern, instruction, and video you watch.&lt;/p&gt;&lt;/aside&gt;
+to mentally mirror every pattern, instruction, and video you watch.&lt;/p&gt;
+&lt;/aside&gt;
 &lt;p&gt;Expect to be challenged and frustrated at first. There&amp;rsquo;s a lot to going on all
 at once: controlling the tension of the working yarn, keeping the stitches from
 the previous row on the left needle, keeping the new stitches on the right
@@ -1312,7 +1359,9 @@ this.&lt;/p&gt;
 but the only one that applies to slice types is:&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;p&gt;V and T are identical.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;V and T are identical.&lt;/p&gt;
+&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;In other words, for two slice types to be assignable, they have to be the exact
@@ -1778,7 +1827,8 @@ you&amp;rsquo;ve lost the ability to distinguish ones that can be absent from on
 that really shouldn&amp;rsquo;t be.&lt;/p&gt;
 &lt;p&gt;This is why many newer statically typed languages either don&amp;rsquo;t support
 null at all (Rust and most other statically typed functional languages) or
-support &lt;a href=&quot;https://en.wikipedia.org/wiki/Nullable_type&quot;&gt;non-nullable types&lt;/a&gt; (Dart, Kotlin, and TypeScript).&lt;/p&gt;&lt;/li&gt;
+support &lt;a href=&quot;https://en.wikipedia.org/wiki/Nullable_type&quot;&gt;non-nullable types&lt;/a&gt; (Dart, Kotlin, and TypeScript).&lt;/p&gt;
+&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Variant types.&lt;/strong&gt; A &amp;ldquo;variant&amp;rdquo; type is a type that can hold a value of one
 of multiple different types. You can think of nullable references as a
@@ -1803,7 +1853,8 @@ data. But the language also stores a &lt;em&gt;tag&lt;/em&gt; in there so that i
 runtime which piece of data you have. (This is why they&amp;rsquo;re also called
 &amp;ldquo;tagged unions&amp;rdquo; or &amp;ldquo;discriminated unions&amp;rdquo;.)&lt;/p&gt;
 &lt;p&gt;The language uses &lt;a href=&quot;https://dart.dev/language/patterns#algebraic-data-types&quot;&gt;pattern matching&lt;/a&gt; to cleverly prevent you from
-accessing the data as the wrong type.&lt;/p&gt;&lt;/li&gt;
+accessing the data as the wrong type.&lt;/p&gt;
+&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Subtyping.&lt;/strong&gt; The object-oriented dual to sum types is subtyping: either
 inheritance or interface implementation. In an object-oriented language, we
@@ -2466,7 +2517,8 @@ fuzz with little triangular ears, like a fox who lost its tail. Ink-black eyes
 and round button nose. My wife, pregnant and hormonal, is instantly in love with
 you. We go inside to play with the puppies, because why would you not want to
 play with cute puppies while on vacation? You curl up in my cupped hands, calm
-and sleepy.&lt;/p&gt;&lt;figure&gt;
+and sleepy.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2022/02/01.jpg&quot;&gt;
 &lt;/figure&gt;
 &lt;p&gt;Megan gives me a lingering series of Significant Looks, which I do my best to
@@ -2556,7 +2608,8 @@ finally pee. I tell you what a good girl you are and give you a treat.&lt;/p&gt;
 &lt;p&gt;Because you are an adorable tiny puppy and I am a nerd with a DSLR, I take
 copious photos of you and upload them to Flickr. One day, I get an email from
 cuteoverload.com asking if they can share some of them. The next day, you are
-Internet famous. Millions of people look at your butthole.&lt;/p&gt;&lt;figure&gt;
+Internet famous. Millions of people look at your butthole.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2022/02/02.jpg&quot;&gt;
 &lt;/figure&gt;
 &lt;p&gt;You are oblivious to your celebrity, as you are to most things in life.&lt;/p&gt;
@@ -2579,7 +2632,8 @@ ever stop pulling on the damn leash.&lt;/p&gt;
 of endearment. It&amp;rsquo;s not like you speak English, so when I say, &amp;ldquo;I hate your
 face,&amp;rdquo; all you hear is the caring tone I use to say it. &amp;ldquo;You&amp;rsquo;re so fucking
 stupid,&amp;rdquo; I coo into your ear. I rub your fuzzy belly to make sure you know how
-much I love your stupid face.&lt;/p&gt;&lt;figure&gt;
+much I love your stupid face.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2022/02/03.jpg&quot;&gt;
 &lt;/figure&gt;
 &lt;hr /&gt;
@@ -2647,7 +2701,8 @@ grass.&lt;/p&gt;
 &lt;hr /&gt;
 &lt;p&gt;I am in the basement awkwardly taking photos of myself. I&amp;rsquo;m speaking at a
 conference and they asked for a headshot. You wander in and I pick you up and
-start taking pictures of us together. They are my favorite photos of myself.&lt;/p&gt;&lt;figure&gt;
+start taking pictures of us together. They are my favorite photos of myself.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2022/02/04.jpg&quot;&gt;
 &lt;/figure&gt;
 &lt;p&gt;When I finish my writing my book, I put one of them on the back cover. I get
@@ -2668,7 +2723,8 @@ fur on your back, feel your breath rise and fall.&lt;/p&gt;
 shaking in excitement and anxiety, paws on the door looking out the window. The
 whole car smells like your horrid breath and Megan is coated in orange fur.
 Eventually you wear yourself out and pass out in her lap, head draped over her
-arm towards me. I rub the fur between your ears while I drive.&lt;/p&gt;&lt;figure&gt;
+arm towards me. I rub the fur between your ears while I drive.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2022/02/05.jpg&quot;&gt;
 &lt;/figure&gt;
 &lt;p&gt;After settling in, we go explore tide pools. You sniff everything. Every rock,
@@ -2688,7 +2744,8 @@ marginally better. The barking does not.&lt;/p&gt;
 &lt;p&gt;I start writing a second book. I work on my laptop on the couch and you lay
 pressed against one leg the entire time. Once you&amp;rsquo;ve fallen asleep and let down
 your jealous guard over access to me, Benny claims the other side.&lt;/p&gt;
-&lt;hr /&gt;&lt;figure&gt;
+&lt;hr /&gt;
+&lt;figure&gt;
   &lt;img class=&quot;framed&quot; src=&quot;/image/2022/02/06.jpg&quot;&gt;
 &lt;/figure&gt;
 &lt;p&gt;We take another trip out to the Olympic Peninsula with friends. You spend much
@@ -2730,7 +2787,8 @@ other medications. You get over a dozen different pills a day, each on their own
 specific schedule. I print a chart and put it on the fridge to make sure I don&amp;rsquo;t
 miss any.&lt;/p&gt;
 &lt;p&gt;It is exhausting, but mostly for us. You are still relatively content, lazing
-around the house. Stealing Benny&amp;rsquo;s food. Barking at people outside the window.&lt;/p&gt;&lt;figure&gt;
+around the house. Stealing Benny&amp;rsquo;s food. Barking at people outside the window.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2022/02/07.jpg&quot;&gt;
 &lt;/figure&gt;
 &lt;p&gt;Sometimes, at night, you crawl between my legs on top of the blankets, pinning
@@ -2793,7 +2851,8 @@ actual experience.&lt;/p&gt;
 &lt;p&gt;I remember all of the good moments with you vividly. The feel of your fur
 between my fingers, your body pressed against my side, your horrific breath
 panting in my face. Megan and I talk about your antics.&lt;/p&gt;
-&lt;p&gt;I still miss you and your stupid face.&lt;/p&gt;&lt;figure&gt;
+&lt;p&gt;I still miss you and your stupid face.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2022/02/08.jpg&quot;&gt;
 &lt;figcaption&gt;Ginny 2008&amp;hairsp;&amp;ndash;&amp;hairsp;2019&lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -2810,9 +2869,10 @@ panting in my face. Megan and I talk about your antics.&lt;/p&gt;
 I know &lt;a href=&quot;/2020/04/05/crafting-crafting-interpreters/&quot;&gt;I said it was done like fifteen months ago&lt;/a&gt;. But now it&amp;rsquo;s &lt;em&gt;really&lt;/em&gt;
 done. And by that I mean, the print, e-book and PDF versions are done. &lt;strong&gt;You can
 &lt;a href=&quot;http://craftinginterpreters.com/&quot;&gt;buy it&lt;/a&gt;.&lt;/strong&gt; You can hold it in your hands. And I do mean &amp;ldquo;hands&amp;rdquo; plural.
-Because this little &amp;ldquo;handbook&amp;rdquo; turned out way larger than I anticipated:&lt;/p&gt;&lt;figure&gt;
-  &lt;a href=&quot;http://craftinginterpreters.com/&quot;&gt;&lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/book.jpg&quot;&gt;&lt;/a&gt;
-  &lt;figcaption&gt;This is a proof copy, so it looks a little different than the final design.&lt;/figcaption&gt;
+Because this little &amp;ldquo;handbook&amp;rdquo; turned out way larger than I anticipated:&lt;/p&gt;
+&lt;figure&gt;
+&lt;a href=&quot;http://craftinginterpreters.com/&quot;&gt;&lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/book.jpg&quot;&gt;&lt;/a&gt;
+&lt;figcaption&gt;This is a proof copy, so it looks a little different than the final design.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;Look at that thing. 640 pages, eight inches wide, ten inches tall. If you get
 tired of reading it, it can serve as a doorstop or protect you from small-arms
@@ -2870,7 +2930,8 @@ based on Pygments.&lt;/p&gt;
 syntax-highlighted code that I want. Also, it is literally ten &lt;em&gt;times&lt;/em&gt; faster
 than the old Python one. As you&amp;rsquo;ll see, it turned out to be handy that I had
 better control over the Markdown processing, but at the time I was basically
-just doing this for fun and to procrastinate the real work.&lt;/p&gt;&lt;figure&gt;
+just doing this for fun and to procrastinate the real work.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/speed.png&quot;&gt;
 &lt;figcaption&gt;I planned to implement some clever incremental rebuild logic in
 the dev server, but it builds so fast that I just rebuild everything on every
@@ -2928,7 +2989,8 @@ conceded defeat.&lt;/p&gt;
 &lt;p&gt;Once I tried designing a set of metrics for an 8 inch wide page, everything fell
 into place. I could have enough breathing room around the text to make it
 enjoyable to read, a decent length for the code snippets, and plenty of room for
-the asides. (Using a narrower font for the asides helped too).&lt;/p&gt;&lt;figure&gt;
+the asides. (Using a narrower font for the asides helped too).&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/metrics.png&quot;&gt;
 &lt;figcaption&gt;Here are the final horizontal metrics.&lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -2942,7 +3004,8 @@ thing for this one. That meant sticking to the limited set of page sizes that
 KDP and IngramSpark support. The only reasonable one that is 8 inches wide is
 8&amp;rdquo;×10&amp;rdquo;, so that&amp;rsquo;s what I picked. The end result is a book that feels big, but
 hopefully not awkwardly huge. I&amp;rsquo;m sorry. I promise to write a smaller book if I
-ever write another.&lt;/p&gt;&lt;figure&gt;
+ever write another.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/master.png&quot;&gt;
 &lt;figcaption&gt;The metrics for a complete chapter spread. Vertically, text is
 aligned to a classic 12pt baseline grid.&lt;/figcaption&gt;
@@ -2974,7 +3037,8 @@ cry and avoid as many InDesign XML import bugs as possible.&lt;/p&gt;
 &lt;h2 id=&quot;javascript-in-my-indesign&quot;&gt;&lt;a href=&quot;#javascript-in-my-indesign&quot;&gt;JavaScript, in &lt;em&gt;my&lt;/em&gt; InDesign?&lt;span class=&quot;anchor&quot;&gt;#javascript-in-my-indesign&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;Even so, XML import only gets you so far. Specifically, it gets you a &amp;ldquo;story&amp;rdquo; in
 InDesign terms: a single continuous narrative of text that fills the main text
-box and spans multiple pages:&lt;/p&gt;&lt;figure&gt;
+box and spans multiple pages:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/convert-before.png&quot;&gt;
 &lt;figcaption&gt;What the initial XML import looks like. The pink text is where
 an illustration goes and the &quot;@&quot; tells me where to anchor the aside.&lt;/figcaption&gt;
@@ -2998,13 +3062,15 @@ element with no responses, and that&amp;rsquo;s it.&lt;/p&gt;
 are no stack traces. There aren&amp;rsquo;t even &lt;em&gt;debug prints&lt;/em&gt;. There is literally just
 &lt;code&gt;alert()&lt;/code&gt;, and you can only call it &lt;em&gt;once&lt;/em&gt;. And it halts your script.
 Fortunately, I actually learned JavaScript back when that&amp;rsquo;s all &lt;em&gt;browsers&lt;/em&gt; gave
-you, so I can hack it.&lt;/p&gt;&lt;figure&gt;
+you, so I can hack it.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/debug-js.png&quot;&gt;
 &lt;figcaption&gt;Just like developing for IE6.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;I managed to cobble together a horrific script that would find all of the asides
 and location markers, pull them out of the main text flow, and leave them off to
-the side:&lt;/p&gt;&lt;figure&gt;
+the side:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/convert-after.png&quot;&gt;
 &lt;figcaption&gt;Asides and location markers are pulled out of the main flow and
 into their own text boxes.&lt;/figcaption&gt;
@@ -3016,7 +3082,8 @@ even set the horizontal metrics correctly and align the text to the right
 baseline. All I had to do was anchor each text box and it worked perfectly!&lt;/p&gt;
 &lt;p&gt;Wait, did I say &amp;ldquo;perfectly&amp;rdquo;? I meant  it worked right about half the time and
 the other half the time InDesign would inexplicably &lt;em&gt;turn off the fucking
-borders of nearby code snippets&lt;/em&gt;.&lt;/p&gt;&lt;figure&gt;
+borders of nearby code snippets&lt;/em&gt;.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/anchor.gif&quot;&gt;
 &lt;figcaption&gt;What it looks like when InDesign hates you.&lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -3088,17 +3155,20 @@ case, 640 of them, all interwoven with each other. Because, you see, InDesign is
 happy to solve all of this for you by just pushing content to later pages. Code
 snippet too long? Move it to the next page. No room for prose under the header?
 Move it all to the next page. What that gives you is a ton of dead white space
-at the bottom of pages. It looks terrible and wastes space, like this:&lt;/p&gt;&lt;figure&gt;
+at the bottom of pages. It looks terrible and wastes space, like this:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/typeset.png&quot;&gt;
 &lt;figcaption&gt;I thoughtfully left room on the page for your own doodles.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;h2 id=&quot;speaking-of-illustrations&quot;&gt;&lt;a href=&quot;#speaking-of-illustrations&quot;&gt;Speaking of illustrations&amp;hellip;&lt;span class=&quot;anchor&quot;&gt;#speaking-of-illustrations&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;At one level, the illustrations were easy. I specifically chose black and white
 pen and ink because it&amp;rsquo;s print friendly. When I first scanned the images as I
-wrote each chapter, I brought them in at glorious 1200 DPI. Here&amp;rsquo;s a crop:&lt;/p&gt;&lt;figure&gt;
+wrote each chapter, I brought them in at glorious 1200 DPI. Here&amp;rsquo;s a crop:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/scan.png&quot;&gt;
 &lt;/figure&gt;
-&lt;p&gt;A little level adjustment in Photoshop produces:&lt;/p&gt;&lt;figure&gt;
+&lt;p&gt;A little level adjustment in Photoshop produces:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/illustration.png&quot;&gt;
 &lt;/figure&gt;
 &lt;p&gt;So detailed! Exporting these to high resolution bitmaps that print well was a
@@ -3134,7 +3204,8 @@ actually &lt;em&gt;adding&lt;/em&gt; all of those entries is a mind-numbing chor
 after its main content. There is also &lt;em&gt;front matter&lt;/em&gt;. You&amp;rsquo;ll never guess where
 that goes. I put together a title page, copyright page, dedication, and
 acknowledgements. Then I let InDesign generate a table of contents for me.&lt;/p&gt;
-&lt;p&gt;This was a magical moment. At this point, I had a complete book:&lt;/p&gt;&lt;figure&gt;
+&lt;p&gt;This was a magical moment. At this point, I had a complete book:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/inside.jpg&quot;&gt;
 &lt;figcaption&gt;Here&#39;s what the inside looks like.&lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -3155,8 +3226,9 @@ pictures, none of them felt like they worked as covers. They felt arbitrary.&lt;
 &lt;p&gt;Eventually I realized that the visual language of the book is those pen and ink
 illustrations. So I drew a bigger more detailed version of &lt;a href=&quot;http://craftinginterpreters.com/a-map-of-the-territory.html#the-parts-of-a-language&quot;&gt;the mountain
 illustration I use as a metaphor for the compilation process&lt;/a&gt;. I also
-hand-lettered a new title:&lt;/p&gt;&lt;figure&gt;
-  &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/cover-trace.jpg&quot;&gt;
+hand-lettered a new title:&lt;/p&gt;
+&lt;figure&gt;
+&lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/cover-trace.jpg&quot;&gt;
 &lt;/figure&gt;
 &lt;p&gt;It&amp;rsquo;s a real typeface (Acumin Pro Extra Condensed) but I hand-traced a printout
 to give it some imperfect charm. I picked a color palette to try to give it a
@@ -3169,7 +3241,8 @@ was just data files. But seeing it fill up an Amazon box clarified the scale of
 the project in a way that the time I spent never quite did.&lt;/p&gt;
 &lt;p&gt;So I had a book, but it &lt;em&gt;still&lt;/em&gt; wasn&amp;rsquo;t done. Because the typesetting process
 involved a lot of manual labor. To err is human, so now I had to &lt;em&gt;proofread&lt;/em&gt;&amp;mdash;to literally go through the proof and read it looking for mistakes. I marked
-them all with sticky notes:&lt;/p&gt;&lt;figure&gt;
+them all with sticky notes:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/edits.jpg&quot;&gt;
 &lt;figcaption&gt;I put an &quot;x&quot; on each sticky note to mark when I had applied the
 fix to the InDesign files.&lt;/figcaption&gt;
@@ -3188,20 +3261,24 @@ really wanted to see &lt;em&gt;exactly&lt;/em&gt; what was happening.&lt;/p&gt;
 &lt;p&gt;Did I engineer my way out of this problem? You&amp;rsquo;re &lt;a href=&quot;https://github.com/munificent/craftinginterpreters/blob/master/tool/bin/tile_pages.dart&quot;&gt;damn right I did&lt;/a&gt;. I
 wrote a Dart script that would take a PDF of the book, extract every page, and
 then generate a single huge PNG file with every page tiled across it. It looks
-like this:&lt;/p&gt;&lt;figure class=&quot;wide&quot;&gt;
-  &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/pages.png&quot;&gt;
+like this:&lt;/p&gt;
+&lt;figure class=&quot;wide&quot;&gt;
+&lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/pages.png&quot;&gt;
 &lt;/figure&gt;
-&lt;p&gt;If you zoom in, each page is about this big:&lt;/p&gt;&lt;figure&gt;
+&lt;p&gt;If you zoom in, each page is about this big:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/pages-zoom.png&quot;&gt;
 &lt;figcaption&gt;If you&#39;re on a retina display, this is a 100% zoom.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;Every time I changed the InDesign files and committed them, I exported a PDF
 for that commit and generated a tile image. Then I wrote a little Photoshop
 action that would take two of those and draw a big red border around any pixels
-that differed. Here is what all of the proofreading changes look like:&lt;/p&gt;&lt;figure class=&quot;wide&quot;&gt;
+that differed. Here is what all of the proofreading changes look like:&lt;/p&gt;
+&lt;figure class=&quot;wide&quot;&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/diff.png&quot;&gt;
 &lt;/figure&gt;
-&lt;p&gt;And zoomed in:&lt;/p&gt;&lt;figure&gt;
+&lt;p&gt;And zoomed in:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2021/07/diff-zoom.png&quot;&gt;
 &lt;/figure&gt;
 &lt;p&gt;There isn&amp;rsquo;t enough detail in the tile image to tell exactly what changed, but
@@ -3668,7 +3745,8 @@ even some lowercase letters.&lt;/p&gt;
 &lt;p&gt;The ultimate goal for me is a print book, so I stuck with black and white ink. I
 wanted a tighter, more &amp;ldquo;spidery&amp;rdquo; style, so I got some technical pens. People
 often ask me what programs I used for the illustrations, assuming I did them all
-digitally. Here are the main tools I used:&lt;/p&gt;&lt;figure&gt;
+digitally. Here are the main tools I used:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2020/04/tools.jpg&quot;&gt;
 &lt;figcaption&gt;I went with Pigma Microns in 01 and 005. If I were doing it
 again, I think I&#39;d do Faber-Castell Pitt pens.&lt;/figcaption&gt;
@@ -3677,12 +3755,14 @@ again, I think I&#39;d do Faber-Castell Pitt pens.&lt;/figcaption&gt;
 meaningful information, and drawings that are for metaphors or just to be silly
 jokes. The process is different for each.&lt;/p&gt;
 &lt;p&gt;I draw each diagram in pencil on graph paper. That lets me erase and move things
-around until I get it where I like:&lt;/p&gt;&lt;figure&gt;
+around until I get it where I like:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2020/04/pencil.jpg&quot;&gt;
 &lt;figcaption&gt;All of the vertical and horizontal lines in the illustrations
 generally fall on the graph paper rules or halfway between them.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;Then I tape a piece of tracing paper on top and draw over it in ink:&lt;/p&gt;&lt;figure&gt;
+&lt;p&gt;Then I tape a piece of tracing paper on top and draw over it in ink:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2020/04/ink.jpg&quot;&gt;
 &lt;figcaption&gt;I make mistakes sometimes, usually when lettering like &quot;upvaluels&quot;
 here. I fix that in Photoshop after scanning.&lt;/figcaption&gt;
@@ -3694,7 +3774,8 @@ if the design just used a handwriting font. It&amp;rsquo;s almost always a handw
 font and I die a little inside to see the illusion evaporate.&lt;/p&gt;
 &lt;p&gt;Well, this is &lt;em&gt;my&lt;/em&gt; damned book and no reader will ever feel that disappointment.
 Every single fucking letter in every one of the illustrations was hand lettered
-and is unique.&lt;/p&gt;&lt;figure&gt;
+and is unique.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2020/04/title.jpg&quot;&gt;
 &lt;figcaption&gt;Here is the hand-lettered logotype for the book. Each &quot;R&quot; is
 different!&lt;/figcaption&gt;
@@ -3702,14 +3783,16 @@ different!&lt;/figcaption&gt;
 &lt;p&gt;Also, if that&amp;rsquo;s not obsessive enough, I spent time &lt;em&gt;changing my own handwriting&lt;/em&gt;
 to better match the text font of the book. I taught myself to
 write double-story &amp;ldquo;a&amp;rdquo; and &amp;ldquo;g&amp;rdquo; letters and practiced by filling pages of paper
-with the same letter over and over.&lt;/p&gt;&lt;figure&gt;
+with the same letter over and over.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2020/04/lettering.jpg&quot;&gt;
 &lt;figcaption&gt;Look at the loop under the &quot;g&quot; in &quot;filling&quot; and the finial on the
 &quot;a&quot; in &quot;apples&quot;.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;I also wanted to make sure that the illustrations and text matched each other
 across the book. To give the text a consistent size, I printed a little height
-guide:&lt;/p&gt;&lt;figure&gt;
+guide:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2020/04/metrics.jpg&quot;&gt;
 &lt;figcaption&gt;The dotted line indicates the x-height. I picked a ratio for that
 to match the fonts I use for text and code.&lt;/figcaption&gt;
@@ -3717,14 +3800,16 @@ to match the fonts I use for text and code.&lt;/figcaption&gt;
 &lt;p&gt;I slid this paper under the tracing paper and lettered on top of those lines to
 keep the metrics the same across the book.&lt;/p&gt;
 &lt;p&gt;To keep the diagram size and line thickness consistent, each illustration has a
-pair of registration marks a fixed distance apart:&lt;/p&gt;&lt;figure&gt;
+pair of registration marks a fixed distance apart:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2020/04/registration.jpg&quot;&gt;
 &lt;figcaption&gt;The little marks that the pencils are pointing at.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;I scan each illustration into Photoshop for clean up and processing. I use those
 marks when cropping to ensure that the image maintains the right size relative
 to other images.&lt;/p&gt;
-&lt;p&gt;I recorded a video of the whole process if you want to see it in action:&lt;/p&gt;&lt;figure&gt;
+&lt;p&gt;I recorded a video of the whole process if you want to see it in action:&lt;/p&gt;
+&lt;figure&gt;
 &lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;https://www.youtube.com/embed/iN1MsCXkPSA&quot; frameborder=&quot;0&quot; allow=&quot;accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture&quot; allowfullscreen&gt;&lt;/iframe&gt;
 &lt;figcaption&gt;Even in timelapse, it takes a long time.&lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -3732,21 +3817,24 @@ to other images.&lt;/p&gt;
 doing with my life? Or, more importantly, what &lt;em&gt;could I have been doing&lt;/em&gt; instead
 of doing all that?&lt;/p&gt;
 &lt;p&gt;Too late now, I guess. The picture-like drawings have a different workflow since
-they don&amp;rsquo;t have a lot of straight lines or align to a grid.&lt;/p&gt;&lt;figure&gt;
+they don&amp;rsquo;t have a lot of straight lines or align to a grid.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2020/04/drawing.jpg&quot;&gt;
 &lt;figcaption&gt;How will readers understand what a stack is without this helpful
 illustration?&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;I draw those on regular sketch paper using a non-photo blue pencil. Then I ink
 on top of that. I scan the paper in RGB and use the blue channel, which mostly
-makes the blue pencil marks disappear.&lt;/p&gt;&lt;figure&gt;
+makes the blue pencil marks disappear.&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2020/04/blue.jpg&quot;&gt;
 &lt;figcaption&gt;The sketch paper bleeds the ink more than I like but I didn&#39;t
 want to change paper partway through the book, so I stuck with it.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;It&amp;rsquo;s a lot of work for each image, and this doesn&amp;rsquo;t include all of the work
 after scanning it. And I wanted a lot of them. By the end, I had this stack of
-paper:&lt;/p&gt;&lt;figure&gt;
+paper:&lt;/p&gt;
+&lt;figure&gt;
 &lt;img class=&quot;framed&quot; src=&quot;/image/2020/04/stack.jpg&quot;&gt;
 &lt;figcaption&gt;Such a small image for so much work.&lt;/figcaption&gt;
 &lt;/figure&gt;

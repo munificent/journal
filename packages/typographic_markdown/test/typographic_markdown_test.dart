@@ -52,7 +52,7 @@ void main() {
       testMarkdown("a 'b': c", "a &lsquo;b&rsquo;: c");
 
       testMarkdown("a '@#%' c", "a &lsquo;@#%&rsquo; c");
-      testMarkdown("a 'b'&mdash;c", "a &lsquo;b&rsquo;&mdash;c");
+      testMarkdown("a 'b'&mdash;c", "a &lsquo;b&rsquo;—c");
     });
 
     group('markdown', () {
@@ -97,7 +97,7 @@ void main() {
       testMarkdown('a "b": c', 'a &ldquo;b&rdquo;: c');
 
       testMarkdown('a "@#%" c', 'a &ldquo;@#%&rdquo; c');
-      testMarkdown('a "b"&mdash;c', 'a &ldquo;b&rdquo;&mdash;c');
+      testMarkdown('a "b"&mdash;c', 'a &ldquo;b&rdquo;—c');
     });
 
     group('markdown', () {
@@ -106,7 +106,7 @@ void main() {
       testMarkdown('a "_b_" c', 'a &ldquo;<em>b</em>&rdquo; c');
       testMarkdown('a _"b"_ c', 'a <em>&ldquo;b&rdquo;</em> c');
       testMarkdown('a "`b`" c', 'a &ldquo;<code>b</code>&rdquo; c');
-      testMarkdown('a `"b"` c', 'a <code>"b"</code> c');
+      testMarkdown('a `"b"` c', 'a <code>&quot;b&quot;</code> c');
     });
 
     group('tags', () {

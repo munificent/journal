@@ -78,9 +78,10 @@
 I know <a href="/2020/04/05/crafting-crafting-interpreters/">I said it was done like fifteen months ago</a>. But now it&rsquo;s <em>really</em>
 done. And by that I mean, the print, e-book and PDF versions are done. <strong>You can
 <a href="http://craftinginterpreters.com/">buy it</a>.</strong> You can hold it in your hands. And I do mean &ldquo;hands&rdquo; plural.
-Because this little &ldquo;handbook&rdquo; turned out way larger than I anticipated:</p><figure>
-  <a href="http://craftinginterpreters.com/"><img class="framed" src="/image/2021/07/book.jpg"></a>
-  <figcaption>This is a proof copy, so it looks a little different than the final design.</figcaption>
+Because this little &ldquo;handbook&rdquo; turned out way larger than I anticipated:</p>
+<figure>
+<a href="http://craftinginterpreters.com/"><img class="framed" src="/image/2021/07/book.jpg"></a>
+<figcaption>This is a proof copy, so it looks a little different than the final design.</figcaption>
 </figure>
 <p>Look at that thing. 640 pages, eight inches wide, ten inches tall. If you get
 tired of reading it, it can serve as a doorstop or protect you from small-arms
@@ -138,7 +139,8 @@ based on Pygments.</p>
 syntax-highlighted code that I want. Also, it is literally ten <em>times</em> faster
 than the old Python one. As you&rsquo;ll see, it turned out to be handy that I had
 better control over the Markdown processing, but at the time I was basically
-just doing this for fun and to procrastinate the real work.</p><figure>
+just doing this for fun and to procrastinate the real work.</p>
+<figure>
 <img class="framed" src="/image/2021/07/speed.png">
 <figcaption>I planned to implement some clever incremental rebuild logic in
 the dev server, but it builds so fast that I just rebuild everything on every
@@ -196,7 +198,8 @@ conceded defeat.</p>
 <p>Once I tried designing a set of metrics for an 8 inch wide page, everything fell
 into place. I could have enough breathing room around the text to make it
 enjoyable to read, a decent length for the code snippets, and plenty of room for
-the asides. (Using a narrower font for the asides helped too).</p><figure>
+the asides. (Using a narrower font for the asides helped too).</p>
+<figure>
 <img class="framed" src="/image/2021/07/metrics.png">
 <figcaption>Here are the final horizontal metrics.</figcaption>
 </figure>
@@ -210,7 +213,8 @@ thing for this one. That meant sticking to the limited set of page sizes that
 KDP and IngramSpark support. The only reasonable one that is 8 inches wide is
 8&rdquo;×10&rdquo;, so that&rsquo;s what I picked. The end result is a book that feels big, but
 hopefully not awkwardly huge. I&rsquo;m sorry. I promise to write a smaller book if I
-ever write another.</p><figure>
+ever write another.</p>
+<figure>
 <img class="framed" src="/image/2021/07/master.png">
 <figcaption>The metrics for a complete chapter spread. Vertically, text is
 aligned to a classic 12pt baseline grid.</figcaption>
@@ -242,7 +246,8 @@ cry and avoid as many InDesign XML import bugs as possible.</p>
 <h2 id="javascript-in-my-indesign"><a href="#javascript-in-my-indesign">JavaScript, in <em>my</em> InDesign?<span class="anchor">#javascript-in-my-indesign</span></a></h2>
 <p>Even so, XML import only gets you so far. Specifically, it gets you a &ldquo;story&rdquo; in
 InDesign terms: a single continuous narrative of text that fills the main text
-box and spans multiple pages:</p><figure>
+box and spans multiple pages:</p>
+<figure>
 <img class="framed" src="/image/2021/07/convert-before.png">
 <figcaption>What the initial XML import looks like. The pink text is where
 an illustration goes and the "@" tells me where to anchor the aside.</figcaption>
@@ -266,13 +271,15 @@ element with no responses, and that&rsquo;s it.</p>
 are no stack traces. There aren&rsquo;t even <em>debug prints</em>. There is literally just
 <code>alert()</code>, and you can only call it <em>once</em>. And it halts your script.
 Fortunately, I actually learned JavaScript back when that&rsquo;s all <em>browsers</em> gave
-you, so I can hack it.</p><figure>
+you, so I can hack it.</p>
+<figure>
 <img class="framed" src="/image/2021/07/debug-js.png">
 <figcaption>Just like developing for IE6.</figcaption>
 </figure>
 <p>I managed to cobble together a horrific script that would find all of the asides
 and location markers, pull them out of the main text flow, and leave them off to
-the side:</p><figure>
+the side:</p>
+<figure>
 <img class="framed" src="/image/2021/07/convert-after.png">
 <figcaption>Asides and location markers are pulled out of the main flow and
 into their own text boxes.</figcaption>
@@ -284,7 +291,8 @@ even set the horizontal metrics correctly and align the text to the right
 baseline. All I had to do was anchor each text box and it worked perfectly!</p>
 <p>Wait, did I say &ldquo;perfectly&rdquo;? I meant  it worked right about half the time and
 the other half the time InDesign would inexplicably <em>turn off the fucking
-borders of nearby code snippets</em>.</p><figure>
+borders of nearby code snippets</em>.</p>
+<figure>
 <img class="framed" src="/image/2021/07/anchor.gif">
 <figcaption>What it looks like when InDesign hates you.</figcaption>
 </figure>
@@ -356,17 +364,20 @@ case, 640 of them, all interwoven with each other. Because, you see, InDesign is
 happy to solve all of this for you by just pushing content to later pages. Code
 snippet too long? Move it to the next page. No room for prose under the header?
 Move it all to the next page. What that gives you is a ton of dead white space
-at the bottom of pages. It looks terrible and wastes space, like this:</p><figure>
+at the bottom of pages. It looks terrible and wastes space, like this:</p>
+<figure>
 <img class="framed" src="/image/2021/07/typeset.png">
 <figcaption>I thoughtfully left room on the page for your own doodles.</figcaption>
 </figure>
 <h2 id="speaking-of-illustrations"><a href="#speaking-of-illustrations">Speaking of illustrations&hellip;<span class="anchor">#speaking-of-illustrations</span></a></h2>
 <p>At one level, the illustrations were easy. I specifically chose black and white
 pen and ink because it&rsquo;s print friendly. When I first scanned the images as I
-wrote each chapter, I brought them in at glorious 1200 DPI. Here&rsquo;s a crop:</p><figure>
+wrote each chapter, I brought them in at glorious 1200 DPI. Here&rsquo;s a crop:</p>
+<figure>
 <img class="framed" src="/image/2021/07/scan.png">
 </figure>
-<p>A little level adjustment in Photoshop produces:</p><figure>
+<p>A little level adjustment in Photoshop produces:</p>
+<figure>
 <img class="framed" src="/image/2021/07/illustration.png">
 </figure>
 <p>So detailed! Exporting these to high resolution bitmaps that print well was a
@@ -402,7 +413,8 @@ actually <em>adding</em> all of those entries is a mind-numbing chore.</p>
 after its main content. There is also <em>front matter</em>. You&rsquo;ll never guess where
 that goes. I put together a title page, copyright page, dedication, and
 acknowledgements. Then I let InDesign generate a table of contents for me.</p>
-<p>This was a magical moment. At this point, I had a complete book:</p><figure>
+<p>This was a magical moment. At this point, I had a complete book:</p>
+<figure>
 <img class="framed" src="/image/2021/07/inside.jpg">
 <figcaption>Here's what the inside looks like.</figcaption>
 </figure>
@@ -423,8 +435,9 @@ pictures, none of them felt like they worked as covers. They felt arbitrary.</p>
 <p>Eventually I realized that the visual language of the book is those pen and ink
 illustrations. So I drew a bigger more detailed version of <a href="http://craftinginterpreters.com/a-map-of-the-territory.html#the-parts-of-a-language">the mountain
 illustration I use as a metaphor for the compilation process</a>. I also
-hand-lettered a new title:</p><figure>
-  <img class="framed" src="/image/2021/07/cover-trace.jpg">
+hand-lettered a new title:</p>
+<figure>
+<img class="framed" src="/image/2021/07/cover-trace.jpg">
 </figure>
 <p>It&rsquo;s a real typeface (Acumin Pro Extra Condensed) but I hand-traced a printout
 to give it some imperfect charm. I picked a color palette to try to give it a
@@ -437,7 +450,8 @@ was just data files. But seeing it fill up an Amazon box clarified the scale of
 the project in a way that the time I spent never quite did.</p>
 <p>So I had a book, but it <em>still</em> wasn&rsquo;t done. Because the typesetting process
 involved a lot of manual labor. To err is human, so now I had to <em>proofread</em>&mdash;to literally go through the proof and read it looking for mistakes. I marked
-them all with sticky notes:</p><figure>
+them all with sticky notes:</p>
+<figure>
 <img class="framed" src="/image/2021/07/edits.jpg">
 <figcaption>I put an "x" on each sticky note to mark when I had applied the
 fix to the InDesign files.</figcaption>
@@ -456,20 +470,24 @@ really wanted to see <em>exactly</em> what was happening.</p>
 <p>Did I engineer my way out of this problem? You&rsquo;re <a href="https://github.com/munificent/craftinginterpreters/blob/master/tool/bin/tile_pages.dart">damn right I did</a>. I
 wrote a Dart script that would take a PDF of the book, extract every page, and
 then generate a single huge PNG file with every page tiled across it. It looks
-like this:</p><figure class="wide">
-  <img class="framed" src="/image/2021/07/pages.png">
+like this:</p>
+<figure class="wide">
+<img class="framed" src="/image/2021/07/pages.png">
 </figure>
-<p>If you zoom in, each page is about this big:</p><figure>
+<p>If you zoom in, each page is about this big:</p>
+<figure>
 <img class="framed" src="/image/2021/07/pages-zoom.png">
 <figcaption>If you're on a retina display, this is a 100% zoom.</figcaption>
 </figure>
 <p>Every time I changed the InDesign files and committed them, I exported a PDF
 for that commit and generated a tile image. Then I wrote a little Photoshop
 action that would take two of those and draw a big red border around any pixels
-that differed. Here is what all of the proofreading changes look like:</p><figure class="wide">
+that differed. Here is what all of the proofreading changes look like:</p>
+<figure class="wide">
 <img class="framed" src="/image/2021/07/diff.png">
 </figure>
-<p>And zoomed in:</p><figure>
+<p>And zoomed in:</p>
+<figure>
 <img class="framed" src="/image/2021/07/diff-zoom.png">
 </figure>
 <p>There isn&rsquo;t enough detail in the tile image to tell exactly what changed, but

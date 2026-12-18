@@ -9,7 +9,7 @@ dependencies:
   chromatophore:
     path: ../chromatophore # TODO: Make normal dependency.
   collection: ^1.15.0
-  markdown: ^4.0.0
+  markdown: ^7.4.0
   minibuild:
     path: ../minibuild # TODO: Make normal dependency.
   sass: ^1.93.2

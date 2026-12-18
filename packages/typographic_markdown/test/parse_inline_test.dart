@@ -46,7 +46,7 @@ void main() {
       testParseInline("a 'b': c", "a &lsquo;b&rsquo;: c");
 
       testParseInline("a '@#%' c", "a &lsquo;@#%&rsquo; c");
-      testParseInline("a 'b'&mdash;c", "a &lsquo;b&rsquo;&mdash;c");
+      testParseInline("a 'b'&mdash;c", "a &lsquo;b&rsquo;—c");
     });
 
     group('markdown', () {
@@ -90,7 +90,7 @@ void main() {
       testParseInline('a "b": c', 'a &ldquo;b&rdquo;: c');
 
       testParseInline('a "@#%" c', 'a &ldquo;@#%&rdquo; c');
-      testParseInline('a "b"&mdash;c', 'a &ldquo;b&rdquo;&mdash;c');
+      testParseInline('a "b"&mdash;c', 'a &ldquo;b&rdquo;—c');
     });
 
     group('markdown', () {
@@ -99,7 +99,7 @@ void main() {
       testParseInline('a "_b_" c', 'a &ldquo;<em>b</em>&rdquo; c');
       testParseInline('a _"b"_ c', 'a <em>&ldquo;b&rdquo;</em> c');
       testParseInline('a "`b`" c', 'a &ldquo;<code>b</code>&rdquo; c');
-      testParseInline('a `"b"` c', 'a <code>"b"</code> c');
+      testParseInline('a `"b"` c', 'a <code>&quot;b&quot;</code> c');
     });
 
     group('tags', () {

@@ -68,6 +68,7 @@
       <a href="/category/dart">dart</a>
       </div>
 </nav>
+
 <style>
 .skull::before, .skull-note::before {
   content: "\01f480";
@@ -131,13 +132,15 @@ style rules. That&rsquo;s 8,192 different combinations if we brute force them <s
 name="skull">all</span> <a id="1" href="#1-note" class="skull">1</a>. The search
 space we have to cover is <em>exponentially</em> large, and even ranking different
 solutions is a subtle problem. Is it better to split before the <code>.any()</code>? Why or
-why not?</p><aside name="skull">
+why not?</p>
+<aside name="skull">
 <p><em>What is up with the skulls?</em> I had two goals with this article: to explain
 how dartfmt works, and to show a realistic picture of how a real programmer
 solves a difficult problem with all of the messiness that entails. Alas, the
 first is more than long enough to try your patience, so I shunted all of the
 dead ends and failed attempts to footnotes. Click the skulls to laugh at my
-misfortune.</p></aside>
+misfortune.</p>
+</aside>
 <p>In Dart, we made things harder on ourselves. We have anonymous functions, lots
 of <a href="https://api.dartlang.org/133511/dart-core/Iterable-class.html">higher-order functions</a>, and&mdash;until we added <a href="https://www.dartlang.org/articles/await-async/"><code>async</code> and
 <code>await</code></a>&mdash;used <a href="https://api.dartlang.org/1.12.1/dart-async/Future-class.html">futures</a> for concurrency. That means lots of

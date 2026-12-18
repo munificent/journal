@@ -70,11 +70,13 @@
       <a href="/category/language">language</a>
       </div>
 </nav>
+
 <div class="update">
 <p><em>Update 2018/02/22:</em> With the release of <a href="https://medium.com/dartlang/announcing-dart-2-80ba01f43b6">Dart
 2.0</a>, Dart <a href="https://dart.dev/dart-2">removed
 optional types</a> in favor of a full static type system
-with inference.</p></div>
+with inference.</p>
+</div>
 <p>One of the really cool parts about being involved with <a href="http://dart.dev">Dart</a> is that I get a
 lot of first-hand experience with an optionally-typed language. I&rsquo;ve been
 <a href="/2010/08/31/type-checking-a-dynamic-language/">fascinated</a> <a href="/2010/09/01/a-type-checking-conundrum/">by</a> <a href="/2010/10/29/bootstrapping-a-type-system/">optional typing</a> for a while, but there are few
@@ -176,7 +178,8 @@ checks. Consider this Java code:</p>
 <span class="i">untyped</span><span class="p">[</span><span class="n">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">123</span><span class="p">;</span> <span class="c">// Not a string.</span></pre>
 <p>Here we&rsquo;re creating an array of strings. Then we assign it to a variable whose
 type is an array of objects (i.e. anything). Then we try to stuff something that
-isn&rsquo;t a string (but <em>is</em> an object) in it.</p><div class="update">
+isn&rsquo;t a string (but <em>is</em> an object) in it.</p>
+<div class="update">
 <p><em>Update 2011/10/23:</em> I was wrongly using an int array here. Changed it to <code>string[]</code>. I didn't realize only arrays of reference types are covariant in Java.
 </p>
 </div>
@@ -226,7 +229,7 @@ print(numbers.contains(2));
 <p>There&rsquo;s a type error here according to most static type systems. We&rsquo;re
 passing a <code>List&lt;int&gt;</code> to a function that takes a <code>List&lt;Object&gt;</code>, which
 relies on <a href="http://en.wikipedia.org/wiki/Covariance_and_contravariance_%28computer_science%29">covariance</a>, but that isn&rsquo;t statically safe. This <code>contains</code>
-function <em>could</em> call <code>collection.add("not an int")</code> and that would be an
+function <em>could</em> call <code>collection.add(&quot;not an int&quot;)</code> and that would be an
 error.</p>
 <p>However, it <em>doesn&rsquo;t actually do that</em>. It&rsquo;s using the collection in a way
 that&rsquo;s perfectly safe with covariance. By loosening the type system, and
@@ -244,7 +247,8 @@ you run this:</p>
 <span class="t">bool</span> <span class="i">b</span> <span class="o">=</span> <span class="s">&#39;not a bool either&#39;</span><span class="p">;</span>
 <span class="t">num</span> <span class="i">wtf</span> <span class="o">=</span> <span class="i">i</span> <span class="o">+</span> <span class="i">b</span><span class="p">;</span>
 <span class="i">print</span><span class="p">(</span><span class="i">wtf</span><span class="p">);</span> <span class="c">// &quot;not intnot a bool either&quot;.</span></pre>
-<p>This probably seems a little odd.</p><img alt="Your type errors will blot out the sun! Then we will code in the shade." src="/image/2011/10/daaart.jpeg" class="framed"/>
+<p>This probably seems a little odd.</p>
+<img alt="Your type errors will blot out the sun! Then we will code in the shade." src="/image/2011/10/daaart.jpeg" class="framed"/>
 <p>Maybe more than a little odd. In production mode, Dart behaves exactly as if it were a dynamically-typed language. Imagine if you decided to write your JavaScript like this (not that anyone would be <a href="https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler">crazy enough to do that</a>):</p>
 <pre class="highlight language-javascript"><span class="k">var</span> <span class="c">/* int */</span> <span class="i">i</span> <span class="o">=</span> <span class="s">&#39;not int&#39;</span><span class="p">;</span>
 <span class="k">var</span> <span class="c">/* bool */</span> <span class="i">b</span> <span class="o">=</span> <span class="s">&#39;not a bool either&#39;</span><span class="p">;</span>

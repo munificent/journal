@@ -70,6 +70,7 @@
       <a href="/category/roguelike">roguelike</a>
       </div>
 </nav>
+
 <style>
 canvas {
   display: inline-block;
@@ -88,8 +89,9 @@ up to the deep, abiding feeling of accomplishment you get from slaying the final
 boss on nightmare mode.</p>
 <p>The roguelike genre standardizes many of these, and one of my favorites is the
 joy of <em>exploring the dungeon</em>. You start out on a black screen, only one tiny
-room visible. As you walk around, the map incrementally fills in&mdash;a perfect
-graphical representation of your own knowledge and mastery increasing.</p><figure>
+room visible. As you walk around, the map incrementally fills in—a perfect
+graphical representation of your own knowledge and mastery increasing.</p>
+<figure>
 <canvas id="explore">Sorry, you need canvas support for this demo.</canvas>
 <figcaption>Click and drag the hero to explore. Click walls and floors to
 alter the dungeon.</figcaption>
@@ -131,7 +133,8 @@ made more sense to me.</p>
 <p>If you have the mind of a programmer, the first thing you do when presented with
 a problem is to break it into multiple (hopefully) smaller problems. Our goal is
 to calculate the entire field of view surrounding the hero, but we can slice
-that 360&deg; problem into 45&deg; pie pieces. One wedge looks like this:</p><figure>
+that 360° problem into 45° pie pieces. One wedge looks like this:</p>
+<figure>
 <canvas id="octant">Sorry, you need canvas support for this demo.</canvas>
 <figcaption>Click to paint a wedge.</figcaption>
 </figure>
@@ -149,10 +152,10 @@ can paint every tile in that triangle like so:</p>
 field around the hero. The above code is most of the way there. If you squint,
 you can see there are two coordinate systems. The <code>row</code> and <code>col</code> variables are
 in the octant&rsquo;s coordinate space. Meanwhile, <code>x</code> and <code>y</code> are in real tile
-space&mdash;what you see on screen.</p>
+space—what you see on screen.</p>
 <p>The first two lines inside the loops map octant space to tile space. Using just
 <code>+</code> and <code>-</code> and <code>row</code> and <code>col</code>, there are eight ways to calculate <code>x</code> and <code>y</code>.
-Each represents a reflection or 90&deg; rotation of the original octant. If we
+Each represents a reflection or 90° rotation of the original octant. If we
 enumerate them all, we get:</p>
 <pre class="highlight language-dart"><span class="t">Vec</span> <span class="i">transformOctant</span><span class="p">(</span><span class="t">int</span> <span class="i">row</span><span class="p">,</span> <span class="t">int</span> <span class="i">col</span><span class="p">,</span> <span class="t">int</span> <span class="i">octant</span><span class="p">)</span> <span class="p">{</span>
   <span class="k">switch</span> <span class="p">(</span><span class="i">octant</span><span class="p">)</span> <span class="p">{</span>
@@ -168,7 +171,8 @@ enumerate them all, we get:</p>
 <span class="p">}</span></pre>
 <p>Each case represents a different octant, starting at the top and going clockwise
 around the circle. Painting them all covers the whole view (with a bit of
-innocuous overlap):</p><figure>
+innocuous overlap):</p>
+<figure>
 <canvas id="octants">Sorry, you need canvas support for this demo.</canvas>
 <figcaption>Click to paint the whole view.</figcaption>
 </figure>
@@ -179,7 +183,8 @@ eight times, once for each octant.</p>
 <p>Another way to simplify a problem is solve its negation, and that&rsquo;s what this
 algorithm does. Instead of calculating which tiles are visible, it figures out
 which are hidden, which puts it in a family of algorithms that do &ldquo;shadow
-casting&rdquo;. Before I explain it, try it out yourself:</p><figure>
+casting&rdquo;. Before I explain it, try it out yourself:</p>
+<figure>
 <canvas id="shadow-cast">Sorry, you need canvas support for this demo.</canvas>
 <figcaption>Drag the slider up to advance the shadow line. Click anywhere
 else to change the dungeon.</figcaption>
@@ -481,7 +486,9 @@ the winner, but honestly I was too lazy to do that. I will say that this has
 never shown up as a performance bottleneck when I&rsquo;ve profiled the game. That&rsquo;s
 good enough for me, and I hope this will be helpful for you too.</p>
 <p>If you want to see all of the code for these demos, it&rsquo;s <a href="https://github.com/munificent/fov">here</a>. Or, in
-the context of <a href="https://github.com/munificent/hauberk">my game</a> <a href="https://github.com/munificent/hauberk/blob/afb52670ab0650aff97cb112d752a6b49f8593a4/lib/src/engine/stage/fov.dart">here</a>.</p><script type="application/dart" src="/code/2015-09-07-what-the-hero-sees/main.dart"></script><script src="/code/2015-09-07-what-the-hero-sees/packages/browser/dart.js"></script>
+the context of <a href="https://github.com/munificent/hauberk">my game</a> <a href="https://github.com/munificent/hauberk/blob/afb52670ab0650aff97cb112d752a6b49f8593a4/lib/src/engine/stage/fov.dart">here</a>.</p>
+<script type="application/dart" src="/code/2015-09-07-what-the-hero-sees/main.dart"></script>
+<script src="/code/2015-09-07-what-the-hero-sees/packages/browser/dart.js"></script>
 <div class="comments">
   <div id="disqus_thread"></div>
   <script type="text/javascript">

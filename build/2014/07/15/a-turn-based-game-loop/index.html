@@ -72,6 +72,7 @@
       <a href="/category/roguelike">roguelike</a>
       </div>
 </nav>
+
 <style>
 canvas {
   padding: 6px;
@@ -84,12 +85,13 @@ canvas {
 <p>Now that <a href="http://munificent.github.io/hauberk/">my roguelike</a> written in <a href="http://dartlang.org">Dart</a> is <a href="https://github.com/munificent/hauberk">open source</a>, I wanted to talk about a piece of it that I put a lot of time into. Well,
 I actually poured way too much of my life into lots of parts of this game. Maybe
 I&rsquo;ll write about those too, but for now let&rsquo;s start where most games start: with
-the <em>game loop</em>.</p><figure>
-  <img class="framed" src="/image/2014/08/snapshot.jpg">
-  <figcaption>Here's the game I'm talking about. You can play it
-  <a href="http://munificent.github.io/hauberk/">here</a>. Don't get freaked
-  out by all of the text below! There's interactive demos just a few paragraphs
-  down!</figcaption>
+the <em>game loop</em>.</p>
+<figure>
+<img class="framed" src="/image/2014/08/snapshot.jpg">
+<figcaption>Here's the game I'm talking about. You can play it
+<a href="http://munificent.github.io/hauberk/">here</a>. Don't get freaked
+out by all of the text below! There's interactive demos just a few paragraphs
+down!</figcaption>
 </figure>
 <p>I&rsquo;m <a href="http://gameprogrammingpatterns.com/">a bit obsessed</a> with software architecture in games. Since this
 roguelike is my hobby project, I&rsquo;ve fully indulged myself. You know that guy who
@@ -202,7 +204,8 @@ all of the inventory management actions don&rsquo;t apply to them.)</p>
 <p>We&rsquo;ve got a basic loop working now, but our game is a bit <em>too</em> turn-based.
 Every monster and the hero all proceed in lockstep. You move one step, they all
 move one step, kind of like the ancient <a href="http://en.wikipedia.org/wiki/Robots_(BSD_game)">Robots</a> game. You can never outrun or
-be outrun. See for yourself:</p><figure>
+be outrun. See for yourself:</p>
+<figure>
 <canvas id="same-speed" tabindex="1">Sorry, you need canvas support for this
 demo.</canvas>
 <figcaption>Use arrow keys or <code>iopkl;,./</code> to move. Press
@@ -236,7 +239,8 @@ could have an actor that gets five moves for every seven moves another actor
 gets if you wanted. (Of course, what you&rsquo;d see during game play is that every
 now and then the second actor would get a double turn. It&rsquo;s just that the &ldquo;every
 now and then&rdquo; averages out to 7/5 over time.)</p>
-<p>Enough verbiage, let&rsquo;s see it in action:</p><figure>
+<p>Enough verbiage, let&rsquo;s see it in action:</p>
+<figure>
 <canvas id="speed-bars" tabindex="2">Sorry, you need canvas support for this
 demo.</canvas>
 <figcaption>Same controls before but the game loop is slowed down so you can
@@ -388,7 +392,8 @@ happened. It&rsquo;s as simple as:</p>
 will handle them gracefully. It also keeps all of the code for a single
 mechanic, including validation, in one place: in the relevant action. Yay for
 encapsulation!</p>
-<p>Now, try braining yourself against the dungeon&rsquo;s stone boundary:</p><figure>
+<p>Now, try braining yourself against the dungeon&rsquo;s stone boundary:</p>
+<figure>
 <canvas id="safe-fail" tabindex="3">Sorry, you need canvas support for this demo.</canvas>
 </figure>
 <h2 id="do-what-i-mean-not-what-i-said"><a href="#do-what-i-mean-not-what-i-said">Do what I mean, not what I said<span class="anchor">#do-what-i-mean-not-what-i-said</span></a></h2>
@@ -470,7 +475,8 @@ action system handles opening doors to get there and attacking the hero when it
 reaches them. When the monster can&rsquo;t figure out where to go, it rests
 automatically.</p>
 <p>Believe me, anything you can do to simplify your AI code is a good idea. Enough
-jibber-jabber, let&rsquo;s see it in action:</p><figure>
+jibber-jabber, let&rsquo;s see it in action:</p>
+<figure>
 <canvas id="alternate" tabindex="4">Sorry, you need canvas support for this
 demo.</canvas>
 </figure>
@@ -498,7 +504,9 @@ should in turn trigger a cascading conflagration.</p>
 carve out a few more standalone demos and hack up some prose, I&rsquo;ll show you how.
 In the meantime, the code for the game is <a href="https://github.com/munificent/hauberk">here</a>, and the code for
 the demos in this post are <a href="https://github.com/munificent/a-turn-based-game-loop">here</a>.</p>
-<p>If you want to try out the game, you can <a href="http://munificent.github.io/hauberk/">play it here</a>.</p><script type="application/dart" src="/code/2014-07-15-a-turn-based-game-loop/main.dart"></script><script src="/code/2014-07-15-a-turn-based-game-loop/packages/browser/dart.js"></script>
+<p>If you want to try out the game, you can <a href="http://munificent.github.io/hauberk/">play it here</a>.</p>
+<script type="application/dart" src="/code/2014-07-15-a-turn-based-game-loop/main.dart"></script>
+<script src="/code/2014-07-15-a-turn-based-game-loop/packages/browser/dart.js"></script>
 <div class="comments">
   <div id="disqus_thread"></div>
   <script type="text/javascript">

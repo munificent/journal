@@ -81,7 +81,8 @@ hanging.</p>
 here to&hellip; keep you hanging. Alas, you are at the mercy of my wandering
 attention span! Instead of game loops, today we&rsquo;re going to talk about possibly
 the most fun and challenging part of making a roguelike: generating dungeons!</p>
-<p>Go ahead and click the little box below to see what we end up with:</p><figure class="wide">
+<p>Go ahead and click the little box below to see what we end up with:</p>
+<figure class="wide">
 <canvas id="enchilada" width="570" height="390">Sorry, you need canvas
 support for this demo.</canvas>
 <figcaption>Click it again to restart it.</figcaption>
@@ -200,8 +201,9 @@ pretty simple:</p>
 previously placed one. To avoid a possible infinite loop, instead of trying
 until a certain number of rooms are successfully <em>placed</em>, I do a fixed number
 of <em>attempts</em> to place rooms. Failure becomes more common as the dungeon gets
-fuller&mdash;after all, you can only fit so many rooms in a given area&mdash;but
-tuning this gives you some control over room density, like so:</p><figure class="wide">
+fuller—after all, you can only fit so many rooms in a given area—but
+tuning this gives you some control over room density, like so:</p>
+<figure class="wide">
 <canvas id="rooms">
 Sorry, you need canvas support for this demo.
 </canvas>
@@ -265,7 +267,8 @@ placed.</p>
 <p>Of course, if you do that starting with a perfect maze and run to completion,
 you&rsquo;ll erase the whole maze! A perfect maze has no loops so <em>everything</em> is a
 dead end if you follow passages long enough. Jamis&rsquo; solution is to not erase
-<em>all</em> of the dead ends, just some. It stops after a while. Something like this:</p><figure class="wide">
+<em>all</em> of the dead ends, just some. It stops after a while. Something like this:</p>
+<figure class="wide">
 <canvas id="dead-ends">
 Sorry, you need canvas support for this demo.
 </canvas>
@@ -302,13 +305,14 @@ If you let it carve into existing passages, you&rsquo;d get loops.</p>
 shaped areas that surround the rooms. In other words, a maze generator is a
 randomized <a href="http://en.wikipedia.org/wiki/Flood_fill">flood fill</a> algorithm. Run this on every solid region between the
 rooms and we&rsquo;re left with the entire dungeon packed full of disconnected rooms
-and mazes.</p><figure class="wide">
-  <canvas id="maze-fill">
-      Sorry, you need canvas support for this demo.
-  </canvas>
-  <figcaption>
-    Each color here represents a different region of connected tiles.
-  </figcaption>
+and mazes.</p>
+<figure class="wide">
+<canvas id="maze-fill">
+Sorry, you need canvas support for this demo.
+</canvas>
+<figcaption>
+Each color here represents a different region of connected tiles.
+</figcaption>
 </figure>
 <p>Often, a single large maze ends up filling all of the interstitial areas between
 the rooms. But if you look carefully (and maybe click a few times to generate
@@ -330,7 +334,8 @@ that each unconnected region is only a single tile away from its neighbors.</p>
 <p>Adjacent to two regions of different colors.</p>
 </li>
 </ol>
-<p>Here they are highlighted:</p><figure class="wide">
+<p>Here they are highlighted:</p>
+<figure class="wide">
 <canvas id="connectors">
 Sorry, you need canvas support for this demo.
 </canvas>
@@ -421,7 +426,8 @@ browser</a>. The code for these demos is <a href="https://github.com/munificent/
 gnarly. Making them animated adds a lot of complexity. Instead, <a href="https://github.com/munificent/hauberk/blob/db360d9efa714efb6d937c31953ef849c7394a39/lib/src/content/dungeon.dart">here</a> is
 the much cleaner implementation my game uses.</p>
 <p>As a bonus for making it this far, here&rsquo;s a super dense giant dungeon. I find it
-hypnotic:</p><figure class="wide">
+hypnotic:</p>
+<figure class="wide">
 <canvas id="giant">
 Sorry, you need canvas support for this demo.
 </canvas>
@@ -437,8 +443,10 @@ Sorry, you need canvas support for this demo.
 <output for="giant-wiggle" id="giant-wiggle-output">50</output></p>
 <p><label for="giant-speed">Speed:</label>
 <input type="range" id="giant-speed" min="1" value="10" max="100">
-<output for="giant-speed" id="giant-speed-output">10</output></p></figcaption>
-</figure><script src="/code/2014-12-21-rooms-and-mazes/main.dart.js"></script>
+<output for="giant-speed" id="giant-speed-output">10</output></p>
+</figcaption>
+</figure>
+<script src="/code/2014-12-21-rooms-and-mazes/main.dart.js"></script>
 <div class="comments">
   <div id="disqus_thread"></div>
   <script type="text/javascript">

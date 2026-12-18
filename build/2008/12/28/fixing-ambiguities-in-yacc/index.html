@@ -123,7 +123,7 @@ are some examples:</p>
 how does the grammar know to make it left-associative? In the fourth, how does
 it know to do the function application before the addition?</p>
 <h2 id="lexing-and-parsing-briefly"><a href="#lexing-and-parsing-briefly">Lexing and parsing (briefly)<span class="anchor">#lexing-and-parsing-briefly</span></a></h2>
-<p>You and I are both smart enough to <a href="http://www.google.com/search?hl=en&#038;q=lex%20tutorial">figure out</a> how to lex the above.
+<p>You and I are both smart enough to <a href="http://www.google.com/search?hl=en&q=lex%20tutorial">figure out</a> how to lex the above.
 Let&rsquo;s assume we&rsquo;ve got a working lexer that emits following tokens: <code>INT</code>,
 <code>FUNCTION</code>, <code>OPERATOR</code>, <code>LPAREN</code>, <code>RPAREN</code>, and <code>SEMI</code>.</p>
 <p>Likewise, I&rsquo;m not going to cover setting up yacc or discuss the <a href="http://en.wikipedia.org/wiki/Abstract_syntax_tree">AST</a>
@@ -308,7 +308,7 @@ action step for parentheses. Its effect is handled totally by the parser and
 simply affects the shape of the AST generated.</p>
 <h2 id="conclusion"><a href="#conclusion">Conclusion<span class="anchor">#conclusion</span></a></h2>
 <p>I&rsquo;m still far from an expert when it comes to yacc. The reason I had to infer
-this from an old C reference is because I don&rsquo;t have any <a href="http://books.google.com/books?id=YrzpxNYegEkC&#038;dq=lex+and+yacc&#038;printsec=frontcover&#038;source=bn&#038;hl=en&#038;sa=X&#038;oi=book_result&#038;resnum=4&#038;ct=result">books</a> on the
+this from an old C reference is because I don&rsquo;t have any <a href="http://books.google.com/books?id=YrzpxNYegEkC&dq=lex+and+yacc&printsec=frontcover&source=bn&hl=en&sa=X&oi=book_result&resnum=4&ct=result">books</a> on the
 subject, so there may be entirely inane things going on here I&rsquo;m not aware of,
 but I <em>think</em> this is a sound technique. For your own grammars, it&rsquo;s still
 worth considering using the precedence and associativity built into yacc, but

@@ -102,7 +102,7 @@ fiber to yield. For example:</p>
 <span class="i">print</span><span class="p">(</span><span class="s">&quot;Before&quot;</span><span class="p">)</span>
 <span class="i">print</span><span class="p">(</span><span class="s">&quot;After&quot;</span><span class="p">)</span></pre>
 <p>This program will create a second fiber (but not switch to it). Then it gets to
-<code>print("Before")</code> in the main fiber. Since printing is IO, that switches to the
+<code>print(&quot;Before&quot;)</code> in the main fiber. Since printing is IO, that switches to the
 second fiber. That in turn queues up <em>its</em> <code>print</code> and suspends again, so the
 main fiber resumes. Ultimately, it prints:</p>
 <pre class="highlight language-text">Before

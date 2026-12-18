@@ -78,7 +78,7 @@ optional types</a> in favor of a full static type system
 with inference.</p>
 </div>
 <p>One of the really cool parts about being involved with <a href="http://dart.dev">Dart</a> is that I get a
-lot of first-hand experience with an optionally-typed language. I&rsquo;ve been
+lot of first-hand experience with an optionally-typed language. I’ve been
 <a href="/2010/08/31/type-checking-a-dynamic-language/">fascinated</a> <a href="/2010/09/01/a-type-checking-conundrum/">by</a> <a href="/2010/10/29/bootstrapping-a-type-system/">optional typing</a> for a while, but there are few
 opportunities to actually try it out on non-trivial code. With Dart, I get to
 use an optionally typed language whose lineage goes right back to <a href="http://www.strongtalk.org/">one of the
@@ -87,51 +87,51 @@ original wellsprings</a>.</p>
 initially considered it just sort of halfway between dynamic and static typing,
 like a 50/50 blend. It turns out, I think, that is more different than that. If
 there is a line between dynamic languages and static ones, optionally typed ones
-aren&rsquo;t on that line. They float off in their own axis <a href="http://en.wikipedia.org/wiki/Complex_plane">like imaginary
+aren’t on that line. They float off in their own axis <a href="http://en.wikipedia.org/wiki/Complex_plane">like imaginary
 numbers</a>. In fact, I think they go off in <em>multiple</em> axes.</p>
 <p>Before I go into how I <em>think</em> about them, I should probably lay down the basic
-semantics. Here&rsquo;s the super science breakdown on how optional types work in
+semantics. Here’s the super science breakdown on how optional types work in
 Dart. If you want a more, uh, professional treatment, you can also check out
-<a href="https://web.archive.org/web/20120113015751/http://www.dartlang.org/articles/optional-types/">Gilad&rsquo;s less rambling version</a>.</p>
+<a href="https://web.archive.org/web/20120113015751/http://www.dartlang.org/articles/optional-types/">Gilad’s less rambling version</a>.</p>
 <h2 id="type-annotations-are-optional"><a href="#type-annotations-are-optional">Type annotations are optional<span class="anchor">#type-annotations-are-optional</span></a></h2>
-<p>At it&rsquo;s heart, Dart is a dynamically typed language, so you can code without any
+<p>At it’s heart, Dart is a dynamically typed language, so you can code without any
 annotations:</p>
 <pre class="highlight language-dart"><span class="i">sum</span><span class="p">(</span><span class="i">a</span><span class="p">,</span> <span class="i">b</span><span class="p">)</span> <span class="p">{</span>
   <span class="k">var</span> <span class="i">result</span> <span class="o">=</span> <span class="i">a</span> <span class="o">+</span> <span class="i">b</span><span class="p">;</span>
   <span class="k">return</span> <span class="i">result</span><span class="p">;</span>
 <span class="p">}</span></pre>
-<p>Here, you&rsquo;ve said that <code>a</code>, <code>b</code>, and <code>result</code> can be any type at all and that&rsquo;s
+<p>Here, you’ve said that <code>a</code>, <code>b</code>, and <code>result</code> can be any type at all and that’s
 OK. But you can also choose to provide a type annotation in all of the usual
-places&mdash;variable declarations, function parameters, or fields, and return
+places—variable declarations, function parameters, or fields, and return
 types. So this is valid too:</p>
 <pre class="highlight language-dart"><span class="t">num</span> <span class="i">sum</span><span class="p">(</span><span class="t">num</span> <span class="i">a</span><span class="p">,</span> <span class="t">num</span> <span class="i">b</span><span class="p">)</span> <span class="p">{</span>
   <span class="k">var</span> <span class="i">result</span> <span class="o">=</span> <span class="i">a</span> <span class="o">+</span> <span class="i">b</span><span class="p">;</span>
   <span class="k">return</span> <span class="i">result</span><span class="p">;</span>
 <span class="p">}</span></pre>
-<p>Now we&rsquo;ve stated our intent that <code>a</code> and <code>b</code> hold numbers. We&rsquo;ve also said that
-<code>sum()</code> should return a number. Note that we didn&rsquo;t annotate <code>result</code>. It can
+<p>Now we’ve stated our intent that <code>a</code> and <code>b</code> hold numbers. We’ve also said that
+<code>sum()</code> should return a number. Note that we didn’t annotate <code>result</code>. It can
 still be anything. Dart lets you mix and match untyped and typed code, so here
 the result of a <code>a + b</code> is assigned to an untyped variable. Likewise, we get the
 untyped <code>result</code> and use it as the return value for a function with a typed
 return.</p>
 <p>This mixing and matching is important because it means you can gradually fold
-types into your code. You can leave them all off while you&rsquo;re prototyping and
-then start filling them in as you&rsquo;ve nailed down the design.</p>
+types into your code. You can leave them all off while you’re prototyping and
+then start filling them in as you’ve nailed down the design.</p>
 <h3 id="tools-can-use-them"><a href="#tools-can-use-them">Tools can use them<span class="anchor">#tools-can-use-them</span></a></h3>
-<p>OK, so you&rsquo;ve sprinkled some types through your code. Why bother? What do they
-do? The most basic &ldquo;feature&rdquo; that, surprisingly, does add value, is that they
+<p>OK, so you’ve sprinkled some types through your code. Why bother? What do they
+do? The most basic “feature” that, surprisingly, does add value, is that they
 help document your code. Other people reading it can see what types you expect
 variables to be.</p>
-<p>The next step up on the scale of usefulness is that, since they&rsquo;re in the code,
+<p>The next step up on the scale of usefulness is that, since they’re in the code,
 tools like IDEs, compilers, and linters are free to do whatever analysis they
 want using them. Dart does two favors for anyone writing an editor for it:</p>
 <ol>
 <li>
 <p><strong>Types have a built-in declarative syntax.</strong> Unlike JavaScript, Python and
-other dynamic languages, Dart doesn&rsquo;t use an <em>imperative</em> syntax for
+other dynamic languages, Dart doesn’t use an <em>imperative</em> syntax for
 defining types. The grammar for classes and interfaces is essentially
 static. That means an editor can figure out all of the methods a type
-supports just by parsing a source file. There&rsquo;s no runtime modifcation or
+supports just by parsing a source file. There’s no runtime modifcation or
 monkey-patching that it needs to worry about.</p>
 </li>
 <li>
@@ -144,10 +144,10 @@ statically-typed languages.</p>
 </li>
 </ol>
 <h3 id="they-can-be-checked-at-runtime"><a href="#they-can-be-checked-at-runtime">They can be checked at runtime<span class="anchor">#they-can-be-checked-at-runtime</span></a></h3>
-<p>But tooling is gilding the lily. When you&rsquo;re talking about types, you expect,
-you know, a <em>type checker</em>. You have that too (at least in the VM&mdash;what types
+<p>But tooling is gilding the lily. When you’re talking about types, you expect,
+you know, a <em>type checker</em>. You have that too (at least in the VM—what types
 mean when compiled to JS is another interesting story). When you run in checked
-mode, every type annotation gets checked at runtime. It&rsquo;s as if every line of
+mode, every type annotation gets checked at runtime. It’s as if every line of
 code like this:</p>
 <pre class="highlight language-dart"><span class="t">int</span> <span class="i">i</span> <span class="o">=</span> <span class="i">someFunction</span><span class="p">();</span></pre>
 <p>Turns into (more or less, simplifying things a bit) this:</p>
@@ -156,17 +156,17 @@ code like this:</p>
 <span class="k">var</span> <span class="i">i</span> <span class="o">=</span> <span class="i">_temp</span><span class="p">;</span></pre>
 <p>You can think of every type annotation as an <em>expectation</em>: this thing <em>should</em>
 be a number here. In checked mode, the VM will constantly validate your
-expectations and stop if something doesn&rsquo;t hold.</p>
-<p>It&rsquo;s important to note that these checks are done <em>dynamically</em>, at runtime.
-There isn&rsquo;t a separate static type checking pass. For example, if you have code
+expectations and stop if something doesn’t hold.</p>
+<p>It’s important to note that these checks are done <em>dynamically</em>, at runtime.
+There isn’t a separate static type checking pass. For example, if you have code
 like this:</p>
 <pre class="highlight language-dart"><span class="k">if</span> <span class="p">(</span><span class="n">2</span> <span class="o">==</span> <span class="n">3</span><span class="p">)</span> <span class="p">{</span>
   <span class="c">// Should never get here.</span>
   <span class="t">int</span> <span class="i">i</span> <span class="o">=</span> <span class="s">&#39;not int&#39;</span><span class="p">;</span>
 <span class="p">}</span></pre>
-<p>You won&rsquo;t see a type error here because execution never actually gets inside the
-<code>if</code> block. You may be rightly wondering why in the hell you&rsquo;d want to wait
-until runtime to find a type error instead of doing it statically. Dart&rsquo;s take
+<p>You won’t see a type error here because execution never actually gets inside the
+<code>if</code> block. You may be rightly wondering why in the hell you’d want to wait
+until runtime to find a type error instead of doing it statically. Dart’s take
 is that you can do both.</p>
 <p>Note that we said earlier that tools <em>can</em> do static type checking if they want.
 What Dart does is <em>also</em> give you the option to perform those checks at runtime.
@@ -176,45 +176,45 @@ checks. Consider this Java code:</p>
 <pre class="highlight language-java"><span class="t">String</span><span class="p">[]</span> <span class="i">array</span> <span class="o">=</span> <span class="k">new</span> <span class="t">String</span><span class="p">[</span><span class="n">5</span><span class="p">];</span>
 <span class="t">Object</span><span class="p">[]</span> <span class="i">untyped</span> <span class="o">=</span> <span class="i">array</span><span class="p">;</span>
 <span class="i">untyped</span><span class="p">[</span><span class="n">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">123</span><span class="p">;</span> <span class="c">// Not a string.</span></pre>
-<p>Here we&rsquo;re creating an array of strings. Then we assign it to a variable whose
+<p>Here we’re creating an array of strings. Then we assign it to a variable whose
 type is an array of objects (i.e. anything). Then we try to stuff something that
-isn&rsquo;t a string (but <em>is</em> an object) in it.</p>
+isn’t a string (but <em>is</em> an object) in it.</p>
 <div class="update">
 <p><em>Update 2011/10/23:</em> I was wrongly using an int array here. Changed it to <code>string[]</code>. I didn't realize only arrays of reference types are covariant in Java.
 </p>
 </div>
-<p>The static type checker won&rsquo;t catch this because <a href="http://c2.com/cgi/wiki?JavaArraysBreakTypeSafety">arrays are covariant in
-Java</a>. That means that to ensure the last line doesn&rsquo;t crash
+<p>The static type checker won’t catch this because <a href="http://c2.com/cgi/wiki?JavaArraysBreakTypeSafety">arrays are covariant in
+Java</a>. That means that to ensure the last line doesn’t crash
 your VM, it will do a <em>runtime</em> check every time you set an element in an array
-to make sure it&rsquo;s the right type.</p>
-<p>There&rsquo;s another common case where you skirt around the static checker and rely
+to make sure it’s the right type.</p>
+<p>There’s another common case where you skirt around the static checker and rely
 on dynamic type tests: casts.</p>
 <pre class="highlight language-java"><span class="t">void</span> <span class="i">callback</span><span class="p">(</span><span class="t">Object</span> <span class="i">data</span><span class="p">)</span> <span class="p">{</span>
   <span class="c">// It&#39;s my callback, so I know the data is an int.</span>
   <span class="t">int</span> <span class="i">value</span> <span class="o">=</span> <span class="p">(</span><span class="t">Integer</span><span class="p">)</span> <span class="i">data</span><span class="p">;</span>
 <span class="p">}</span></pre>
 <p>There are times when you know more than the type system does and you just
-forcibly assert your knowledge. Doing so shouldn&rsquo;t let you just take down the VM
+forcibly assert your knowledge. Doing so shouldn’t let you just take down the VM
 (unlike in C++ where an improper type cast <em>can</em> set your house on fire), so
 every cast does a runtime check too.</p>
 <p>Since Dart lets you mix untyped and typed code, it just embraces this model of
 validating at runtime more fully. Doing so has a couple of other advantages:</p>
 <ol>
 <li>
-<p><strong>You don&rsquo;t have to rely on your type system for security.</strong> Java tries to
-rely on the type system and bytecode verification to ensure that code can&rsquo;t
-maliciously break the security guarantees of the VM. From what I&rsquo;ve heard,
+<p><strong>You don’t have to rely on your type system for security.</strong> Java tries to
+rely on the type system and bytecode verification to ensure that code can’t
+maliciously break the security guarantees of the VM. From what I’ve heard,
 doing so turned out to be unbelievably complicated.</p>
 <p>Dart, on the other hand, can rely on a much simpler runtime model
 (isolates) to ensure security boundaries.</p>
 </li>
 <li>
 <p><strong>The type system can be less pessimistic.</strong> Static type systems, by their
-fundamental nature, are pessimistic. Since they don&rsquo;t know what <em>actual</em>
+fundamental nature, are pessimistic. Since they don’t know what <em>actual</em>
 code paths will execute at runtime and which <em>actual</em> types a variable will
 have, they err on the side of caution. They report errors for any code that
 <em>may</em> run, or any variables that <em>may</em> have the wrong type.</p>
-<p>This is good for ensuring real errors don&rsquo;t get missed, but it&rsquo;s a drag when
+<p>This is good for ensuring real errors don’t get missed, but it’s a drag when
 it reports false positives. Consider:</p>
 <pre><code>bool contains(List&lt;Object&gt; collection, Object needle) {
   for (final item in collection) {
@@ -226,21 +226,21 @@ it reports false positives. Consider:</p>
 var numbers = &lt;int&gt;[1, 2, 3, 4];
 print(numbers.contains(2));
 </code></pre>
-<p>There&rsquo;s a type error here according to most static type systems. We&rsquo;re
+<p>There’s a type error here according to most static type systems. We’re
 passing a <code>List&lt;int&gt;</code> to a function that takes a <code>List&lt;Object&gt;</code>, which
-relies on <a href="http://en.wikipedia.org/wiki/Covariance_and_contravariance_%28computer_science%29">covariance</a>, but that isn&rsquo;t statically safe. This <code>contains</code>
+relies on <a href="http://en.wikipedia.org/wiki/Covariance_and_contravariance_%28computer_science%29">covariance</a>, but that isn’t statically safe. This <code>contains</code>
 function <em>could</em> call <code>collection.add(&quot;not an int&quot;)</code> and that would be an
 error.</p>
-<p>However, it <em>doesn&rsquo;t actually do that</em>. It&rsquo;s using the collection in a way
-that&rsquo;s perfectly safe with covariance. By loosening the type system, and
+<p>However, it <em>doesn’t actually do that</em>. It’s using the collection in a way
+that’s perfectly safe with covariance. By loosening the type system, and
 relying on dynamic checks to catch <em>actual</em> errors at runtime, we can
 reduce the number of false positives that the type system chokes on.</p>
 </li>
 </ol>
 <h3 id="they-can-be-ignored-at-runtime"><a href="#they-can-be-ignored-at-runtime">They can be ignored at runtime<span class="anchor">#they-can-be-ignored-at-runtime</span></a></h3>
-<p>This is where things get weird. (Actually, if you&rsquo;re a type system person,
-they&rsquo;re already weird because covariant generics are wrong wrong wrong.) I&rsquo;ve
-been talking about checked mode, but there&rsquo;s another mode: production mode. In
+<p>This is where things get weird. (Actually, if you’re a type system person,
+they’re already weird because covariant generics are wrong wrong wrong.) I’ve
+been talking about checked mode, but there’s another mode: production mode. In
 that mode, the type annotations <em>completely ignored</em>. In other words, Dart lets
 you run this:</p>
 <pre class="highlight language-dart"><span class="t">int</span> <span class="i">i</span> <span class="o">=</span> <span class="s">&#39;not int&#39;</span><span class="p">;</span>
@@ -254,20 +254,20 @@ you run this:</p>
 <span class="k">var</span> <span class="c">/* bool */</span> <span class="i">b</span> <span class="o">=</span> <span class="s">&#39;not a bool either&#39;</span><span class="p">;</span>
 <span class="k">var</span> <span class="c">/* num */</span> <span class="i">wtf</span> <span class="o">=</span> <span class="i">i</span> <span class="o">+</span> <span class="i">b</span><span class="p">;</span>
 <span class="i">print</span><span class="p">(</span><span class="i">wtf</span><span class="p">);</span> <span class="c">// &quot;not intnot a bool either&quot;.</span></pre>
-<p>Unsurprisingly, those comments won&rsquo;t do anything at runtime. That&rsquo;s how Dart runs in production mode.</p>
+<p>Unsurprisingly, those comments won’t do anything at runtime. That’s how Dart runs in production mode.</p>
 <h2 id="how-should-you-think-of-this"><a href="#how-should-you-think-of-this">How should you think of this?<span class="anchor">#how-should-you-think-of-this</span></a></h2>
 <p>OK, so what do we have? We have a nice little syntax for jamming type
 annotations into your program. If you use them, then tools can take advantage of
 that to help you work with your code. Also, in checked mode, the VM will
 validate them for you. But in production, they are ignored.</p>
-<p>That&hellip; doesn&rsquo;t really sound much like a &ldquo;type system&rdquo; compared to other
-languages. In fact, if you try to think of it as a type system, it&rsquo;s pretty
-disappointing. It&rsquo;s more like some type&hellip; stuff. Instead of thinking of it in
+<p>That… doesn’t really sound much like a “type system” compared to other
+languages. In fact, if you try to think of it as a type system, it’s pretty
+disappointing. It’s more like some type… stuff. Instead of thinking of it in
 terms of type systems, I tried to find something else I was familiar with from
 other languages that I could map it to. It finally clicked when someone at work
 referred to them as <em>type assertions</em>.</p>
 <p><strong>Now I get it.</strong></p>
-<p>If you&rsquo;ve done C or C++ programming, you&rsquo;ve probably used <a href="http://en.wikipedia.org/wiki/Assertion_%28computing%29"><code>assert()</code></a>
+<p>If you’ve done C or C++ programming, you’ve probably used <a href="http://en.wikipedia.org/wiki/Assertion_%28computing%29"><code>assert()</code></a>
 or some flavor of it. If not, it looks like this:</p>
 <pre class="highlight language-c"><span class="t">float</span> <span class="i">divide</span><span class="p">(</span><span class="t">float</span> <span class="i">num</span><span class="p">,</span> <span class="t">float</span> <span class="i">denom</span><span class="p">)</span> <span class="p">{</span>
   <span class="i">assert</span><span class="p">(</span><span class="i">denom</span> <span class="o">!=</span> <span class="n">0</span><span class="p">);</span>
@@ -275,21 +275,21 @@ or some flavor of it. If not, it looks like this:</p>
 <span class="p">}</span></pre>
 <p>That <code>assert()</code> call evaluates its argument. If the result is false, then
 <code>assert()</code> aborts the program and starts ringing the alarm bells. Actually,
-that&rsquo;s not entirely true. <em>If you run the program in debug mode</em> and the
+that’s not entirely true. <em>If you run the program in debug mode</em> and the
 assertion fails, then it halts.</p>
-<p>Most projects have at least two build configurations. &ldquo;Debug&rdquo; is what developers
+<p>Most projects have at least two build configurations. “Debug” is what developers
 use day in and day out. It has extra diagnostic stuff like symbol table
 information for debugging, and also includes all of the assertions. But there is
-also usually a &ldquo;release&rdquo; mode. This is the build you ship to customers and run
+also usually a “release” mode. This is the build you ship to customers and run
 in production. In that mode, the assertions are compiled out. They are erased
 completely. Sound familiar?</p>
-<p>Now why on Earth would you want to disable your asserts in release mode? Isn&rsquo;t
+<p>Now why on Earth would you want to disable your asserts in release mode? Isn’t
 that like wearing your life jacket to boating class and then taking it off when
 you go out on the water?</p>
 <p>It turns out that removing your asserts at runtime actually has a few advantages:</p>
 <ol>
 <li>
-<p><strong>It&rsquo;s faster.</strong> All of those assert conditions have to be executed and
+<p><strong>It’s faster.</strong> All of those assert conditions have to be executed and
 checked at runtime. That can add a lot of runtime overhead. When I used to
 be a game developer, debug builds of games typically ran much slower than
 release. (Playing a videogame running at four frames a second is a strange
@@ -297,21 +297,21 @@ skill to cultivate.)</p>
 </li>
 <li>
 <p><strong>The app should try its hardest to continue.</strong> Once your program is in the
-customer&rsquo;s hands, you <em>really</em> don&rsquo;t want it to crash. It&rsquo;s possible that
+customer’s hands, you <em>really</em> don’t want it to crash. It’s possible that
 some of those assertions are bogus and the app will still actually work if
 you run past a failed one. Sure, in rehearsal you stop on the first wrong
 note, but once the audience sits down and the curtains go up, <em>the show must
 go on.</em></p>
 </li>
 <li>
-<p><strong>The user can&rsquo;t handle a failed assertion anyway.</strong> If you <em>were</em> to let
+<p><strong>The user can’t handle a failed assertion anyway.</strong> If you <em>were</em> to let
 the asserts remain in release mode, what do you do when one fails? In
 debug mode, a failed assertion will do all sorts of helpful stuff like
 show a stack trace with line numbers, maybe do a heap dump. All that is
-really helpful&hellip; if you&rsquo;re a programmer on the project.</p>
-<p>If you&rsquo;re just Joan User, that&rsquo;s utterly useless (and may be a security
+really helpful… if you’re a programmer on the project.</p>
+<p>If you’re just Joan User, that’s utterly useless (and may be a security
 hazard!) The best the app could hope to do is show a sad face error message
-and restart. There&rsquo;s nothing an end user can productively do with the
+and restart. There’s nothing an end user can productively do with the
 knowledge that a bug in the code itself has manifested.</p>
 </li>
 </ol>
@@ -328,21 +328,21 @@ JavaScript if you really wanted to.</p>
 the language itself, Dart makes it easy for tools to parse those type
 annotations too and provide more contextual information about your code.</p>
 <h2 id="is-it-a-type-system"><a href="#is-it-a-type-system">Is it a type system?<span class="anchor">#is-it-a-type-system</span></a></h2>
-<p>The term &ldquo;type system&rdquo; carries a lot of implied assumptions and meaning with it.
+<p>The term “type system” carries a lot of implied assumptions and meaning with it.
 If you take what you know about type systems and look at Dart through that lens,
 you will be disappointed, infuriated, and/or confused.</p>
-<p>This doesn&rsquo;t mean Dart&rsquo;s approach to types is a <em>bad feature</em>, just that it&rsquo;s
-not what you think it is. Meatloaf is a pretty terrible dessert, but it&rsquo;s a fine
-entrée. If you don&rsquo;t think about type systems and just ask yourself &ldquo;is the set
-of features that Dart provides helpful in writing code?&rdquo;, I think the answer is
-&ldquo;yes&rdquo;. It&rsquo;s just not helpful in exactly the same way that type systems in other
+<p>This doesn’t mean Dart’s approach to types is a <em>bad feature</em>, just that it’s
+not what you think it is. Meatloaf is a pretty terrible dessert, but it’s a fine
+entrée. If you don’t think about type systems and just ask yourself “is the set
+of features that Dart provides helpful in writing code?”, I think the answer is
+“yes”. It’s just not helpful in exactly the same way that type systems in other
 languages help.</p>
-<p>I don&rsquo;t really think of Dart as having a <em>type system.</em> I think of it as having
+<p>I don’t really think of Dart as having a <em>type system.</em> I think of it as having
 <em>type requirements</em>. I can use types to define what the APIs of my library
 expect (preconditions) and promise to deliver (postconditions). At runtime,
 those assertions will be validated so I can figure out which side is failing to
 live up to its obligation.</p>
-<p>I find that&rsquo;s a pretty handy tool to have, and it&rsquo;s really nice to get that
+<p>I find that’s a pretty handy tool to have, and it’s really nice to get that
 without having to give up the simplicity and flexibility of a dynamically typed
 language.</p>
 <div class="comments">

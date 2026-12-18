@@ -26,7 +26,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <title>
-    Stupid Magpie Tricks (Or: Yes, I&rsquo;m Making a Programming Language Like Everyone Else) &ndash; journal.stuffwithstuff.com
+    Stupid Magpie Tricks (Or: Yes, I’m Making a Programming Language Like Everyone Else) &ndash; journal.stuffwithstuff.com
   </title>
 
   <script src="/aside.js"></script>
@@ -52,8 +52,8 @@
 <article>
 <h1>
   <a href="/2009/04/26/stupid-magpie-tricks-or-yes-im-making-a-programming-language-like-everyone-else/" rel="bookmark"
-     title="Permanent Link to Stupid Magpie Tricks (Or: Yes, I&rsquo;m Making a Programming Language Like Everyone Else)">
-    Stupid Magpie Tricks (Or: Yes, I&rsquo;m Making a Programming Language Like Everyone Else)
+     title="Permanent Link to Stupid Magpie Tricks (Or: Yes, I’m Making a Programming Language Like Everyone Else)">
+    Stupid Magpie Tricks (Or: Yes, I’m Making a Programming Language Like Everyone Else)
   </a>
 </h1>
 <nav>
@@ -70,22 +70,22 @@
       <a href="/category/magpie">magpie</a>
       </div>
 </nav>
-<p>This blog has been collecting dust for several months now. Not because I haven&rsquo;t
-been doing anything, quite the opposite. I&rsquo;ve been spending all my free time
+<p>This blog has been collecting dust for several months now. Not because I haven’t
+been doing anything, quite the opposite. I’ve been spending all my free time
 hacking on a little programming language project: Magpie.</p>
 <p>Yesterday, I finally <a href="https://github.com/munificent/magpie-csharp">put it online where people can get to it</a>. Feel free
-to have a look, although it&rsquo;s got a good ways to go before I&rsquo;d describe it as
+to have a look, although it’s got a good ways to go before I’d describe it as
 really useful.</p>
 <div class="update">
 <p><em>Update 2011/08/16:</em> Magpie lives in <a href="https://github.com/munificent/magpie-csharp">GitHub</a> now.</p>
 </div>
-<p>I hate &ldquo;general announcement&rdquo; blog posts, especially on my blog because it&rsquo;s not
-like people read this just to find out what <em>I&rsquo;m</em> doing, so to try to make this
-at least a little bit interesting, here&rsquo;s some stupid Magpie tricks: things that
+<p>I hate “general announcement” blog posts, especially on my blog because it’s not
+like people read this just to find out what <em>I’m</em> doing, so to try to make this
+at least a little bit interesting, here’s some stupid Magpie tricks: things that
 are doable or easy in Magpie that can be a pain in other languages.</p>
 <h2 id="constructor-function-references"><a href="#constructor-function-references">Constructor function references<span class="anchor">#constructor-function-references</span></a></h2>
 <p>In Magpie, almost everything is a function, including constructors. Since it
-doesn&rsquo;t have an explicit <code>new</code> keyword, you can pass around a reference to a
+doesn’t have an explicit <code>new</code> keyword, you can pass around a reference to a
 constructor like you can any other function.</p>
 <pre class="highlight language-magpie1"><span class="c">// Define a type.</span>
 <span class="k">struct</span> <span class="t">Point</span>
@@ -131,8 +131,8 @@ arguments as a single value to be played with:</p>
 <span class="c">// This function returns a tuple.</span>
 <span class="i">GetArgs</span> <span class="p">(</span><span class="o">-&gt;</span> <span class="p">(</span><span class="t">Int</span><span class="p">,</span> <span class="t">Int</span><span class="p">,</span> <span class="t">Int</span><span class="p">))</span> <span class="p">(</span><span class="n">4</span><span class="p">,</span> <span class="n">5</span><span class="p">,</span> <span class="n">6</span><span class="p">)</span></pre>
 <h2 id="is-that-it"><a href="#is-that-it">Is that it?<span class="anchor">#is-that-it</span></a></h2>
-<p>I know, I know. Not exactly mind-blowing. There&rsquo;s still lots of work for me to
-do on the language, but it&rsquo;s getting there. At the very least, there&rsquo;s a pretty
+<p>I know, I know. Not exactly mind-blowing. There’s still lots of work for me to
+do on the language, but it’s getting there. At the very least, there’s a pretty
 readable hand-coded lexer and LL parser in there.</p>
 <div class="comments">
   <div id="disqus_thread"></div>

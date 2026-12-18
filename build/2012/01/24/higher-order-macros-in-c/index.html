@@ -71,26 +71,26 @@
       </div>
 </nav>
 <p>My hobby project lately has been working on a little <a href="https://github.com/munificent/magpie">bytecode interpreter</a>
-for <a href="http://magpie-lang.org/">Magpie</a> in C++. As an ex-game programmer, I&rsquo;m pretty sad at how rusty my
-C++ has gotten. To try to make things a bit easier on myself, I&rsquo;ve been
-borrowing from the masters whenever possible. That means I usually have <a href="https://github.com/v8/v8">V8</a>&rsquo;s
+for <a href="http://magpie-lang.org/">Magpie</a> in C++. As an ex-game programmer, I’m pretty sad at how rusty my
+C++ has gotten. To try to make things a bit easier on myself, I’ve been
+borrowing from the masters whenever possible. That means I usually have <a href="https://github.com/v8/v8">V8</a>’s
 source code open in another window.</p>
-<p>(Aside: if you&rsquo;re interested in programming languages, it is <em>so awesome</em> that
+<p>(Aside: if you’re interested in programming languages, it is <em>so awesome</em> that
 implementations like V8 and <a href="http://hg.mozilla.org/mozilla-central/file/1982c882af0f/js/src">Spidermonkey</a> are open source and just a click
 away. Learning from them is a bit like taking your first martial arts lesson
-from an angry Bruce Lee, but it&rsquo;s still amazing that industry-leading codebases
+from an angry Bruce Lee, but it’s still amazing that industry-leading codebases
 are just there waiting for your perusal.)</p>
 <p>In all honesty, my usual process looks a bit like:</p>
 <ol>
 <li>
-<p>&ldquo;Hmm, I need to code up a floobinator. V8 has one. Let me see how they do
-it.&rdquo;</p>
+<p>“Hmm, I need to code up a floobinator. V8 has one. Let me see how they do
+it.”</p>
 </li>
 <li>
-<p><em>Hunt through V8 code&hellip;</em></p>
+<p><em>Hunt through V8 code…</em></p>
 </li>
 <li>
-<p>&ldquo;Ah, here it is.&rdquo;</p>
+<p>“Ah, here it is.”</p>
 </li>
 <li>
 <p>OH GOD, WHAT WIZARDRY IS THIS.</p>
@@ -98,20 +98,20 @@ it.&rdquo;</p>
 </ol>
 <p>About 90% of it is <a href="https://github.com/v8/v8/blob/main/src/codegen/ia32/assembler-ia32.cc">over my head</a>, but I figure 10% of v8 is still a pretty
 good chunk of smart. There is one clever technique I learned from them that I
-<em>do</em> understand: macros that take macros as arguments. That&rsquo;s the point of this
+<em>do</em> understand: macros that take macros as arguments. That’s the point of this
 post.</p>
 <h2 id="the-problem"><a href="#the-problem">The problem<span class="anchor">#the-problem</span></a></h2>
 <p>C++ is a pretty powerful language for defining abstractions which let you get
 rid of redundancy. Functions and methods address duplicate chunks of imperative
-code. Base classes let you reuse data definitions. Templates let you do&hellip;
-well&hellip; <a href="http://crazycpp.wordpress.com/category/template-metaprogramming/">almost anything</a>.</p>
-<p>Even so, there are still often hunks of repetition that you can&rsquo;t seem to
-eliminate. For example, let&rsquo;s say we&rsquo;re working with a language&rsquo;s syntax.
+code. Base classes let you reuse data definitions. Templates let you do…
+well… <a href="http://crazycpp.wordpress.com/category/template-metaprogramming/">almost anything</a>.</p>
+<p>Even so, there are still often hunks of repetition that you can’t seem to
+eliminate. For example, let’s say we’re working with a language’s syntax.
 Typically, the <a href="https://github.com/munificent/finch/blob/master/src/Syntax/Parser.h">parser</a> generates an <a href="http://en.wikipedia.org/wiki/Abstract_syntax_tree">AST</a> which then gets passed to the
 <a href="https://github.com/munificent/finch/blob/master/src/Compiler/Compiler.h">compiler</a>. The compiler walks the AST using <a href="http://en.wikipedia.org/wiki/Visitor_pattern">Ye Olde Visitor
 Patterne</a> and generates some <a href="https://github.com/munificent/finch/blob/master/src/Compiler/Block.h">lower-level
 representation</a> for it.</p>
-<p>Depending on how rich your language is, you&rsquo;ll have quite a few different AST
+<p>Depending on how rich your language is, you’ll have quite a few different AST
 classes to represent the different syntactic elements: literals, unary
 operators, infix expressions, statements, flow control, definitions, etc. V8,
 for example, has <a href="https://github.com/v8/v8/blob/main/src/ast/ast.h">40</a> classes to cover everything you can express in
@@ -133,9 +133,9 @@ JavaScript.</p>
   <span class="t">Expression</span><span class="o">*</span> <span class="i">left</span><span class="p">;</span>
   <span class="t">Expression</span><span class="o">*</span> <span class="i">right</span><span class="p">;</span>
 <span class="p">};</span></pre>
-<p>Imagine thirty-something-odd more classes like this and you&rsquo;ve got the right
-idea. There isn&rsquo;t <em>too</em> much we can do in C++ to simplify these definitions
-themselves. Each class is different enough that it&rsquo;s simplest and clearest to
+<p>Imagine thirty-something-odd more classes like this and you’ve got the right
+idea. There isn’t <em>too</em> much we can do in C++ to simplify these definitions
+themselves. Each class is different enough that it’s simplest and clearest to
 just write them out.</p>
 <p>Where the tedium really comes in is all of the surrounding code that <em>uses</em>
 these classes. First up is the aforementioned <a href="https://github.com/v8/v8/blob/main/src/ast/ast.h#L2680">visitor</a>. To make it easy for
@@ -155,7 +155,7 @@ you typically define a class like:</p>
   <span class="k">virtual</span> <span class="t">void</span> <span class="i">visitIfThenStmt</span><span class="p">(</span><span class="t">IfThenStmt</span><span class="o">*</span> <span class="i">expr</span><span class="p">)</span> <span class="o">=</span> <span class="n">0</span><span class="p">;</span>
   <span class="c">// 30 more of these, you get the idea...</span>
 <span class="p">};</span></pre>
-<p>That code really <em>is</em> just repetitive boilerplate. There&rsquo;s more. It&rsquo;s useful to
+<p>That code really <em>is</em> just repetitive boilerplate. There’s more. It’s useful to
 also have an enum for each AST node type so that we can also <code>switch</code> directly
 on the type of a node without having to go through a visitor for everything.
 Something like:</p>
@@ -167,8 +167,8 @@ Something like:</p>
   <span class="i">kBinaryOpExpr</span><span class="p">,</span>
   <span class="c">// again, you get the idea...</span>
 <span class="p">};</span></pre>
-<p>For debugging, it&rsquo;s handy to be able to get a string representation for an AST
-node&rsquo;s type too:</p>
+<p>For debugging, it’s handy to be able to get a string representation for an AST
+node’s type too:</p>
 <pre class="highlight language-cpp"><span class="k">const</span> <span class="t">char</span><span class="o">*</span> <span class="i">typeString</span><span class="p">(</span><span class="t">AstType</span> <span class="i">type</span><span class="p">)</span> <span class="p">{</span>
   <span class="k">switch</span> <span class="p">(</span><span class="i">type</span><span class="p">)</span> <span class="p">{</span>
     <span class="k">case</span> <span class="i">kBoolLiteral</span><span class="p">:</span>  <span class="k">return</span> <span class="s">&quot;BoolLiteral&quot;</span><span class="p">;</span>
@@ -179,20 +179,20 @@ node&rsquo;s type too:</p>
     <span class="c">// yup...</span>
   <span class="p">}</span>
 <span class="p">}</span></pre>
-<p>C++&rsquo;s usual abstraction facilities don&rsquo;t help us here&mdash;in all of these cases
+<p>C++’s usual abstraction facilities don’t help us here—in all of these cases
 the repetition is in the <em>middle</em> of some type definition or statement. C++ is
 really only designed to let you abstract over entire statements (by making
 functions) or types (by making templates or base classes).</p>
-<h2 id="lets-get-dirty"><a href="#lets-get-dirty">Let&rsquo;s get dirty<span class="anchor">#lets-get-dirty</span></a></h2>
+<h2 id="lets-get-dirty"><a href="#lets-get-dirty">Let’s get dirty<span class="anchor">#lets-get-dirty</span></a></h2>
 <p>But there is, of course, one grease-covered rusty tool in the C and C++ toolbox
-that doesn&rsquo;t give a damn about actual syntactic elements: <em>the preprocessor.</em> It
-doesn&rsquo;t even know what a statement <em>is</em>. It just sees chunks of text.</p>
+that doesn’t give a damn about actual syntactic elements: <em>the preprocessor.</em> It
+doesn’t even know what a statement <em>is</em>. It just sees chunks of text.</p>
 <p>More often than not, that fact makes it too blunt of an instrument to be wielded
-indiscriminately without risking bloodshed but here it&rsquo;s just what we need. In
-all of our problem examples, we want to be able to say &ldquo;for each AST node type,
-generate this chunk of code but with the node&rsquo;s class name inserted in a few
-places.&rdquo;</p>
-<p>Let&rsquo;s try doing something like this:</p>
+indiscriminately without risking bloodshed but here it’s just what we need. In
+all of our problem examples, we want to be able to say “for each AST node type,
+generate this chunk of code but with the node’s class name inserted in a few
+places.”</p>
+<p>Let’s try doing something like this:</p>
 <pre class="highlight language-cpp"><span class="r">#define DEFINE_VISIT(type)  \
     virtual void visit##type(type* expr) = 0</span></pre>
 <p>With this, we can simplify our visitor class to:</p>
@@ -210,10 +210,10 @@ places.&rdquo;</p>
   <span class="r">DEFINE_VISIT</span><span class="p">(</span><span class="t">IfThenStmt</span><span class="p">);</span>
   <span class="c">// 30 more of these, you get the idea...</span>
 <span class="p">};</span></pre>
-<p>That&rsquo;s a <em>little</em> better, I guess. But not really. This trick doesn&rsquo;t help at
+<p>That’s a <em>little</em> better, I guess. But not really. This trick doesn’t help at
 all with the enum, and only helps a little in <code>typeString()</code>. The problem is
-that it&rsquo;s the &ldquo;for each AST type&rdquo; part of our problem where the repetition
-really is. It&rsquo;s the <em>loop itself</em> we want to abstract over more than the loop
+that it’s the “for each AST type” part of our problem where the repetition
+really is. It’s the <em>loop itself</em> we want to abstract over more than the loop
 <em>body</em>.</p>
 <p>What we want is a macro that will <em>itself</em> walk over all of the types, like:</p>
 <pre class="highlight language-cpp"><span class="r">#define AST_NODE_LIST   \
@@ -222,7 +222,7 @@ really is. It&rsquo;s the <em>loop itself</em> we want to abstract over more tha
     StringLiteral       \
     UnaryOpExpr         \
     ...</span></pre>
-<p>But of course, that one doesn&rsquo;t do anything useful. We don&rsquo;t want it to just
+<p>But of course, that one doesn’t do anything useful. We don’t want it to just
 expand to the type names themselves. It needs to do something with them. But
 that something is different for each problem area. We need it to take a
 parameter that is the chunk of code that we generate for each type. Like:</p>
@@ -232,12 +232,12 @@ parameter that is the chunk of code that we generate for each type. Like:</p>
     code(StringLiteral)     \
     code(UnaryOpExpr)       \
     ...</span></pre>
-<h2 id="macros-taking-macros-we-must-go-deeper"><a href="#macros-taking-macros-we-must-go-deeper">Macros taking macros&hellip; we must go deeper<span class="anchor">#macros-taking-macros-we-must-go-deeper</span></a></h2>
+<h2 id="macros-taking-macros-we-must-go-deeper"><a href="#macros-taking-macros-we-must-go-deeper">Macros taking macros… we must go deeper<span class="anchor">#macros-taking-macros-we-must-go-deeper</span></a></h2>
 <p>Now the fun part. When we use that <code>AST_NODE_LIST</code> macro, what is that <code>code</code>
-argument going to be? It needs to be a thing that&rsquo;s available at preprocess
+argument going to be? It needs to be a thing that’s available at preprocess
 time, can take an argument, and can generate a chunk of code. That leaves only
 one answer: a macro.</p>
-<p>Until I saw this in V8, I didn&rsquo;t even know you <em>could</em> pass macros to macros.
+<p>Until I saw this in V8, I didn’t even know you <em>could</em> pass macros to macros.
 But indeed you can. Using the <code>AST_NODE_LIST</code> macro we just defined, our visitor
 becomes:</p>
 <pre class="highlight language-cpp"><span class="k">class</span> <span class="t">AstVisitor</span> <span class="p">{</span>
@@ -262,7 +262,7 @@ visitor method for that type.</p>
 <span class="p">};</span>
 
 <span class="r">#undef DEFINE_ENUM_TYPE</span></pre>
-<p>That&rsquo;s the whole thing in its entirety. Finally, the function for converting it
+<p>That’s the whole thing in its entirety. Finally, the function for converting it
 to a string:</p>
 <pre class="highlight language-cpp"><span class="r">#define DEFINE_TYPE_STRING(type) case k##type: return #type;</span>
 
@@ -273,15 +273,15 @@ to a string:</p>
 <span class="p">}</span>
 
 <span class="r">#undef DEFINE_TYPE_STRING</span></pre>
-<p>Note that we&rsquo;re using <a href="https://gcc.gnu.org/onlinedocs/gcc-4.8.5/cpp/Stringification.html">stringification</a> and <a href="https://gcc.gnu.org/onlinedocs/cpp/Concatenation.html">token pasting</a> here to not only
-substitute in the AST node class&rsquo;s name, but also to use it as a string literal,
+<p>Note that we’re using <a href="https://gcc.gnu.org/onlinedocs/gcc-4.8.5/cpp/Stringification.html">stringification</a> and <a href="https://gcc.gnu.org/onlinedocs/cpp/Concatenation.html">token pasting</a> here to not only
+substitute in the AST node class’s name, but also to use it as a string literal,
 or to build a larger identifier (like <code>kBinaryOpExpr</code>) from it.</p>
 <p>This gets rid of some tedious code, but it has another nice side-effect. If you
 later need to add a new node class, you just add it to <code>AST_NODE_LIST</code>. Once
-it&rsquo;s there, every place that&rsquo;s using that will automatically pick it up. That
-way you don&rsquo;t have to remember to touch <code>AstVisitor</code>, <code>AstType</code> and
+it’s there, every place that’s using that will automatically pick it up. That
+way you don’t have to remember to touch <code>AstVisitor</code>, <code>AstType</code> and
 <code>typeString()</code>.</p>
-<p>I can&rsquo;t tell if this is crazy awesome, or just plain crazy, but it&rsquo;s not
+<p>I can’t tell if this is crazy awesome, or just plain crazy, but it’s not
 something you see every day. What other interesting stuff is hiding inside your
 favorite open source project?</p>
 <div class="comments">

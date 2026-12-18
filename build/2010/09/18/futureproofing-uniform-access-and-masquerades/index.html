@@ -46,7 +46,7 @@
   </div>
     <div>
       <a href="/2010/09/28/ruby-blocks-pythons-with-and-magpies-test-suite/"
-         title="Newer Post &ldquo;Ruby Blocks, Python&rsquo;s &ldquo;with&rdquo;, and Magpie&rsquo;s Test Suite&rdquo;">next &gt;</a>
+         title="Newer Post &ldquo;Ruby Blocks, Python’s “with”, and Magpie’s Test Suite&rdquo;">next &gt;</a>
     </div>
 </div>
 <article>
@@ -62,7 +62,7 @@
        title="Older Post &ldquo;A Type Checking Conundrum!&rdquo;">&lt;</a></span>
     <a href="/archive">september 18, 2010</a>
     <span class="thread-narrow"><a href="/2010/09/28/ruby-blocks-pythons-with-and-magpies-test-suite/"
-       title="Newer Post &ldquo;Ruby Blocks, Python&rsquo;s &ldquo;with&rdquo;, and Magpie&rsquo;s Test Suite&rdquo;">&gt;</a></span>
+       title="Newer Post &ldquo;Ruby Blocks, Python’s “with”, and Magpie’s Test Suite&rdquo;">&gt;</a></span>
   </div>
   <div class="tags">
       <a href="/category/c-sharp">c-sharp</a>
@@ -79,12 +79,12 @@
   <span class="k">public</span> <span class="t">String</span> <span class="i">name</span><span class="p">;</span>
   <span class="k">public</span> <span class="t">int</span> <span class="i">age</span><span class="p">;</span>
 <span class="p">}</span></pre>
-<p>Does it make you cringe a little bit? If so, I&rsquo;m guessing it&rsquo;s because those
-fields aren&rsquo;t wrapped in nice getters and setters.</p>
-<p>But why do that? What if we want them to be mutable and don&rsquo;t have any
-validation or logic to perform when they change? Isn&rsquo;t simpler better? The
-answer, of course, is that just because we don&rsquo;t need that <em>now</em>, that doesn&rsquo;t
-mean we won&rsquo;t need them <em>later</em>.</p>
+<p>Does it make you cringe a little bit? If so, I’m guessing it’s because those
+fields aren’t wrapped in nice getters and setters.</p>
+<p>But why do that? What if we want them to be mutable and don’t have any
+validation or logic to perform when they change? Isn’t simpler better? The
+answer, of course, is that just because we don’t need that <em>now</em>, that doesn’t
+mean we won’t need them <em>later</em>.</p>
 <p>I think of this kind of speculative defensive coding as <em>future-proofing</em>, and
 it drives me crazy that I have to do it. Eventually, this post will get around
 to being about <a href="https://magpie-lang.org/">Magpie</a>, but I hope that there is food for thought here even
@@ -125,49 +125,49 @@ that behind a factory lets you swap out the concrete class being constructed.</p
   <span class="c">// ...</span>
 <span class="p">}</span></pre>
 <p>All of your concrete classes get squirrelled away and you only ever visibly deal
-with the interface types. I&rsquo;ve seen entire codebases designed around this.</p>
+with the interface types. I’ve seen entire codebases designed around this.</p>
 <p>This lets us swap out our use of <code>Person</code> with some other concrete class that
 implements the same interface. This can be really helpful for replacing concrete
 classes with <a href="http://en.wikipedia.org/wiki/Mock_object">mocks</a> for unit testing, which can otherwise be tricky in C# and
 C++ where methods default to non-virtual.</p>
 <h2 id="why-do-we-do-this"><a href="#why-do-we-do-this">Why do we do this?<span class="anchor">#why-do-we-do-this</span></a></h2>
 <p>If all of this seems like a pain in the ass with little benefit,
-congratulations, you&rsquo;ve just earned your &ldquo;Feel Superior to Enterprise OOP
-Programmers&rdquo; merit badge. Your complimentary Ruby T-shirt should be arriving in
-the mail shortly. It <em>is</em> a pain. Actually, it&rsquo;s worse than a pain, it&rsquo;s
-<em>boring</em>. Boring work is a cardinal sin in programming&mdash;it indicates something
-that the computer <em>should</em> be doing but isn&rsquo;t.</p>
+congratulations, you’ve just earned your “Feel Superior to Enterprise OOP
+Programmers” merit badge. Your complimentary Ruby T-shirt should be arriving in
+the mail shortly. It <em>is</em> a pain. Actually, it’s worse than a pain, it’s
+<em>boring</em>. Boring work is a cardinal sin in programming—it indicates something
+that the computer <em>should</em> be doing but isn’t.</p>
 <p>So why do we end up writing this kind of code all the time? There are plenty of
 other speculative things we could do now that we manage to shrug off by claiming
-<a href="http://c2.com/xp/YouArentGonnaNeedIt.html">YAGNI</a>. What&rsquo;s special about the examples I listed?</p>
-<p>Let&rsquo;s say we <em>don&rsquo;t</em> futureproof. Say we use public fields everywhere. Then
+<a href="http://c2.com/xp/YouArentGonnaNeedIt.html">YAGNI</a>. What’s special about the examples I listed?</p>
+<p>Let’s say we <em>don’t</em> futureproof. Say we use public fields everywhere. Then
 later we realize we do need to validate the field. What will we have to do to
 make that change?</p>
 <h2 id="depth-not-volume"><a href="#depth-not-volume">Depth not volume<span class="anchor">#depth-not-volume</span></a></h2>
-<p>What&rsquo;s easier: changing a hundred lines of code in one file, or changing one
+<p>What’s easier: changing a hundred lines of code in one file, or changing one
 line of code in a hundred files? The former you can do before lunch. The latter
 means you might need to call a meeting, coordinate with teams, slap some
 <a href="http://download.oracle.com/javase/1.5.0/docs/guide/javadoc/deprecation/deprecation.html">deprecated annotations</a> on things, plan a release, aww hell just give up.</p>
 <p>Making non-local changes <em>hurts</em>. It hurts badly enough that a lot of our core
 ideas about good software engineering, things like coupling and cohesion, exist
 in part to localize stuff to minimize that hurt.</p>
-<p>We futureproof not to minimize the <em>amount</em> of change we&rsquo;ll need to do in the
-future but to minimize the <em>width</em> of change we&rsquo;ll have to do. Ask yourself
+<p>We futureproof not to minimize the <em>amount</em> of change we’ll need to do in the
+future but to minimize the <em>width</em> of change we’ll have to do. Ask yourself
 this: How often do you apply defensive practices inside the bodies of methods
 compared to in the public signature of a type?</p>
 <h2 id="the-uniform-access-principle"><a href="#the-uniform-access-principle">The uniform access principle<span class="anchor">#the-uniform-access-principle</span></a></h2>
-<p>Now we get to the heart of the problem. What&rsquo;s special about these examples that
+<p>Now we get to the heart of the problem. What’s special about these examples that
 causes them to lead to <em>wide</em> changes? The key issue is that making any of the
 changes described touches <em>every callsite</em>. If you change a field to a getter in
 Java, you have to add parentheses every place that field is used. If you hide a
-constructor behind a factory, you&rsquo;ll be grepping for every <code>new</code> in your
+constructor behind a factory, you’ll be grepping for every <code>new</code> in your
 codebase. In C#, if you decide to replace every mention of a class with an
-interface, you&rsquo;ll at the very least have to change the name.</p>
+interface, you’ll at the very least have to change the name.</p>
 <p>The problem here is that these examples violate what Bertrand Meyer calls the
 <a href="http://en.wikipedia.org/wiki/Uniform_access_principle">uniform access principle</a>. In Java, accessing a field is fundamentally
 syntactically different from calling a getter. If you go from one to the other,
-each callsite has to change. According to Meyer, that&rsquo;s because access to fields
-and calculated values isn&rsquo;t <em>uniform</em>.</p>
+each callsite has to change. According to Meyer, that’s because access to fields
+and calculated values isn’t <em>uniform</em>.</p>
 <h3 id="properties"><a href="#properties">Properties<span class="anchor">#properties</span></a></h3>
 <p>Most other languages in wide use today have addressed that problem. Python,
 Ruby, C#, and Javascript support <em>properties</em>: things that <em>look</em> like fields
@@ -176,20 +176,20 @@ two without affecting every callsite. You no longer need to futureproof them.
 Java, as always, is like Chunk in The Goonies, struggling to keep up with the
 rest of the gang.</p>
 <p>(Caveat: fields and properties are <em>source</em> compatible in C#, but not <em>binary</em>
-compatible, which is why you&rsquo;ll see many C# programmers always wrapping fields
+compatible, which is why you’ll see many C# programmers always wrapping fields
 in properties.)</p>
 <h3 id="constructors-and-factories"><a href="#constructors-and-factories">Constructors and factories<span class="anchor">#constructors-and-factories</span></a></h3>
 <p>One of the things that got me thinking about this idea was <a href="http://blog.hackensplat.com/2010/09/construct-something-else-c.html">this recent
 post</a>. The author painted himself into a corner by not futureproofing: he
 was calling a constructor directly but now needed it to construct a different
 class. Worse, the callsite was outside of code he had control over.</p>
-<p>Meyer&rsquo;s idea of uniform access to fields is really a small piece of a larger
+<p>Meyer’s idea of uniform access to fields is really a small piece of a larger
 idea: Can users define their own abstractions that are syntactically identical
 to built-in behavior? Can we swap out default language-provided behavior with
 our own logic without having to change the calling convention?</p>
-<p>Unfortunately, this is a case where the answer is &ldquo;no.&rdquo; In all of the dominant
+<p>Unfortunately, this is a case where the answer is “no.” In all of the dominant
 static OOP languages, calling <code>new</code> always returns an instance of a fixed class.
-There&rsquo;s no way to replace it with our own logic. We&rsquo;re stuck with factories.</p>
+There’s no way to replace it with our own logic. We’re stuck with factories.</p>
 <div class="update">
 <p><em>Update 2021/10/16:</em> <a href="https://dart.dev">Dart</a>, which was
 created a couple of years after I wrote this post allows you to define
@@ -200,15 +200,15 @@ instance of the containing class.</p>
 <h3 id="interfaces-and-classes"><a href="#interfaces-and-classes">Interfaces and classes<span class="anchor">#interfaces-and-classes</span></a></h3>
 <p>The other example is a messier problem. What does it mean to later replace
 references to a class with references to an interface? In C#, at the least
-you&rsquo;ll be adding <code>I</code> to the name everywhere, but there are likely other changes
+you’ll be adding <code>I</code> to the name everywhere, but there are likely other changes
 involved too. Calls to static methods on the class will need to be refactored,
-and any place where you&rsquo;re calling a constructor will need to be changed
+and any place where you’re calling a constructor will need to be changed
 somehow. This is a sticky problem to get tangled up in after the fact.</p>
-<p>Again, C# and simliar languages don&rsquo;t give you much help here. Of course,
-dynamic languages like Ruby and Python <em>do</em> have you covered. If there&rsquo;s no type
+<p>Again, C# and simliar languages don’t give you much help here. Of course,
+dynamic languages like Ruby and Python <em>do</em> have you covered. If there’s no type
 annotations to begin with, duck typing lets you swap things out all you want. Go
 to town!</p>
-<h2 id="how-magpie-approaches-this-or-how-it-will-once-its-implemented"><a href="#how-magpie-approaches-this-or-how-it-will-once-its-implemented">How Magpie approaches this (or how it <em>will</em> once it&rsquo;s implemented)<span class="anchor">#how-magpie-approaches-this-or-how-it-will-once-its-implemented</span></a></h2>
+<h2 id="how-magpie-approaches-this-or-how-it-will-once-its-implemented"><a href="#how-magpie-approaches-this-or-how-it-will-once-its-implemented">How Magpie approaches this (or how it <em>will</em> once it’s implemented)<span class="anchor">#how-magpie-approaches-this-or-how-it-will-once-its-implemented</span></a></h2>
 <p>I look at the dynamic solution as throwing out the baby with the bathwater. I
 really like type checking. It sucks to have to discard it completely just to
 avoid having to do some boring future-proofing. Can we keep the type checking
@@ -224,8 +224,8 @@ always swap out the method:</p>
   <span class="c">// Don&#39;t want to create a person...</span>
   <span class="t">Dude</span> <span class="i">new</span><span class="p">(</span><span class="i">name</span><span class="p">)</span>
 <span class="k">end</span></pre>
-<p>To be honest, though, that&rsquo;s kinda gross. Try not to do that. A better solution
-really is to use a factory here&mdash;some object that you can swap out that will
+<p>To be honest, though, that’s kinda gross. Try not to do that. A better solution
+really is to use a factory here—some object that you can swap out that will
 create people. Fortunately, Magpie makes this a bit easier too. A class <em>is</em> a
 factory:</p>
 <pre class="highlight language-magpie"><span class="k">var</span> <span class="i">makeSomeone</span><span class="p">(</span><span class="i">name</span><span class="p">,</span> <span class="i">factory</span><span class="p">)</span>
@@ -235,7 +235,7 @@ factory:</p>
 <span class="i">makeSomeone</span><span class="p">(</span><span class="s">&quot;Bob&quot;</span><span class="p">,</span> <span class="t">Person</span><span class="p">)</span> <span class="c">// Makes a person.</span>
 <span class="i">makeSomeone</span><span class="p">(</span><span class="s">&quot;Bob&quot;</span><span class="p">,</span> <span class="t">Hero</span><span class="p">)</span>   <span class="c">// Makes a hero.</span></pre>
 <p>Since classes are first, uh, class, you can just pass them around and use them
-like factories as-is. Because they&rsquo;re also instances of a class (their
+like factories as-is. Because they’re also instances of a class (their
 metaclass), they can even implement interfaces:</p>
 <pre class="highlight language-magpie"><span class="k">interface</span> <span class="t">NamedFactory</span>
   <span class="i">new</span><span class="p">(</span><span class="i">name</span> <span class="t">String</span><span class="p">)</span>
@@ -245,9 +245,9 @@ implement that interface. You get type-safe factories without having to actually
 create separate special factory classes.</p>
 <h3 id="classes-and-mocks"><a href="#classes-and-mocks">Classes and mocks<span class="anchor">#classes-and-mocks</span></a></h3>
 <p>The other example problem is a little trickier. You have a concrete class that
-you&rsquo;re using everywhere and you realize later that you actually need to swap it
+you’re using everywhere and you realize later that you actually need to swap it
 out. One solution is to subclass the concrete class but that always feels dirty
-to me in Java. If I&rsquo;m creating a mock class, I don&rsquo;t actually want to reuse any
+to me in Java. If I’m creating a mock class, I don’t actually want to reuse any
 of the code from the base class, so why am I inheriting it?</p>
 <p>Instead, Magpie has (will have) a relatively simple feature called
 <em>masquerades</em>. Say we have a concrete class like:</p>
@@ -258,14 +258,14 @@ of the code from the base class, so why am I inheriting it?</p>
 
   <span class="i">greet</span><span class="p">()</span> <span class="i">print</span><span class="p">(</span><span class="s">&quot;Hi, I&#39;m &quot;</span> <span class="o">+</span> <span class="i">name</span><span class="p">)</span>
 <span class="k">end</span></pre>
-<p>We&rsquo;re using it like this:</p>
+<p>We’re using it like this:</p>
 <pre class="highlight language-magpie"><span class="k">var</span> <span class="i">greetEachOther</span><span class="p">(</span><span class="i">a</span> <span class="t">Person</span><span class="p">,</span> <span class="i">b</span> <span class="t">Person</span><span class="p">)</span>
   <span class="i">a</span> <span class="i">greet</span>
   <span class="i">b</span> <span class="i">greet</span>
 <span class="k">end</span></pre>
 <p>In most static languages, since <code>greetEachOther</code> is typed to expect instances of
 the concrete <code>Person</code>, the only other option you have is passing in a subclass.
-Magpie gives you another alternative. Here&rsquo;s the class we want to use in place
+Magpie gives you another alternative. Here’s the class we want to use in place
 of a person:</p>
 <pre class="highlight language-magpie"><span class="k">class</span> <span class="t">Robot</span>
   <span class="i">name</span> <span class="o">=</span> <span class="s">&quot;Robot&quot;</span>
@@ -287,19 +287,19 @@ will succeed, <em>even though both types are concrete and unrelated</em>:</p>
   <span class="i">greetEachOther</span><span class="p">(</span><span class="t">Person</span> <span class="i">new</span><span class="p">(</span><span class="s">&quot;Bob&quot;</span><span class="p">),</span> <span class="i">imposter</span><span class="p">)</span>
 <span class="k">end</span></pre>
 <p>As far as I know, this is a novel feature in programming languages, but I think
-it&rsquo;s a useful one. I would definitely appreciate any feedback on it either way,
+it’s a useful one. I would definitely appreciate any feedback on it either way,
 though.</p>
 <h2 id="wrap-it-up"><a href="#wrap-it-up">Wrap it up<span class="anchor">#wrap-it-up</span></a></h2>
-<p>One of the ideas I&rsquo;ve been following with the design of Magpie without realizing
+<p>One of the ideas I’ve been following with the design of Magpie without realizing
 it is to try to maximize this uniform access principle. As much as possible, you
 should be able to write the code <em>today</em> for the problems you have <em>today</em>. You
-shouldn&rsquo;t need to waste time futureproofing. It&rsquo;s the language&rsquo;s job to be
+shouldn’t need to waste time futureproofing. It’s the language’s job to be
 flexible enough to handle that. Making sure that the built-in language
 constructs are syntactically compatible with user-defined abstractions is one
 important piece for doing that.</p>
 <p>As a nice side-effect, it makes the language more consistent and gives more
-power to users. There&rsquo;s less &ldquo;well the built-in stuff can do that, but you
-can&rsquo;t.&rdquo; That, to me, is a sign of a good language.</p>
+power to users. There’s less “well the built-in stuff can do that, but you
+can’t.” That, to me, is a sign of a good language.</p>
 <div class="comments">
   <div id="disqus_thread"></div>
   <script type="text/javascript">

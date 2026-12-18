@@ -67,16 +67,16 @@ my eye was extension methods. I really like <code>foo.Bar()</code> syntax becaus
 auto-complete it helps users find out what methods are available for a class.
 With extension methods, I could add new behavior to other classes and still keep
 that calling convention. Yay.</p>
-<p>But after thinking about it for a while, I realized there&rsquo;s some interesting
+<p>But after thinking about it for a while, I realized there’s some interesting
 capabilities that this simple feature provides. While at one level, extension
 methods are just <a href="http://weblog.raganwald.com/2007/04/writing-programs-for-people-to-read.html">syntactic sugar</a>, I think they open up the possibility for
 some deeper architecture implications.</p>
 <h2 id="the-normal-thing"><a href="#the-normal-thing">The normal thing<span class="anchor">#the-normal-thing</span></a></h2>
-<p>Before I go off the deep end, let&rsquo;s make sure we&rsquo;re all together. Here&rsquo;s the
-canonical use case for extension methods. Let&rsquo;s say you have some class created
-by an external developer (read &ldquo;Microsoft&rdquo;). We&rsquo;ll pick String because
-<a href="http://weblogs.asp.net/scottgu/archive/2007/03/13/new-orcas-language-feature-extension-methods.aspx">everyone</a> <a href="http://www.developer.com/net/csharp/article.php/3592216">else</a> <a href="http://msdn2.microsoft.com/en-us/library/bb383977.aspx">does</a>. Let&rsquo;s say you want a
-method to tell if a string contains only letters. Here&rsquo;s how you&rsquo;d normally do
+<p>Before I go off the deep end, let’s make sure we’re all together. Here’s the
+canonical use case for extension methods. Let’s say you have some class created
+by an external developer (read “Microsoft”). We’ll pick String because
+<a href="http://weblogs.asp.net/scottgu/archive/2007/03/13/new-orcas-language-feature-extension-methods.aspx">everyone</a> <a href="http://www.developer.com/net/csharp/article.php/3592216">else</a> <a href="http://msdn2.microsoft.com/en-us/library/bb383977.aspx">does</a>. Let’s say you want a
+method to tell if a string contains only letters. Here’s how you’d normally do
 it:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="t">StringUtils</span>
 <span class="p">{</span>
@@ -91,10 +91,10 @@ it:</p>
 <span class="p">}</span></pre>
 <p>That works, but the calling convention is kind of lame:</p>
 <pre class="highlight language-csharp"><span class="t">bool</span> <span class="i">isAlpha</span> <span class="o">=</span> <span class="i">StringUtils</span><span class="p">.</span><span class="i">IsAlpha</span><span class="p">(</span><span class="i">someString</span><span class="p">);</span></pre>
-<p>Not only is it backwards from normal &ldquo;noun.verb&rdquo; OOP syntax, it&rsquo;s got this
-useless &ldquo;<code>StringUtils</code>&rdquo; in there. Worse, your users have to <em>know</em> that
+<p>Not only is it backwards from normal “noun.verb” OOP syntax, it’s got this
+useless “<code>StringUtils</code>” in there. Worse, your users have to <em>know</em> that
 <code>StringUtils</code> even exists before they can find the method. <code>IsAlpha</code> is no
-longer an easily discoverable property of all strings. So here&rsquo;s the fancy C#
+longer an easily discoverable property of all strings. So here’s the fancy C#
 3.0 way using an extension method:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="t">StringUtils</span>
 <span class="p">{</span>
@@ -112,14 +112,14 @@ longer an easily discoverable property of all strings. So here&rsquo;s the fancy
 difference is in the calling convention:</p>
 <pre class="highlight language-csharp"><span class="t">bool</span> <span class="i">isAlpha</span> <span class="o">=</span> <span class="i">someString</span><span class="p">.</span><span class="i">IsAlpha</span><span class="p">();</span></pre>
 <p>Much better. So this is about as far as I think most people get with them.
-&ldquo;Extension method&rdquo; = &ldquo;friendlier calling convention&rdquo;. Now, let&rsquo;s see if there
+“Extension method” = “friendlier calling convention”. Now, let’s see if there
 are any other rabbits we can pull out of this hat.</p>
 <h2 id="reuse-methods-without-inheritance"><a href="#reuse-methods-without-inheritance">Reuse methods without inheritance<span class="anchor">#reuse-methods-without-inheritance</span></a></h2>
-<p>Ever wish you could reuse a method across five different classes that don&rsquo;t
+<p>Ever wish you could reuse a method across five different classes that don’t
 share a base class? In most cases, that usually means some seriously extensive
-refactoring. In many cases, it isn&rsquo;t even <em>possible</em> with single inheritance.
+refactoring. In many cases, it isn’t even <em>possible</em> with single inheritance.
 Maybe your classes already have distinct base classes for good reasons.</p>
-<p>Here&rsquo;s what I&rsquo;m talkin&rsquo; about. Let&rsquo;s say you&rsquo;re writing a game and you&rsquo;ve got
+<p>Here’s what I’m talkin’ about. Let’s say you’re writing a game and you’ve got
 something like this:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">interface</span> <span class="t">IPosition</span>
 <span class="p">{</span>
@@ -136,9 +136,9 @@ implement it there:</p>
 <span class="p">{</span>
     <span class="k">public</span> <span class="t">Monster</span> <span class="i">GetAt</span><span class="p">(</span><span class="t">IPosition</span> <span class="i">pos</span><span class="p">)</span> <span class="p">{</span> <span class="c">/* ... */</span> <span class="p">}</span>
 <span class="p">}</span></pre>
-<p>The problem is you&rsquo;ve now got to derive a new collection for every class with a
+<p>The problem is you’ve now got to derive a new collection for every class with a
 position and copy <code>GetAt()</code> in every one. Sure, you could do an abstract
-collection for a collection of things with positions but that doesn&rsquo;t cover
+collection for a collection of things with positions but that doesn’t cover
 different <em>kinds</em> of collections. What if you need lists and queues and stacks
 of monsters?</p>
 <p>Extension methods to the rescue! You can define extension methods <em>on
@@ -166,30 +166,30 @@ interfaces</em>. In fact, you can even define them on <em>generic</em> interface
 <pre class="highlight language-csharp"><span class="t">Dictionary</span><span class="o">&lt;</span><span class="t">string</span><span class="p">,</span> <span class="t">Monster</span><span class="o">&gt;</span> <span class="i">monsters</span> <span class="o">=</span>
     <span class="k">new</span> <span class="t">Dictionary</span><span class="o">&lt;</span><span class="t">string</span><span class="p">,</span> <span class="t">Monster</span><span class="o">&gt;</span><span class="p">();</span>
 <span class="i">monsters</span><span class="p">.</span><span class="i">Values</span><span class="p">.</span><span class="i">GetAt</span><span class="p">(</span><span class="n">1.0f</span><span class="p">,</span> <span class="n">2.0f</span><span class="p">);</span></pre>
-<p>This means <strong>you can define methods that say, &ldquo;if this class provides this
-capability, then it also has this capability&rdquo;</strong>. Whoawesome!</p>
+<p>This means <strong>you can define methods that say, “if this class provides this
+capability, then it also has this capability”</strong>. Whoawesome!</p>
 <h2 id="make-scott-meyers-happy"><a href="#make-scott-meyers-happy">Make Scott Meyers happy<span class="anchor">#make-scott-meyers-happy</span></a></h2>
-<p>One of the guidelines in <a href="http://www.aristeia.com/">long-haired viking Scott Meyers&rsquo;</a> legendary
-tome <a href="http://www.amazon.com/dp/0201924889">Effective C++</a> is &ldquo;<a href="http://www.aristeia.com/effective-c++_frames.html">prefer non-friend non-member functions to member
-functions</a>. You could translate that in C# to, &ldquo;prefer static
-methods of a helper class to instance methods&rdquo;.</p>
+<p>One of the guidelines in <a href="http://www.aristeia.com/">long-haired viking Scott Meyers’</a> legendary
+tome <a href="http://www.amazon.com/dp/0201924889">Effective C++</a> is “<a href="http://www.aristeia.com/effective-c++_frames.html">prefer non-friend non-member functions to member
+functions</a>. You could translate that in C# to, “prefer static
+methods of a helper class to instance methods”.</p>
 <p>His reasoning is sound. Most people agree that the more you can hide information
 (i.e. prevent access to private members), the stronger and less coupled your
 code. His guideline just extends that to methods of a class: If you can
 implement a method just using other public methods of a class, why give it
 access to the private members at all? Why not decouple even parts of the class
 from itself?</p>
-<p>At the concept level, it&rsquo;s good advice, until you run into some issues:</p>
+<p>At the concept level, it’s good advice, until you run into some issues:</p>
 <ol>
 <li>
-<p>You&rsquo;ve just <strong>changed the user&rsquo;s calling convention because of an
+<p>You’ve just <strong>changed the user’s calling convention because of an
 implementation detail</strong>. The fact that you can implement a method just using
 the public interface of the class is a facet of its <em>implementation</em>, just
 the kind of detail that encapsulation is supposed to <em>hide</em>. But now the
 user is forced to deal with that distinction because sometimes they call (in
 C#):</p>
 <pre class="highlight language-csharp"><span class="i">foo</span><span class="p">.</span><span class="i">Bar</span><span class="p">();</span> <span class="c">// needs access to private members</span></pre>
-<p>and sometimes it&rsquo;s:</p>
+<p>and sometimes it’s:</p>
 <pre class="highlight language-csharp"><span class="i">FooHelper</span><span class="p">.</span><span class="i">Bar</span><span class="p">(</span><span class="i">foo</span><span class="p">);</span> <span class="c">// doesn&#39;t need access to private members</span></pre>
 </li>
 <li>
@@ -201,14 +201,14 @@ know about it and seek it out.</p>
 </li>
 <li>
 <p>Also, you just <strong>pitched out some extensibility</strong>. The fact that you can
-implement a method as a non-instance member <em>now</em> doesn&rsquo;t mean you <em>always
+implement a method as a non-instance member <em>now</em> doesn’t mean you <em>always
 will</em> be able to. If you decide that <code>FooHelper.Bar()</code> really does need to
 use that private cache inside <code>Foo</code> for performance, too bad. You either
 have to make your helper class a friend (kinda defeats the purpose) or
 worse, force all of your users to change their code.</p>
 </li>
 </ol>
-<p>By now, you&rsquo;ve probably noticed that extension methods neatly address all of
+<p>By now, you’ve probably noticed that extension methods neatly address all of
 those issues, while still providing the same benefits. Simply change
 <code>FooHelper.Bar(foo)</code> to an extension method. Now the calling convention is the
 same as an instance method (point #1), the IDE will show it in auto-complete
@@ -216,14 +216,14 @@ same as an instance method (point #1), the IDE will show it in auto-complete
 <code>FooHelper</code> into <code>Foo</code> later if you needed without having to change any calling
 code (#3). Score!</p>
 <h2 id="separate-your-concerns"><a href="#separate-your-concerns">Separate your concerns<span class="anchor">#separate-your-concerns</span></a></h2>
-<p>So while the points above were running through my head in a kind of &ldquo;Oh, here&rsquo;s
-an interesting abstract programming thing&rdquo; way, I was dealing with a much more
+<p>So while the points above were running through my head in a kind of “Oh, here’s
+an interesting abstract programming thing” way, I was dealing with a much more
 tangible real problem with some projects I was working on: separating back-end
-code from UI code. (Or <a href="http://en.wikipedia.org/wiki/Model-view-controller">MVC</a>, or &ldquo;<a href="http://en.wikipedia.org/wiki/Separation_of_presentation_and_content">separating presentation and content</a>&rdquo;,
-or &ldquo;<a href="http://en.wikipedia.org/wiki/Separation_of_concerns">separation of concerns</a>&rdquo;, or whatever buzzphrase you prefer.) Any
+code from UI code. (Or <a href="http://en.wikipedia.org/wiki/Model-view-controller">MVC</a>, or “<a href="http://en.wikipedia.org/wiki/Separation_of_presentation_and_content">separating presentation and content</a>”,
+or “<a href="http://en.wikipedia.org/wiki/Separation_of_concerns">separation of concerns</a>”, or whatever buzzphrase you prefer.) Any
 engineer worth their <a href="http://en.wikipedia.org/wiki/Salt_%28cryptography%29">salt</a> gets this concept. Smearing UI logic, or printing,
 or serialization, or <em>whatever</em> throughout the rest of your code is dumb.</p>
-<p>For example, let&rsquo;s say we have a monster. (Who wouldn&rsquo;t want a pet monster?)</p>
+<p>For example, let’s say we have a monster. (Who wouldn’t want a pet monster?)</p>
 <pre class="highlight language-csharp"><span class="k">namespace</span> <span class="i">Engine</span>
 <span class="p">{</span>
     <span class="k">public</span> <span class="k">class</span> <span class="t">Monster</span>
@@ -241,7 +241,7 @@ or serialization, or <em>whatever</em> throughout the rest of your code is dumb.
 <p>This class defines what a monster <em>is</em> in the abstract data sense. We want to
 isolate it from anything specific to UI or rendering because while <em>right now</em>
 the UI is kicking <a href="http://www.rephial.org">old school</a> <a href="http://angband.oook.cz/screen-show.php?id=1358">ASCII</a>, it may get graphics in the
-future. That change shouldn&rsquo;t affect the engine one bit.</p>
+future. That change shouldn’t affect the engine one bit.</p>
 <p>But our uber-modern ASCII UI needs to know what character to use to draw a given
 monster. Ideally:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">void</span> <span class="i">Draw</span><span class="p">(</span><span class="t">Monster</span> <span class="i">monster</span><span class="p">)</span>
@@ -263,21 +263,21 @@ monster. Ideally:</p>
     <span class="p">}</span>
 <span class="p">}</span></pre>
 <p>Now code that is using the UI namespace sees <code>GetCharacter()</code> as an intrinsic
-capability of monsters, but code that only uses the engine doesn&rsquo;t. And since we
+capability of monsters, but code that only uses the engine doesn’t. And since we
 can define <code>GetCharacter()</code> in a separate assembly, we can <em>totally</em> separate it
 from the engine even while keeping the usability of having it <em>seem</em> to be part
 of <code>Monster</code>.</p>
 <p>You can apply this to almost all of the concerns of a class, provided the
-concern doesn&rsquo;t require its own data. If you take this is far as you can, you
-end up with a core class whose job is to hold state and ensure that it&rsquo;s
+concern doesn’t require its own data. If you take this is far as you can, you
+end up with a core class whose job is to hold state and ensure that it’s
 internally consistent. Then the various capabilities of the object: display,
 serialization, printing, etc. can be implemented as distinct sets of extension
 methods on it, defined in separate assemblies.</p>
 <h2 id="limitations"><a href="#limitations">Limitations<span class="anchor">#limitations</span></a></h2>
-<p>I&rsquo;m pretty excited about extension methods, but they aren&rsquo;t without their
-limitations. The two big ones are that C# doesn&rsquo;t support extension properties
-(boo), and that obviously extension methods can&rsquo;t add fields to a class. But if
-all you&rsquo;re trying to do is add new behavior I think extension methods are a cool
+<p>I’m pretty excited about extension methods, but they aren’t without their
+limitations. The two big ones are that C# doesn’t support extension properties
+(boo), and that obviously extension methods can’t add fields to a class. But if
+all you’re trying to do is add new behavior I think extension methods are a cool
 way to do it while keeping things as decoupled as possible.</p>
 <div class="comments">
   <div id="disqus_thread"></div>

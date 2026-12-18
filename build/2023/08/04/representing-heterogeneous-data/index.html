@@ -70,12 +70,12 @@
       <a href="/category/vgs">vgs</a>
       </div>
 </nav>
-<p>As I mentioned in the <a href="/2023/01/03/type-checking-if-expressions/">last post</a>, I&rsquo;m working on taking my little videogame
+<p>As I mentioned in the <a href="/2023/01/03/type-checking-if-expressions/">last post</a>, I’m working on taking my little videogame
 scripting language and turning it into a statically typed one. As much as
-possible, I&rsquo;m trying to make the language simple and familiar. But sometimes
+possible, I’m trying to make the language simple and familiar. But sometimes
 those goals are in opposition and the most familiar solution to a problem is
 kind of a mess.</p>
-<p>So, I&rsquo;m also exploring novel approaches and delving deeper into programming
+<p>So, I’m also exploring novel approaches and delving deeper into programming
 language history to scavenge forgotten ideas.</p>
 <h2 id="the-heterogeneous-data-problem"><a href="#the-heterogeneous-data-problem">The heterogeneous data problem<span class="anchor">#the-heterogeneous-data-problem</span></a></h2>
 <p>One problem every language has to solve is giving users a way to represent
@@ -92,11 +92,11 @@ storing a street address:</p>
   <span class="k">var</span> <span class="i">zipCode</span> <span class="t">Int</span>
   <span class="k">var</span> <span class="i">state</span> <span class="t">String</span>
 <span class="k">end</span></pre>
-<p>But some addresses don&rsquo;t have apartment numbers. How do you store the
+<p>But some addresses don’t have apartment numbers. How do you store the
 apartment number when an address has one but also support its absence?</p>
 </li>
 <li>
-<p><strong>Data that might be in one of several different forms.</strong> You&rsquo;re making a
+<p><strong>Data that might be in one of several different forms.</strong> You’re making a
 game where a hero can wield weapons. Melee weapons like swords have a single
 number for how much damage they do. Ranged weapons like crossbows have a
 pair of numbers for the minimum and maximum range they can reach. How do
@@ -111,51 +111,51 @@ forms, and they model absent data using that.</p>
 <p>Conversely, you could model data being in one of several different forms by
 having separate fields for all possible forms it could be in. At any point in
 time, only one of the fields has a value and the others are all absent. If
-you&rsquo;ve ever found yourself building a struct or class and writing a comment that
-says &ldquo;If this field is blah then this other field will be null.&rdquo; then you&rsquo;ve
+you’ve ever found yourself building a struct or class and writing a comment that
+says “If this field is blah then this other field will be null.” then you’ve
 taken this path (and probably felt a little gross doing it).</p>
 <h2 id="what-other-languages-do"><a href="#what-other-languages-do">What other languages do<span class="anchor">#what-other-languages-do</span></a></h2>
-<p>I don&rsquo;t know if broad language tours are your thing, but so much of my job
+<p>I don’t know if broad language tours are your thing, but so much of my job
 working on <a href="https://dart.dev">Dart</a> involves researching how other languages solve a problem that
-I can&rsquo;t help myself anymore.</p>
-<p>There are a handful of solutions to the problem. I&rsquo;ll just throw out the ones I
+I can’t help myself anymore.</p>
+<p>There are a handful of solutions to the problem. I’ll just throw out the ones I
 know:</p>
 <ul>
 <li>
 <p><strong>Null.</strong> The <a href="https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/">most famously maligned</a> approach is to allow any
-reference variable to potentially refer to &ldquo;null&rdquo;, &ldquo;nil&rdquo;, or nothing. This
+reference variable to potentially refer to “null”, “nil”, or nothing. This
 means every reference type can directly also represent an absent value. Of
-course, the problem is that many data fields <em>aren&rsquo;t</em> heterogeneous and
+course, the problem is that many data fields <em>aren’t</em> heterogeneous and
 <em>should</em> always be present. If you make every single reference nullable,
-you&rsquo;ve lost the ability to distinguish ones that can be absent from ones
-that really shouldn&rsquo;t be.</p>
-<p>This is why many newer statically typed languages either don&rsquo;t support
+you’ve lost the ability to distinguish ones that can be absent from ones
+that really shouldn’t be.</p>
+<p>This is why many newer statically typed languages either don’t support
 null at all (Rust and most other statically typed functional languages) or
 support <a href="https://en.wikipedia.org/wiki/Nullable_type">non-nullable types</a> (Dart, Kotlin, and TypeScript).</p>
 </li>
 <li>
-<p><strong>Variant types.</strong> A &ldquo;variant&rdquo; type is a type that can hold a value of one
+<p><strong>Variant types.</strong> A “variant” type is a type that can hold a value of one
 of multiple different types. You can think of nullable references as a
 limited variant type that can hold either a value of one specific type or
-the special <code>null</code> value but that&rsquo;s it. Some languages have looser variants
+the special <code>null</code> value but that’s it. Some languages have looser variants
 that let you store values of any type in the same variable.</p>
 </li>
 <li>
 <p><strong>Untagged unions.</strong> C lets you define a data structure whose fields all
 share overlapping memory. If you have a few different pieces of data that
-are <em>disjoint</em>&mdash;you should only ever have one of them and not the others&mdash;then this avoids the memory overhead of storing them all separately.</p>
-<p>However, in C, the language itself doesn&rsquo;t keep track of <em>which</em> piece of
+are <em>disjoint</em>—you should only ever have one of them and not the others—then this avoids the memory overhead of storing them all separately.</p>
+<p>However, in C, the language itself doesn’t keep track of <em>which</em> piece of
 data you have in the union. It will freely let you write one field and then
 read out another and it will happily just reinterpret the bits in memory as
 that other type. Efficient, yes. Safe? No.</p>
 </li>
 <li>
 <p><strong>Sum types.</strong> Functional languages going all the way back to <a href="https://en.wikipedia.org/wiki/ML_(programming_language)">ML</a> have a
-feature also sometimes confusingly called &ldquo;unions&rdquo; that is fairly different.
+feature also sometimes confusingly called “unions” that is fairly different.
 Again, you have an object that can store one of a few different kinds of
 data. But the language also stores a <em>tag</em> in there so that it knows at
-runtime which piece of data you have. (This is why they&rsquo;re also called
-&ldquo;tagged unions&rdquo; or &ldquo;discriminated unions&rdquo;.)</p>
+runtime which piece of data you have. (This is why they’re also called
+“tagged unions” or “discriminated unions”.)</p>
 <p>The language uses <a href="https://dart.dev/language/patterns#algebraic-data-types">pattern matching</a> to cleverly prevent you from
 accessing the data as the wrong type.</p>
 </li>
@@ -180,9 +180,9 @@ could model our weapon example like:</p>
 <p>Code that wants to work with weapons generally uses the <code>Weapon</code> supertype.
 The two subtypes for melee and ranged weapons each store the fields they
 need. If you want to go all the way to an object-oriented style, these
-fields would be private and then you&rsquo;d have abstract methods in <code>Weapon</code>
+fields would be private and then you’d have abstract methods in <code>Weapon</code>
 that are overridden in the subclasses to use them.</p>
-<p>It&rsquo;s a complex, heavyweight approach, but a powerful and flexible one.</p>
+<p>It’s a complex, heavyweight approach, but a powerful and flexible one.</p>
 </li>
 </ul>
 <p>There may be a couple of other weirder language features you can use to model
@@ -191,7 +191,7 @@ choose from this list:</p>
 <ul>
 <li>
 <p><strong>Dynamically typed languages</strong> essentially treat <em>all</em> variables as variant
-types. And all the ones I know also go ahead and allow null too. If you&rsquo;re
+types. And all the ones I know also go ahead and allow null too. If you’re
 not going to have any static checking anyway, you may as well be maximally
 permissive, I guess.</p>
 </li>
@@ -203,7 +203,7 @@ permissive, I guess.</p>
 also have nullable reference types.</p>
 </li>
 <li>
-<p><strong>C</strong> makes pointer types nullable and supports untagged unions. It doesn&rsquo;t
+<p><strong>C</strong> makes pointer types nullable and supports untagged unions. It doesn’t
 have (checked) variants or subtyping, but it can approximate both by
 allowing pointers to be cast to different types. <strong>C++</strong> takes everything C
 has and also explicitly supports subtyping.</p>
@@ -212,19 +212,19 @@ has and also explicitly supports subtyping.</p>
 <p>Newer, bigger multi-paradigm languages like C# and Swift tend to take just about
 all of the approaches.</p>
 <h2 id="whither-for-my-little-language"><a href="#whither-for-my-little-language">Whither for my little language?<span class="anchor">#whither-for-my-little-language</span></a></h2>
-<p>OK, so what&rsquo;s the right approach for my aspirationally simple and elegant
+<p>OK, so what’s the right approach for my aspirationally simple and elegant
 statically typed game scripting language?</p>
 <p>I quite like object-oriented programming in general, but subtyping adds a <em>lot</em>
 of complexity to a static type system, so my current plan is to not have
 subtyping in the language at all. That rules out that approach.</p>
-<p>My goal is for the language to be fairly high level and expressive. It&rsquo;s
+<p>My goal is for the language to be fairly high level and expressive. It’s
 supposed to be a language that makes making games <em>fun</em>, not necessarily a
 high-performance machine for engineering giant AAA games. I want you to have a
 good time tinkering on pixelly 2D games, not write the next Unreal Engine in it.
 To that end, the language is garbage-collected. That means memory safety, which
 rules out untagged unions.</p>
-<p>Back when this language was dynamically typed, it had <code>nil</code>, so that&rsquo;s an
-obvious approach. But I&rsquo;ve spent, like, <a href="/2011/10/29/a-proposal-for-null-safety-in-dart/">way too much of my time</a>
+<p>Back when this language was dynamically typed, it had <code>nil</code>, so that’s an
+obvious approach. But I’ve spent, like, <a href="/2011/10/29/a-proposal-for-null-safety-in-dart/">way too much of my time</a>
 <a href="https://medium.com/dartlang/announcing-dart-3-53f065a10635">rooting out nullable references from Dart</a> and the last thing I want
 to do with my hobby project is to go back to square one.</p>
 <p>That basically just leaves sum types and variant types. Given that my language
@@ -232,16 +232,16 @@ is statically typed and not object-oriented, sum types are the obvious approach.
 Everyone who uses sum types loves them, myself included. Algebraic datatypes are
 just <em>cool.</em></p>
 <p>And, in fact, I went ahead and implemented a protype of sum types and pattern
-matching and destructuring in my language. It worked. It was&hellip; just OK. To
+matching and destructuring in my language. It worked. It was… just OK. To
 explain why requires a little context</p>
 <h2 id="an-imperative-procedural-language"><a href="#an-imperative-procedural-language">An imperative, procedural language<span class="anchor">#an-imperative-procedural-language</span></a></h2>
 <p>My language is unabashedly imperative. I <em>like</em> imperative programming,
 especially for scripting little games. Games are giant balls of mutable state.
-I&rsquo;ve watched my kids and many others learn to program, and imperatively
+I’ve watched my kids and many others learn to program, and imperatively
 modifying stuff seems to be a natural way to think about defining a process.</p>
-<p>When you read a recipe for cake, you don&rsquo;t see steps like: &ldquo;Produce a new bowl
-of batter which is the previous bowl of batter and 2 cups of sugar.&rdquo; It just
-says &ldquo;Add 2 cups of sugar to the bowl.&rdquo;</p>
+<p>When you read a recipe for cake, you don’t see steps like: “Produce a new bowl
+of batter which is the previous bowl of batter and 2 cups of sugar.” It just
+says “Add 2 cups of sugar to the bowl.”</p>
 <p>Now, I know all of the problems with mutation of state and imperative code when
 programming in the large. I get it. But this is supposed to be a fun little
 language for fun little games and, to me, imperative programming fits that to a
@@ -268,11 +268,11 @@ like this:</p>
     <span class="i">monster</span><span class="p">.</span><span class="i">health</span> <span class="o">=</span> <span class="i">monster</span><span class="p">.</span><span class="i">health</span> <span class="o">-</span> <span class="i">damage</span>
   <span class="k">end</span>
 <span class="k">end</span></pre>
-<p>What&rsquo;s cool about simple procedural code is that even though I have no idea what
-language you know and you <em>certainly</em> have never programmed in <em>this</em> one, I&rsquo;m
+<p>What’s cool about simple procedural code is that even though I have no idea what
+language you know and you <em>certainly</em> have never programmed in <em>this</em> one, I’m
 still pretty confident that you understand this code.</p>
 <h2 id="with-sum-types"><a href="#with-sum-types">With sum types<span class="anchor">#with-sum-types</span></a></h2>
-<p>Let&rsquo;s see how it looks with something like sum types:</p>
+<p>Let’s see how it looks with something like sum types:</p>
 <pre class="highlight language-vgs"><span class="k">rec</span> <span class="t">Weapon</span>
 <span class="k">case</span> <span class="t">MeleeWeapon</span>
   <span class="k">var</span> <span class="i">damage</span> <span class="t">Int</span>
@@ -306,32 +306,32 @@ still pretty confident that you understand this code.</p>
   <span class="k">end</span>
 <span class="k">end</span></pre>
 <p>The sort of weird <code>rec</code> syntax is defining a sum type, <code>Weapon</code>, with type
-constructors <code>MeleeWeapon</code> and <code>RangedWeapon</code>. I&rsquo;m still noodling on the syntax.</p>
-<p>Now, the code here works. And it&rsquo;s safe. The compiler and the structure of the
+constructors <code>MeleeWeapon</code> and <code>RangedWeapon</code>. I’m still noodling on the syntax.</p>
+<p>Now, the code here works. And it’s safe. The compiler and the structure of the
 pattern matching code itself prevent you from accessing the wrong fields from a
-weapon of a different kind. That&rsquo;s cool.</p>
-<p>But it&rsquo;s so much <em>weirder</em> than the previous code. In a procedural language, the
+weapon of a different kind. That’s cool.</p>
+<p>But it’s so much <em>weirder</em> than the previous code. In a procedural language, the
 idiomatic way to access fields on records is simply <code>record.field</code>. That syntax
 is in almost every programming language all the way back to Algol. But once you
 hop over to sum types, you lose that syntax entirely and have to instead sort of
-&ldquo;invert&rdquo; the code and use pattern matching and destructuring.</p>
-<p>I do love pattern matching and destructuring&mdash;I just spent the past year of my
-life <a href="https://github.com/dart-lang/language/blob/main/accepted/3.0/patterns/feature-specification.md">adding it to Dart</a>. But for <em>this</em> language, I&rsquo;m pushing really
-hard on simplicity. If possible, I don&rsquo;t want <em>two</em> different ways to access
+“invert” the code and use pattern matching and destructuring.</p>
+<p>I do love pattern matching and destructuring—I just spent the past year of my
+life <a href="https://github.com/dart-lang/language/blob/main/accepted/3.0/patterns/feature-specification.md">adding it to Dart</a>. But for <em>this</em> language, I’m pushing really
+hard on simplicity. If possible, I don’t want <em>two</em> different ways to access
 state on a value, depending on whether the field is case-specific or not.</p>
-<p>More to the point, there&rsquo;s no graceful way to handle <em>mutable</em> sum type fields
+<p>More to the point, there’s no graceful way to handle <em>mutable</em> sum type fields
 using pattern matching. SML eschews mutability in general and then works around
-it by allowing you to define explicit mutable ref types. But that&rsquo;s definitely
+it by allowing you to define explicit mutable ref types. But that’s definitely
 not how my language rolls.</p>
 <h2 id="variant-records"><a href="#variant-records">Variant records<span class="anchor">#variant-records</span></a></h2>
-<p>There is <em>one</em> other approach to heterogeneous data that I found that I didn&rsquo;t
-put in the list up there because, as far as I can tell, it&rsquo;s basically a dead
+<p>There is <em>one</em> other approach to heterogeneous data that I found that I didn’t
+put in the list up there because, as far as I can tell, it’s basically a dead
 end in the evolutionary history of programming languages.</p>
-<p>Some versions of Pascal have a thing called &ldquo;variant records&rdquo;. A record in
-Pascal is your basic &ldquo;collection of fields&rdquo; struct type. A <em>variant</em> record says
+<p>Some versions of Pascal have a thing called “variant records”. A record in
+Pascal is your basic “collection of fields” struct type. A <em>variant</em> record says
 that <em>some</em> of those fields are only accessible when the record is one of a few
 different enumerated states.</p>
-<p>In C, it&rsquo;s common to wrap an untagged union in a struct along with a tag enum
+<p>In C, it’s common to wrap an untagged union in a struct along with a tag enum
 indicating which branch of the union is active:</p>
 <pre class="highlight language-c"><span class="k">typedef</span> <span class="k">enum</span> <span class="p">{</span>
   <span class="r">WEAPON_MELEE</span><span class="p">,</span>
@@ -356,26 +356,26 @@ indicating which branch of the union is active:</p>
 <span class="i">weapon</span><span class="p">.</span><span class="i">type</span> <span class="o">=</span> <span class="r">WEAPON_MELEE</span><span class="p">;</span>
 <span class="i">weapon</span><span class="p">.</span><span class="i">as</span><span class="p">.</span><span class="i">melee</span><span class="p">.</span><span class="i">damage</span> <span class="o">=</span> <span class="n">6</span><span class="p">;</span></pre>
 <p>A variant record in Pascal (as I understand it from the half dozen ancient
-slideshows I&rsquo;ve been able to find about it) essentially models that pattern
+slideshows I’ve been able to find about it) essentially models that pattern
 directly.</p>
 <p>The cool thing about this feature is that the variant-specific fields are
 accessed using the same familiar field access syntax used everywhere else. That
 also means variant-specific fields can be mutable.</p>
 <p>Of course, the <em>not</em> cool thing about using that same field syntax is that
-there&rsquo;s nothing preventing you from accessing the <em>wrong</em> variant field:</p>
+there’s nothing preventing you from accessing the <em>wrong</em> variant field:</p>
 <pre class="highlight language-c"><span class="t">Weapon</span> <span class="i">weapon</span><span class="p">;</span>
 <span class="i">weapon</span><span class="p">.</span><span class="i">type</span> <span class="o">=</span> <span class="r">WEAPON_MELEE</span><span class="p">;</span>
 <span class="i">weapon</span><span class="p">.</span><span class="i">as</span><span class="p">.</span><span class="i">melee</span><span class="p">.</span><span class="i">damage</span> <span class="o">=</span> <span class="n">6</span><span class="p">;</span>
 
 <span class="i">printf</span><span class="p">(</span><span class="s">&quot;Min range %d</span><span class="e">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="i">weapon</span><span class="p">.</span><span class="i">as</span><span class="p">.</span><span class="i">ranged</span><span class="p">.</span><span class="i">minRange</span><span class="p">);</span> <span class="c">// Oops.</span></pre>
-<p>There is a type tag, but the language doesn&rsquo;t know and doesn&rsquo;t check it. This is
-definitely true in C and I think true in Pascal. (It&rsquo;s always hard to talk about
-Pascal definitively because there&rsquo;s no &ldquo;Pascal&rdquo;, just a huge family of
+<p>There is a type tag, but the language doesn’t know and doesn’t check it. This is
+definitely true in C and I think true in Pascal. (It’s always hard to talk about
+Pascal definitively because there’s no “Pascal”, just a huge family of
 loosely-related Pascal-ish languages.)</p>
-<p>In a memory safe language like mine, I definitely don&rsquo;t want users to be able
-to reinterpret memory. But that&rsquo;s a solvable problem.</p>
+<p>In a memory safe language like mine, I definitely don’t want users to be able
+to reinterpret memory. But that’s a solvable problem.</p>
 <h2 id="record-cases"><a href="#record-cases">Record cases<span class="anchor">#record-cases</span></a></h2>
-<p>Which, finally, brings us to the feature I designed for my language. It&rsquo;s very
+<p>Which, finally, brings us to the feature I designed for my language. It’s very
 close to variant records in Pascal. The type declaration looks just like the
 sum type example:</p>
 <pre class="highlight language-vgs"><span class="k">rec</span> <span class="t">Weapon</span>
@@ -385,8 +385,8 @@ sum type example:</p>
   <span class="k">var</span> <span class="i">minRange</span> <span class="t">Int</span>
   <span class="k">var</span> <span class="i">maxRange</span> <span class="t">Int</span>
 <span class="k">end</span></pre>
-<p>The difference is that you don&rsquo;t need to rely on pattern matching to access the
-variant fields. They&rsquo;re just fields:</p>
+<p>The difference is that you don’t need to rely on pattern matching to access the
+variant fields. They’re just fields:</p>
 <pre class="highlight language-vgs"><span class="k">def</span> <span class="i">attack</span><span class="p">(</span><span class="i">weapon</span> <span class="t">Weapon</span><span class="p">,</span> <span class="i">monster</span> <span class="t">Monster</span><span class="p">,</span> <span class="i">distance</span> <span class="t">Int</span><span class="p">)</span>
   <span class="k">if</span> <span class="i">weapon</span> <span class="k">is</span> <span class="t">MeleeWeapon</span> <span class="k">and</span> <span class="i">distance</span> <span class="o">&gt;</span> <span class="n">1</span> <span class="k">or</span>
       <span class="i">distance</span> <span class="o">&lt;</span> <span class="i">weapon</span><span class="p">.</span><span class="i">minRange</span> <span class="k">or</span>
@@ -410,9 +410,9 @@ variant fields. They&rsquo;re just fields:</p>
   <span class="k">end</span>
 <span class="k">end</span></pre>
 <p>Of course, you lose the compile-time safety that pattern matching gives you
-where you can&rsquo;t access fields of the wrong type. But we don&rsquo;t need to go all the
-way to C&rsquo;s level of unsafety. Instead, when you access a case-specific field on
-a record, if the record&rsquo;s type tag is set to a different case, the access throws
+where you can’t access fields of the wrong type. But we don’t need to go all the
+way to C’s level of unsafety. Instead, when you access a case-specific field on
+a record, if the record’s type tag is set to a different case, the access throws
 a <em>runtime</em> error. This preserves memory safety.</p>
 <p>This is a real trade-off. The feature I have here provides strictly less static
 safety than using sum types. There is a slight performance cost to checking the
@@ -431,9 +431,9 @@ fields:</p>
 <span class="k">end</span></pre>
 <p>Here, <code>name</code> and <code>bonus</code> can be accessed on all <code>Weapon</code> instances, but the
 other fields are case specific. It sort of combines product and sum types into a
-single construct. I&rsquo;ve found this to be really handy in practice.</p>
-<p>I haven&rsquo;t decided if I&rsquo;m totally sold on this feature yet. But in the
-(admittedly small) amount of example code I&rsquo;ve written using it so far, it seems
+single construct. I’ve found this to be really handy in practice.</p>
+<p>I haven’t decided if I’m totally sold on this feature yet. But in the
+(admittedly small) amount of example code I’ve written using it so far, it seems
 to feel pretty nice. For a small game scripting language, I think it may strike
 a decent balance between static safety and simplicity.</p>
 <h2 id="update-what-about-flow-typing"><a href="#update-what-about-flow-typing">Update: What about flow typing?<span class="anchor">#update-what-about-flow-typing</span></a></h2>
@@ -451,7 +451,7 @@ typing? In code like:</p>
 <span class="k">end</span></pre>
 <p>The compiler could do control flow analysis to determine that the <code>.minRange</code>
 and <code>.maxRange</code> calls are guarded by an <code>is RangedWeapon</code> and thus allow them.
-But if you <em>don&rsquo;t</em> guard the code with that kind of check, you&rsquo;d get an error:</p>
+But if you <em>don’t</em> guard the code with that kind of check, you’d get an error:</p>
 <pre class="highlight language-vgs"><span class="k">def</span> <span class="i">attack</span><span class="p">(</span><span class="i">weapon</span> <span class="t">Weapon</span><span class="p">,</span> <span class="i">monster</span> <span class="t">Monster</span><span class="p">,</span> <span class="i">distance</span> <span class="t">Int</span><span class="p">)</span>
   <span class="k">if</span> <span class="i">distance</span> <span class="o">&lt;</span> <span class="i">weapon</span><span class="p">.</span><span class="i">minRange</span> <span class="k">or</span> <span class="c"># Error! Can&#39;t access .minRange here.</span>
      <span class="i">distance</span> <span class="o">&gt;</span> <span class="i">weapon</span><span class="p">.</span><span class="i">maxRange</span> <span class="k">then</span>
@@ -462,34 +462,34 @@ But if you <em>don&rsquo;t</em> guard the code with that kind of check, you&rsqu
   <span class="c"># ...</span>
 <span class="k">end</span></pre>
 <p>This is definitely a thing you can do! TypeScript, Kotlin, Flow, Dart, and
-others all support it. The general technique is called &ldquo;control flow analysis&rdquo;
-and the specific feature is called &ldquo;flow typing&rdquo;, &ldquo;smart casts&rdquo;, or &ldquo;type
-promotion&rdquo; depending on which language.</p>
-<p>Is it a good fit for my language? I do like that it makes imperative code &ldquo;just
-work&rdquo; while being safe. But that &ldquo;just&rdquo; is doing a lot of heavy lifting. We do
+others all support it. The general technique is called “control flow analysis”
+and the specific feature is called “flow typing”, “smart casts”, or “type
+promotion” depending on which language.</p>
+<p>Is it a good fit for my language? I do like that it makes imperative code “just
+work” while being safe. But that “just” is doing a lot of heavy lifting. We do
 this analysis in Dart and it is <em>fantastically</em> complex. Proving that a certain
 piece of code can only be reached by going through some other piece of code
 first gets hard quickly in the presence of loops and closures. It seems like
 every release of Dart, we ship more extensions to flow analysis because users
 keep expecting it to be smarter and smarter.</p>
-<p>Also, it isn&rsquo;t sound in many cases that users expect to work. Once the variable
-that you&rsquo;re type testing can escape the current function, the compiler generally
-can&rsquo;t prove that it won&rsquo;t be mutated between when you test its type and when you
+<p>Also, it isn’t sound in many cases that users expect to work. Once the variable
+that you’re type testing can escape the current function, the compiler generally
+can’t prove that it won’t be mutated between when you test its type and when you
 use it as the more precise type later.</p>
-<p>Overall, my feeling is that it works out pretty well for Dart, but it&rsquo;s a large
+<p>Overall, my feeling is that it works out pretty well for Dart, but it’s a large
 sort of messy feature that feels a little too magical. A goal with my hobby
 language is that you should be able to have the whole language loaded into your
 head and rarely be surprised by what it does. Flow analysis in Dart still fairly
 often surprises me and I <em>literally work on the language full-time</em>.</p>
-<p>There&rsquo;s also the question of what you promote the tested variable <em>to</em>. In my
-language as it currently stands, there is no subtyping. <code>MeleeWeapon</code> isn&rsquo;t a
-subtype of <code>Weapon</code>, it&rsquo;s a case constructor. The <code>weapon is MeleeWeapon</code> syntax
-looks like a type test, but it&rsquo;s really more like an enum case check.</p>
+<p>There’s also the question of what you promote the tested variable <em>to</em>. In my
+language as it currently stands, there is no subtyping. <code>MeleeWeapon</code> isn’t a
+subtype of <code>Weapon</code>, it’s a case constructor. The <code>weapon is MeleeWeapon</code> syntax
+looks like a type test, but it’s really more like an enum case check.</p>
 <p>So after that test, what type would <code>weapon</code> have? It would still have to be
 <code>Weapon</code>. I guess I could make this work by not promoting the <em>type</em> but by
-having the type checker track an extra &ldquo;known case&rdquo; property for each static
+having the type checker track an extra “known case” property for each static
 type and then use that. That might work. But even with that, I worry that it
-would quickly become annoying. Let&rsquo;s say you refactor the above code to:</p>
+would quickly become annoying. Let’s say you refactor the above code to:</p>
 <pre class="highlight language-vgs"><span class="k">def</span> <span class="i">attack</span><span class="p">(</span><span class="i">weapon</span> <span class="t">Weapon</span><span class="p">,</span> <span class="i">monster</span> <span class="t">Monster</span><span class="p">,</span> <span class="i">distance</span> <span class="t">Int</span><span class="p">)</span>
   <span class="k">if</span> <span class="i">weapon</span> <span class="k">is</span> <span class="t">RangedWeapon</span> <span class="k">and</span> <span class="i">checkRange</span><span class="p">(</span><span class="i">weapon</span><span class="p">,</span> <span class="i">distance</span><span class="p">)</span> <span class="k">or</span>
       <span class="i">distance</span> <span class="o">&gt;</span> <span class="n">1</span> <span class="k">then</span>
@@ -505,11 +505,11 @@ would quickly become annoying. Let&rsquo;s say you refactor the above code to:</
 <span class="k">end</span></pre>
 <p>That no longer works. Inside <code>checkRange()</code> the compiler has lost track that
 <code>weapon</code> is always a <code>RangedWeapon</code>. You could come up with a way to annotate
-that, but now we&rsquo;re back to subtyping and all the complexity it involves.</p>
+that, but now we’re back to subtyping and all the complexity it involves.</p>
 <p>So, overall, yes, subtyping and flow analysis is a thing that could work here,
-but I&rsquo;m trying to avoid it because I feel like it&rsquo;s a bigger lump of complexity
+but I’m trying to avoid it because I feel like it’s a bigger lump of complexity
 than I want to take on.</p>
-<p>I&rsquo;d be more inclined to do sum types and destructuring, even though it feels a
+<p>I’d be more inclined to do sum types and destructuring, even though it feels a
 little weird in an imperative language, then do this kind of complex control
 flow analysis.</p>
 <div class="comments">

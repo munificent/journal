@@ -46,7 +46,7 @@
   </div>
     <div>
       <a href="/2010/08/23/void-null-maybe-and-nothing/"
-         title="Newer Post &ldquo;&ldquo;void&rdquo;, &ldquo;null&rdquo;, &ldquo;Maybe&rdquo; and &ldquo;nothing&rdquo;&rdquo;">next &gt;</a>
+         title="Newer Post &ldquo;“void”, “null”, “Maybe” and “nothing”&rdquo;">next &gt;</a>
     </div>
 </div>
 <article>
@@ -62,7 +62,7 @@
        title="Older Post &ldquo;Killing Primitive Loops and Conditionals&rdquo;">&lt;</a></span>
     <a href="/archive">august 01, 2010</a>
     <span class="thread-narrow"><a href="/2010/08/23/void-null-maybe-and-nothing/"
-       title="Newer Post &ldquo;&ldquo;void&rdquo;, &ldquo;null&rdquo;, &ldquo;Maybe&rdquo; and &ldquo;nothing&rdquo;&rdquo;">&gt;</a></span>
+       title="Newer Post &ldquo;“void”, “null”, “Maybe” and “nothing”&rdquo;">&gt;</a></span>
   </div>
   <div class="tags">
       <a href="/category/java">java</a>
@@ -72,22 +72,22 @@
       <a href="/category/magpie">magpie</a>
       </div>
 </nav>
-<p>Inspired by what I learned and saw at the Emerging Languages Camp, I&rsquo;ve started
-working on <a href="https://magpie-lang.org/">Magpie</a> again. It&rsquo;s been more or less dormant while I figured out
+<p>Inspired by what I learned and saw at the Emerging Languages Camp, I’ve started
+working on <a href="https://magpie-lang.org/">Magpie</a> again. It’s been more or less dormant while I figured out
 what kind of language I wanted it to be.</p>
 <p>One big change is that Magpie Redux is going to be object-oriented where the
 original Magpie was procedural. Magpie was an experiment to see if a procedural
 language can be as nice to use as an OOP one if you give it memory management
-and a decent type system. For my purposes, the answer was that it&rsquo;s not too bad,
+and a decent type system. For my purposes, the answer was that it’s not too bad,
 but objects are really nice to have.</p>
-<p>So I started working on a fresh Magpie interpreter in Java that&rsquo;s class-based
-and dynamically-typed. (As a nice bonus, Magpie going forward won&rsquo;t be as tied
+<p>So I started working on a fresh Magpie interpreter in Java that’s class-based
+and dynamically-typed. (As a nice bonus, Magpie going forward won’t be as tied
 to the MS stack as <a href="https://github.com/munificent/magpie-csharp">the old C# one</a> is.) This post is about one
 implementation detail I think is kind of interesting: even though
 Magpie-the-language is class-based, under the hood, the interpreter uses
 prototypes.</p>
-<h2 id="whats-in-a-class"><a href="#whats-in-a-class">What&rsquo;s in a class?<span class="anchor">#whats-in-a-class</span></a></h2>
-<p>Before we get too far, let&rsquo;s make sure we&rsquo;re all talking about the same thing.
+<h2 id="whats-in-a-class"><a href="#whats-in-a-class">What’s in a class?<span class="anchor">#whats-in-a-class</span></a></h2>
+<p>Before we get too far, let’s make sure we’re all talking about the same thing.
 In Magpie, all objects are instances of a class. The class determines what
 methods an object has. The pseudocode for invoking a method is:</p>
 <pre class="highlight language-magpie"><span class="i">invoke</span><span class="p">(</span><span class="i">obj</span><span class="p">,</span> <span class="i">methodName</span><span class="p">,</span> <span class="i">arg</span><span class="p">)</span>
@@ -99,15 +99,15 @@ methods an object has. The pseudocode for invoking a method is:</p>
 <pre class="highlight language-java"><span class="k">class</span> <span class="t">ClassObj</span> <span class="p">{</span>
   <span class="t">Map</span><span class="o">&lt;</span><span class="t">String</span><span class="p">,</span> <span class="t">Method</span><span class="o">&gt;</span> <span class="i">methods</span><span class="p">;</span>
 <span class="p">}</span></pre>
-<p>And an object is just a reference to its class (and some data, but we won&rsquo;t
+<p>And an object is just a reference to its class (and some data, but we won’t
 worry about that here):</p>
 <pre class="highlight language-java"><span class="k">class</span> <span class="t">Obj</span> <span class="p">{</span>
   <span class="t">ClassObj</span> <span class="i">theClass</span><span class="p">;</span>
 <span class="p">}</span></pre>
 <p>However, there are actually <em>two</em> kinds of methods. There are regular instance
-methods, like we&rsquo;ve seen and &ldquo;static&rdquo; or &ldquo;class&rdquo; methods that you invoke
+methods, like we’ve seen and “static” or “class” methods that you invoke
 directly on the class. These include things like constructors (which are like
-Ruby&rsquo;s <a href="http://www.devx.com/enterprise/Article/30917/0/page/3">new</a> methods). For example:</p>
+Ruby’s <a href="http://www.devx.com/enterprise/Article/30917/0/page/3">new</a> methods). For example:</p>
 <pre class="highlight language-magpie"><span class="k">def</span> <span class="i">foo</span> <span class="o">=</span> <span class="t">Foo</span><span class="p">.</span><span class="i">new</span>   <span class="c">// Call a class method on Foo.</span>
 <span class="i">foo</span><span class="p">.</span><span class="i">toString</span>        <span class="c">// Call an instance method on a Foo.</span></pre>
 <p>So our class object really needs <em>two</em> dictionaries, one for class and one for
@@ -147,16 +147,16 @@ reference to the other object that contains its methods, like so:</p>
     <span class="i">thisObj</span> <span class="o">=</span> <span class="i">obj</span><span class="p">.</span><span class="i">parent</span>
   <span class="k">end</span>
 <span class="k">end</span></pre>
-<p>You&rsquo;ll note that this pseudocode handles <em>both</em> instance and class methods. With
+<p>You’ll note that this pseudocode handles <em>both</em> instance and class methods. With
 instance methods, <code>obj</code> will be the class object itself (since classes are
 first-class objects) and it will find the method and immediately invoke it.</p>
-<p>With instance methods, the object&rsquo;s parent will be the special object that holds
-all of the instance methods. So we&rsquo;ll fail to find the method on the object
+<p>With instance methods, the object’s parent will be the special object that holds
+all of the instance methods. So we’ll fail to find the method on the object
 itself, walk up to its parent, find it and be done.</p>
 <h2 id="familiar"><a href="#familiar">Familiar?<span class="anchor">#familiar</span></a></h2>
 <p>This started to look pretty familiar. I had an object that represented a class,
 and another object that represented the methods all objects of that class have
-in common. There&rsquo;s a name for that second object: a <em>prototype</em>. In the name of
+in common. There’s a name for that second object: a <em>prototype</em>. In the name of
 getting rid of duplicate code, I basically stumbled backwards onto the same type
 system that Javascript and <a href="http://finch.stuffwithstuff.com/">Finch</a> use.</p>
 <p>The interesting part is that this is hidden completely from the user. Magpie
@@ -176,9 +176,9 @@ code is still written using classes and instances. If you have this in Magpie:</
 prototype object holding the instance methods. The class methods like <code>new</code> are
 held in a separate object <code>Foo class</code> representing the class itself and bound to
 the variable <code>Foo</code>.</p>
-<p>The class and proto objects don&rsquo;t have each other as parents because they aren&rsquo;t
-directly related&mdash;there&rsquo;s no &ldquo;is-a&rdquo; relationship between them. Instead, the
-class stores a reference to the prototype in a &ldquo;proto&rdquo; field so that it can find
+<p>The class and proto objects don’t have each other as parents because they aren’t
+directly related—there’s no “is-a” relationship between them. Instead, the
+class stores a reference to the prototype in a “proto” field so that it can find
 it when it needs to create new instances. Conversely, the prototype stores a
 reference to the class so that it can find it when you ask an instance what its
 class is.</p>

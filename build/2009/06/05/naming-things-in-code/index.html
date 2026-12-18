@@ -68,7 +68,7 @@
       <a href="/category/language">language</a>
       </div>
 </nav>
-<p>When I&rsquo;m designing software, I spend a lot of time thinking about names. For me,
+<p>When I’m designing software, I spend a lot of time thinking about names. For me,
 thinking about names is inseparable from the process of design. To name
 something is to define it.</p>
 <blockquote class="cited">
@@ -76,10 +76,10 @@ something is to define it.</p>
 </blockquote>
 <p class="cite">The Gospel According to John</p>
 <p>One of the ways I know a design has really clicked is when the names feel right.
-It may take some time for this to happen (I rename things a <em>lot</em> when I&rsquo;m first
-putting them down in code), but that&rsquo;s OK. Good design doesn&rsquo;t happen fast.</p>
-<p>Of course, good names alone don&rsquo;t make a good design, but it&rsquo;s been my
-experience that crappy names do <em>prevent</em> one. With that in mind, here&rsquo;s the
+It may take some time for this to happen (I rename things a <em>lot</em> when I’m first
+putting them down in code), but that’s OK. Good design doesn’t happen fast.</p>
+<p>Of course, good names alone don’t make a good design, but it’s been my
+experience that crappy names do <em>prevent</em> one. With that in mind, here’s the
 guidelines I try to follow when naming things. The examples here are in C++, but
 work more or less for any object-oriented language.</p>
 <h2 id="types-classes-interfaces-structs"><a href="#types-classes-interfaces-structs">Types (classes, interfaces, structs)<span class="anchor">#types-classes-interfaces-structs</span></a></h2>
@@ -87,21 +87,21 @@ work more or less for any object-oriented language.</p>
 <pre class="highlight language-text">Bad:  Happy
 Good: Happiness</pre>
 <h3 id="do-not-use-namespace-like-prefixes"><a href="#do-not-use-namespace-like-prefixes">Do not use namespace-like prefixes.<span class="anchor">#do-not-use-namespace-like-prefixes</span></a></h3>
-<p>That&rsquo;s what namespaces are for.</p>
+<p>That’s what namespaces are for.</p>
 <pre class="highlight language-text">Bad:  SystemOnlineMessage
 Good: System::Online::Message</pre>
 <h3 id="use-just-enough-adjectives-to-be-clear"><a href="#use-just-enough-adjectives-to-be-clear">Use just enough adjectives to be clear.<span class="anchor">#use-just-enough-adjectives-to-be-clear</span></a></h3>
 <pre class="highlight language-text">Bad:  IAbstractFactoryPatternBase
 Good: IFactory</pre>
-<h3 id="do-not-use-manager-or-helper-or-other-null-words-in-a-type-name"><a href="#do-not-use-manager-or-helper-or-other-null-words-in-a-type-name">Do not use &ldquo;Manager&rdquo; or &ldquo;Helper&rdquo; or other null words in a type name.<span class="anchor">#do-not-use-manager-or-helper-or-other-null-words-in-a-type-name</span></a></h3>
-<p>If you need to add &ldquo;Manager&rdquo; of &ldquo;Helper&rdquo; to a type name, the type is either
+<h3 id="do-not-use-manager-or-helper-or-other-null-words-in-a-type-name"><a href="#do-not-use-manager-or-helper-or-other-null-words-in-a-type-name">Do not use “Manager” or “Helper” or other null words in a type name.<span class="anchor">#do-not-use-manager-or-helper-or-other-null-words-in-a-type-name</span></a></h3>
+<p>If you need to add “Manager” of “Helper” to a type name, the type is either
 poorly named or poorly designed. Likely the latter. Types should manage and help
 themselves.</p>
 <pre class="highlight language-text">Bad:  ConnectionManager
       XmlHelper
 Good: Connection
       XmlDocument, XmlNode, etc.</pre>
-<h3 id="if-a-class-doesnt-represent-something-concrete-consider-a-metaphor"><a href="#if-a-class-doesnt-represent-something-concrete-consider-a-metaphor">If a class doesn&rsquo;t represent something concrete, consider a metaphor.<span class="anchor">#if-a-class-doesnt-represent-something-concrete-consider-a-metaphor</span></a></h3>
+<h3 id="if-a-class-doesnt-represent-something-concrete-consider-a-metaphor"><a href="#if-a-class-doesnt-represent-something-concrete-consider-a-metaphor">If a class doesn’t represent something concrete, consider a metaphor.<span class="anchor">#if-a-class-doesnt-represent-something-concrete-consider-a-metaphor</span></a></h3>
 <pre class="highlight language-text">Bad:  IncomingMessageQueue
       CharacterArray
       SpatialOrganizer
@@ -115,7 +115,7 @@ Good: Mailbox, Address</pre>
 <h3 id="be-terse"><a href="#be-terse">Be terse.<span class="anchor">#be-terse</span></a></h3>
 <pre class="highlight language-text">Bad:  list.GetNumberOfItems();
 Good: list.Count();</pre>
-<h3 id="dont-be-too-terse"><a href="#dont-be-too-terse">Don&rsquo;t be too terse.<span class="anchor">#dont-be-too-terse</span></a></h3>
+<h3 id="dont-be-too-terse"><a href="#dont-be-too-terse">Don’t be too terse.<span class="anchor">#dont-be-too-terse</span></a></h3>
 <pre class="highlight language-text">Bad:  list.Verify();
 Good: list.ContainsNull();</pre>
 <h3 id="avd-abbrvtn"><a href="#avd-abbrvtn">Avd abbrvtn.<span class="anchor">#avd-abbrvtn</span></a></h3>
@@ -130,16 +130,16 @@ Good: list.Clear();
 <pre class="highlight language-text">Bad:  list.Empty();
 Good: list.IsEmpty();
       list.Contains(item);</pre>
-<h3 id="name-functions-that-return-a-value-and-dont-change-state-using-nouns"><a href="#name-functions-that-return-a-value-and-dont-change-state-using-nouns">Name functions that return a value and don&rsquo;t change state using nouns.<span class="anchor">#name-functions-that-return-a-value-and-dont-change-state-using-nouns</span></a></h3>
+<h3 id="name-functions-that-return-a-value-and-dont-change-state-using-nouns"><a href="#name-functions-that-return-a-value-and-dont-change-state-using-nouns">Name functions that return a value and don’t change state using nouns.<span class="anchor">#name-functions-that-return-a-value-and-dont-change-state-using-nouns</span></a></h3>
 <pre class="highlight language-text">Bad:  list.GetCount();
 Good: list.Count();</pre>
-<p>(In C#, you&rsquo;d actually use properties for this.)</p>
-<h3 id="dont-make-the-name-redundant-with-an-argument"><a href="#dont-make-the-name-redundant-with-an-argument">Don&rsquo;t make the name redundant with an argument.<span class="anchor">#dont-make-the-name-redundant-with-an-argument</span></a></h3>
+<p>(In C#, you’d actually use properties for this.)</p>
+<h3 id="dont-make-the-name-redundant-with-an-argument"><a href="#dont-make-the-name-redundant-with-an-argument">Don’t make the name redundant with an argument.<span class="anchor">#dont-make-the-name-redundant-with-an-argument</span></a></h3>
 <pre class="highlight language-text">Bad:  list.AddItem(item);
       handler.ReceiveMessage(msg);
 Good: list.Add(item);
       handler.Receive(msg);</pre>
-<h3 id="dont-make-the-name-redundant-with-the-receiver"><a href="#dont-make-the-name-redundant-with-the-receiver">Don&rsquo;t make the name redundant with the receiver.<span class="anchor">#dont-make-the-name-redundant-with-the-receiver</span></a></h3>
+<h3 id="dont-make-the-name-redundant-with-the-receiver"><a href="#dont-make-the-name-redundant-with-the-receiver">Don’t make the name redundant with the receiver.<span class="anchor">#dont-make-the-name-redundant-with-the-receiver</span></a></h3>
 <pre class="highlight language-text">Bad:  list.AddToList(item);
 Good: list.Add(item);</pre>
 <h3 id="only-describe-the-return-in-the-name-if-there-are-identical-functions-that-return-different-types"><a href="#only-describe-the-return-in-the-name-if-there-are-identical-functions-that-return-different-types">Only describe the return in the name if there are identical functions that return different types.<span class="anchor">#only-describe-the-return-in-the-name-if-there-are-identical-functions-that-return-different-types</span></a></h3>
@@ -147,8 +147,8 @@ Good: list.Add(item);</pre>
 Good: list.GetCount();
       message.GetIntValue();
       message.GetFloatValue();</pre>
-<h3 id="dont-use-and-or-or-in-a-function-name"><a href="#dont-use-and-or-or-in-a-function-name">Don&rsquo;t use &ldquo;and&rdquo; or &ldquo;or&rdquo; in a function name.<span class="anchor">#dont-use-and-or-or-in-a-function-name</span></a></h3>
-<p>If you&rsquo;re using a conjunction in the name, the function is likely doing too
+<h3 id="dont-use-and-or-or-in-a-function-name"><a href="#dont-use-and-or-or-in-a-function-name">Don’t use “and” or “or” in a function name.<span class="anchor">#dont-use-and-or-or-in-a-function-name</span></a></h3>
+<p>If you’re using a conjunction in the name, the function is likely doing too
 much. Break it into smaller pieces and name accordingly. If you want to ensure
 this is an atomic operation, consider creating a name for that entire operation,
 or possibly a class that encapsulates it.</p>
@@ -157,26 +157,26 @@ Good: mail.VerifyAddress();
       mail.SendStatus();</pre>
 <h2 id="does-it-matter"><a href="#does-it-matter">Does it matter?<span class="anchor">#does-it-matter</span></a></h2>
 <p>Yes, I firmly believe it does. A module with well-named parts quickly teaches
-you what it does. By reading only a fraction of the code, you&rsquo;ll quickly build a
-complete mental model of the whole system. If it calls something a &ldquo;Mailbox&rdquo;
-you&rsquo;ll expect to see &ldquo;Mail&rdquo;, and &ldquo;Addresses&rdquo; without having to read the code for
+you what it does. By reading only a fraction of the code, you’ll quickly build a
+complete mental model of the whole system. If it calls something a “Mailbox”
+you’ll expect to see “Mail”, and “Addresses” without having to read the code for
 them.</p>
 <p>Well-named code is easier to talk about with other programmers, helping
 knowledge of the code to spread. No one wants to try to say
-&ldquo;ISrvMgrInstanceDescriptorFactory&rdquo; forty times in a meeting.</p>
+“ISrvMgrInstanceDescriptorFactory” forty times in a meeting.</p>
 <p>Over on the other side, poor names create an opaque wall of code, forcing you to
 painstakingly run the program in the your head, observe its behavior and then
-create your own private nomenclature. &ldquo;Oh, <code>DoCheck()</code> looks like it&rsquo;s iterating
-through the connections to see if they&rsquo;re all live. I&rsquo;ll call that
-<code>AreConnectionsLive()</code>.&rdquo; Not only is this slow, it&rsquo;s non-transferrable.</p>
-<p>From the code I&rsquo;ve seen, there&rsquo;s a strong correspondence between a cohesive set
+create your own private nomenclature. “Oh, <code>DoCheck()</code> looks like it’s iterating
+through the connections to see if they’re all live. I’ll call that
+<code>AreConnectionsLive()</code>.” Not only is this slow, it’s non-transferrable.</p>
+<p>From the code I’ve seen, there’s a strong correspondence between a cohesive set
 of names in a module, and a cohesive module. When I have trouble naming
-something, there&rsquo;s a good chance that what I&rsquo;m trying to name is poorly
-<em>designed</em>. Maybe it&rsquo;s trying to do too many things at once, or is missing a
+something, there’s a good chance that what I’m trying to name is poorly
+<em>designed</em>. Maybe it’s trying to do too many things at once, or is missing a
 critical piece to make it complete.</p>
-<p>It&rsquo;s hard to tell if I&rsquo;m designing well, but one of the surest guides I&rsquo;ve found
-that I&rsquo;m <em>not</em> doing it well is when the names don&rsquo;t come easy. When I design
-now, I try to pay attention to that. Once I&rsquo;m happy with the names, I&rsquo;m usually
+<p>It’s hard to tell if I’m designing well, but one of the surest guides I’ve found
+that I’m <em>not</em> doing it well is when the names don’t come easy. When I design
+now, I try to pay attention to that. Once I’m happy with the names, I’m usually
 happy with the design.</p>
 <div class="comments">
   <div id="disqus_thread"></div>

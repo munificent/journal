@@ -46,7 +46,7 @@
   </div>
     <div>
       <a href="/2009/04/26/stupid-magpie-tricks-or-yes-im-making-a-programming-language-like-everyone-else/"
-         title="Newer Post &ldquo;Stupid Magpie Tricks (Or: Yes, I&rsquo;m Making a Programming Language Like Everyone Else)&rdquo;">next &gt;</a>
+         title="Newer Post &ldquo;Stupid Magpie Tricks (Or: Yes, I’m Making a Programming Language Like Everyone Else)&rdquo;">next &gt;</a>
     </div>
 </div>
 <article>
@@ -62,7 +62,7 @@
        title="Older Post &ldquo;Fixing Ambiguities in Grammars&rdquo;">&lt;</a></span>
     <a href="/archive">january 03, 2009</a>
     <span class="thread-narrow"><a href="/2009/04/26/stupid-magpie-tricks-or-yes-im-making-a-programming-language-like-everyone-else/"
-       title="Newer Post &ldquo;Stupid Magpie Tricks (Or: Yes, I&rsquo;m Making a Programming Language Like Everyone Else)&rdquo;">&gt;</a></span>
+       title="Newer Post &ldquo;Stupid Magpie Tricks (Or: Yes, I’m Making a Programming Language Like Everyone Else)&rdquo;">&gt;</a></span>
   </div>
   <div class="tags">
       <a href="/category/c-sharp">c-sharp</a>
@@ -72,8 +72,8 @@
       <a href="/category/optimization">optimization</a>
       </div>
 </nav>
-<p>If you were on <a href="http://www.reddit.com/r/programming/">reddit</a> today, you probably saw <a href="http://systematicgaming.wordpress.com/2009/01/03/performance-c-vs-c/">this article</a>, damning C#&rsquo;s
-performance as being <strong>ten times worse than C++&rsquo;s</strong>. Holy shit balls, batman!</p>
+<p>If you were on <a href="http://www.reddit.com/r/programming/">reddit</a> today, you probably saw <a href="http://systematicgaming.wordpress.com/2009/01/03/performance-c-vs-c/">this article</a>, damning C#’s
+performance as being <strong>ten times worse than C++’s</strong>. Holy shit balls, batman!</p>
 <p>Running his C# code, here are the results I got:</p>
 <h2 id="original-c-code"><a href="#original-c-code">Original C# code<span class="anchor">#original-c-code</span></a></h2>
 <div class="table">
@@ -166,12 +166,12 @@ eye of any C# programmer is this:</p>
     <span class="k">public</span> <span class="t">int</span> <span class="i">key</span><span class="p">;</span>
     <span class="k">public</span> <span class="k">fixed</span> <span class="t">char</span> <span class="i">data</span><span class="p">[</span><span class="n">128</span><span class="p">];</span>
 <span class="p">}</span></pre>
-<p><em>That&rsquo;s</em> the data structure he&rsquo;s sorting. An unsafe struct with a fixed array? I
+<p><em>That’s</em> the data structure he’s sorting. An unsafe struct with a fixed array? I
 had to look up <code>fixed</code> to even know what that <em>means</em>. Now, I understand that
-he&rsquo;s trying to make an apples/apples comparison and keep the data structure as
-close to the C++ one as possible, but I think that&rsquo;s missing the point. If
-you&rsquo;re going to compare two languages, using their <em>built-in typical sort
-functions</em>, shouldn&rsquo;t you use their typical <em>data structures</em> too? Here&rsquo;s how a
+he’s trying to make an apples/apples comparison and keep the data structure as
+close to the C++ one as possible, but I think that’s missing the point. If
+you’re going to compare two languages, using their <em>built-in typical sort
+functions</em>, shouldn’t you use their typical <em>data structures</em> too? Here’s how a
 regular C# developer would define <code>Data</code>:</p>
 <pre class="highlight language-csharp"><span class="k">class</span> <span class="t">Data</span>
 <span class="p">{</span>
@@ -181,7 +181,7 @@ regular C# developer would define <code>Data</code>:</p>
     <span class="k">public</span> <span class="i">Data</span><span class="p">()</span> <span class="p">{</span> <span class="i">data</span> <span class="o">=</span> <span class="k">new</span> <span class="t">char</span><span class="p">[</span><span class="n">128</span><span class="p">];</span> <span class="p">}</span>
 <span class="p">}</span></pre>
 <p>No unmanaged code, no structs (which are rarely used in C#). Just a regular
-class with an array. Here&rsquo;s the results:</p>
+class with an array. Here’s the results:</p>
 <h2 id="modified-to-typical-c-code"><a href="#modified-to-typical-c-code">Modified to typical C# code<span class="anchor">#modified-to-typical-c-code</span></a></h2>
 <div class="table">
 <table>
@@ -266,7 +266,7 @@ class with an array. Here&rsquo;s the results:</p>
 </tr>
 </table>
 </div>
-<p>Let&rsquo;s compare the last lines of each:</p>
+<p>Let’s compare the last lines of each:</p>
 <div class="table">
 <table>
 <thead>
@@ -302,22 +302,22 @@ class with an array. Here&rsquo;s the results:</p>
 </table>
 </div>
 <p>Um, <em>slightly</em> different? In his original post, he states that the indirect
-sorting is twice as fast in C++ than in C#. I can&rsquo;t do a direct comparison
-since I didn&rsquo;t run the C++ code, but since my change to the C# made it run
+sorting is twice as fast in C++ than in C#. I can’t do a direct comparison
+since I didn’t run the C++ code, but since my change to the C# made it run
 2.885 times faster than his C# code, it stands to reason that the <strong>C# and C++
 performance are neck and neck, if not a bit faster in C#</strong>.</p>
 <h2 id="apples-to-oranges-to-avocados"><a href="#apples-to-oranges-to-avocados">Apples to oranges to avocados<span class="anchor">#apples-to-oranges-to-avocados</span></a></h2>
-<p>If you&rsquo;re rooting for the C++ side, you&rsquo;re probably thinking, &ldquo;No fair! The C#
-one didn&rsquo;t have to move the whole array around in memory!&rdquo; Well, yeah, it
-didn&rsquo;t: <em>because that&rsquo;s how C# programmers use the language</em>. Since it&rsquo;s safe
-to rely on the garbage collector to handle deallocations, C# programmers don&rsquo;t
-spend effort avoiding using &ldquo;dangerous&rdquo; pointers (i.e. reference types). This
+<p>If you’re rooting for the C++ side, you’re probably thinking, “No fair! The C#
+one didn’t have to move the whole array around in memory!” Well, yeah, it
+didn’t: <em>because that’s how C# programmers use the language</em>. Since it’s safe
+to rely on the garbage collector to handle deallocations, C# programmers don’t
+spend effort avoiding using “dangerous” pointers (i.e. reference types). This
 is simply how the language is used. To me, the fairest comparison is one that
 preserves both the procedures (which he did by using the built-in sorts) <em>and</em>
 the data structures (which he did not do) used by each language.</p>
 <h2 id="the-code"><a href="#the-code">The code<span class="anchor">#the-code</span></a></h2>
 <p>Aside from the <code>Data</code> change above, I cleaned up some of the copy and paste in
-his code. Here&rsquo;s what I used:</p>
+his code. Here’s what I used:</p>
 <pre class="highlight language-csharp"><span class="k">using</span> <span class="i">System</span><span class="p">;</span>
 <span class="k">using</span> <span class="i">System</span><span class="p">.</span><span class="i">Collections</span><span class="p">;</span>
 <span class="k">using</span> <span class="i">System</span><span class="p">.</span><span class="i">Collections</span><span class="p">.</span><span class="i">Generic</span><span class="p">;</span>

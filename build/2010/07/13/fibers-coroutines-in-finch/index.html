@@ -78,26 +78,26 @@
 <div class="update">
 <p><em>Update 2021/10/09:</em> Finch is <a href="https://github.com/munificent/finch">on GitHub now</a>.</p>
 </div>
-<p>With <a href="https://github.com/munificent/finch/commit/e2c73911a9d0e8d87d9aa598325a95f6c2a83231">this surprisingly straightforward commit</a>, I&rsquo;ve accomplished
-something I&rsquo;ve wanted to do for a long time: I&rsquo;ve implemented <a href="http://en.wikipedia.org/wiki/Coroutine">coroutines</a> in
+<p>With <a href="https://github.com/munificent/finch/commit/e2c73911a9d0e8d87d9aa598325a95f6c2a83231">this surprisingly straightforward commit</a>, I’ve accomplished
+something I’ve wanted to do for a long time: I’ve implemented <a href="http://en.wikipedia.org/wiki/Coroutine">coroutines</a> in
 a programming language. I call them <a href="http://en.wikipedia.org/wiki/Fiber_%28computer_science%29">fibers</a> in Finch, mainly for brevity, but
 the idea is the same. Since I think coroutines are both really cool and not very
 well known, I thought it would be worthwhile to show how they work in Finch and
 why I added them.</p>
-<p>If you like textbook definitions, here&rsquo;s one for you:</p>
+<p>If you like textbook definitions, here’s one for you:</p>
 <blockquote>
 <p>Fibers are a lightweight cooperative multi-tasking construct that let you
 switch between multiple flows of execution.</p>
 </blockquote>
-<p>If you&rsquo;re familiar with threads this might explain it better: Imagine a system
+<p>If you’re familiar with threads this might explain it better: Imagine a system
 where all of your threads run at the highest priority so that when one thread is
 running, all others get <em>zero</em> CPU time. In that scenario, the only way another
 thread can execute is if the running one explicitly calls <code>sleep()</code>. Now imagine
 that a call to <code>sleep()</code> requires an argument: the next thread to take over when
-this one sleeps. Now you&rsquo;ve got the idea.</p>
+this one sleeps. Now you’ve got the idea.</p>
 <h2 id="some-code"><a href="#some-code">Some code<span class="anchor">#some-code</span></a></h2>
 <p>I can only read about two paragraphs in a blog post without code before I get
-bored, so here&rsquo;s some:</p>
+bored, so here’s some:</p>
 <pre class="highlight language-finch"><span class="c">&#39; Create a fiber.</span>
 <span class="i">fiber</span> <span class="o">&lt;-</span> <span class="t">Fiber</span> <span class="k">new:</span> <span class="p">{</span>
   <span class="k">writeLine:</span> <span class="s">&quot;fiber started&quot;</span>
@@ -120,7 +120,7 @@ done</pre>
 <p>The two fibers interleave together like dance partners. There are three
 important steps in this tango. First off, we need to create a fiber. The fiber
 constructor, <code>Fiber new:</code> takes one argument, the block that makes up the body
-of the fiber and returns a new fiber. Note that it <em>doesn&rsquo;t</em> start the fiber
+of the fiber and returns a new fiber. Note that it <em>doesn’t</em> start the fiber
 running. The new fiber is just standing off to the side of the dancefloor
 patiently waiting to catch the eye of a partner.</p>
 <p>Once you have some fibers, there are two methods to transfer control between
@@ -134,10 +134,10 @@ this one.</p>
 <p>The <em>only</em> difference between <code>run</code> and <code>yield</code> is that <code>run</code> is called directly
 on a fiber object to control which fiber to switch to where <code>yield</code> implicitly
 switches to whatever fiber previously started this one. (In fact, if you look at
-the code, you&rsquo;ll see they&rsquo;re both implemented in terms of a single
+the code, you’ll see they’re both implemented in terms of a single
 <code>switchToFiber:</code> primitive.)</p>
 <h2 id="communication"><a href="#communication">Communication<span class="anchor">#communication</span></a></h2>
-<p>That&rsquo;s the basic system, but there&rsquo;s one more handy feature mixed in: you can
+<p>That’s the basic system, but there’s one more handy feature mixed in: you can
 pass data between fibers when you switch control. In addition to <code>Fiber yield</code>,
 there is also <code>Fiber yield:</code> which takes a single argument. The value passed to
 that will be sent back to the resuming fiber as the return value from the call
@@ -148,8 +148,8 @@ to <code>run</code>. An example will really help here:</p>
 
 <span class="i">result</span> <span class="o">&lt;-</span> <span class="i">fiber</span> <span class="i">run</span>
 <span class="k">writeLine:</span> <span class="i">result</span></pre>
-<p>That will print out &ldquo;a marmot&rdquo;, as you&rsquo;d hope. When you call <code>run</code>, the time
-stops in that fiber. It doesn&rsquo;t resume until the fiber you ran yields. When the
+<p>That will print out “a marmot”, as you’d hope. When you call <code>run</code>, the time
+stops in that fiber. It doesn’t resume until the fiber you ran yields. When the
 clock starts again, the call to <code>run</code> finally completes, returning the value
 passed to <code>yield:</code>.</p>
 <p>This may remind you of <a href="http://www.python.org/dev/peps/pep-0255/">generators</a> in Python or <a href="https://docs.microsoft.com/en-us/dotnet/csharp/iterators">iterators</a> in C#.
@@ -168,14 +168,14 @@ to the first <code>yield</code>, which returns control back. Like in our previou
 time stops for the fiber in the middle of its call to <code>yield</code>. The second <code>run:</code>
 resumes the fiber, passing in a value which becomes the return value for the
 <code>yield</code> method.</p>
-<p>That probably sounds a little confusing. Play around with it a bit and it&rsquo;ll
+<p>That probably sounds a little confusing. Play around with it a bit and it’ll
 make more sense.</p>
 <h2 id="why-is-this-cool"><a href="#why-is-this-cool">Why is this cool?<span class="anchor">#why-is-this-cool</span></a></h2>
-<p>The reason I like coroutines is that they&rsquo;re a perfect fit for simulating
+<p>The reason I like coroutines is that they’re a perfect fit for simulating
 multiple entities simultaneously. And by that I mean <em>games</em>. In most games,
-you&rsquo;ve got a bunch of stuff going on at the same time: multiple enemies walking
+you’ve got a bunch of stuff going on at the same time: multiple enemies walking
 around, the player, various projectiles and special effects, etc.</p>
-<p>The way that&rsquo;s typically implemented is the game loop gives each actor a tiny
+<p>The way that’s typically implemented is the game loop gives each actor a tiny
 slice of time each turn. Each entity will have an <code>Update()</code> method that takes
 one step and then returns, so a monster that just patrols back and forth,
 waiting a bit at each end will have something like:</p>
@@ -210,10 +210,10 @@ waiting a bit at each end will have something like:</p>
 <span class="p">}</span></pre>
 <p>You can see that the logic has to be split up into separate pieces and a bunch
 of data has to be pushed into member variables like <code>state_</code> and <code>wait_</code> so that
-it persists across frames. It&rsquo;s harder to tell what the intent of the behavior
-is even in this absolutely trivial example. Imagine what it&rsquo;s like when the
+it persists across frames. It’s harder to tell what the intent of the behavior
+is even in this absolutely trivial example. Imagine what it’s like when the
 entity is trying to walk a complex path or follow some strategy.</p>
-<p>If your system supports coroutines, you&rsquo;ve got a much easier way to do this&mdash;simply spin up a fiber for each entity and have them yield once per turn. The
+<p>If your system supports coroutines, you’ve got a much easier way to do this—simply spin up a fiber for each entity and have them yield once per turn. The
 patrol behavior example turns into:</p>
 <pre class="highlight language-finch"><span class="t">Patroller</span> <span class="p">::</span> <span class="i">behavior</span> <span class="p">{</span>
   <span class="c">&#39; Walk left.</span>

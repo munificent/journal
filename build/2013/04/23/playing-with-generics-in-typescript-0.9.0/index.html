@@ -46,7 +46,7 @@
   </div>
     <div>
       <a href="/2013/07/18/javascript-isnt-scheme/"
-         title="Newer Post &ldquo;JavaScript Isn&rsquo;t Scheme&rdquo;">next &gt;</a>
+         title="Newer Post &ldquo;JavaScript Isn’t Scheme&rdquo;">next &gt;</a>
     </div>
 </div>
 <article>
@@ -62,7 +62,7 @@
        title="Older Post &ldquo;Well Done: A Sentinel Value&rdquo;">&lt;</a></span>
     <a href="/archive">april 23, 2013</a>
     <span class="thread-narrow"><a href="/2013/07/18/javascript-isnt-scheme/"
-       title="Newer Post &ldquo;JavaScript Isn&rsquo;t Scheme&rdquo;">&gt;</a></span>
+       title="Newer Post &ldquo;JavaScript Isn’t Scheme&rdquo;">&gt;</a></span>
   </div>
   <div class="tags">
       <a href="/category/dart">dart</a>
@@ -74,7 +74,7 @@
 </nav>
 
 <div class="update">
-<p>Oops! I got a bunch of this wrong because <code>Base</code> and <code>Derived</code> have no members. Since TypeScript is structurally typed, that&rsquo;s what allows all of the variance I describe below.</p>
+<p>Oops! I got a bunch of this wrong because <code>Base</code> and <code>Derived</code> have no members. Since TypeScript is structurally typed, that’s what allows all of the variance I describe below.</p>
 <p>Anders Hejlsberg (!) commented on my post:</p>
 <blockquote>
 <p>In general, our type system is structural and generics are co-variant—but
@@ -84,7 +84,7 @@ bi-variant, as you’ve discovered. In your examples, <code>Box&lt;Base&gt;</cod
 (they have the same set of members, namely none). If you add a member to
 <code>Derived</code>, you’ll notice that <code>Box&lt;Base&gt;</code> is no longer assignable to
 <code>Box&lt;Derived&gt;</code>.</p>
-<p>TypeScript&rsquo;s view of classes is that they&rsquo;re just declarations of a named
+<p>TypeScript’s view of classes is that they’re just declarations of a named
 interface and a constructor function, and the named interface is compatible
 with any other interface that has the same set of members. What’s interesting
 is our treatment of private members. Private members are inherited, but are
@@ -101,25 +101,25 @@ ensure every subtype has that exact private member.</p>
 </div>
 <p>This was just going to be a comment on <a href="http://www.reddit.com/r/programming/comments/1cyij4/typescript_09_early_previews_with_support_for/">this reddit thread</a>, but then it
 seemed to take on a life of its own, so I figured I may as well <s>milk it for
-all it&rsquo;s worth</s> make a nice post out of it.</p>
+all it’s worth</s> make a nice post out of it.</p>
 <p>Yesterday, the TypeScript guys <a href="https://devblogs.microsoft.com/typescript/announcing-typescript-0-9/">announced a preview of the new 0.9.0
 version</a> of the language featuring generics. I, like a lot of people, was
-really curious to see what approach they&rsquo;d take with them. Retrofitting a type
+really curious to see what approach they’d take with them. Retrofitting a type
 system onto a dynamic language is <em>hard</em> and generics are one of the places
 where that new suit of armor can really chafe the squishy flesh underneath.</p>
-<p>This is a topic strangely near to my heart for another reason too. I&rsquo;m on the
+<p>This is a topic strangely near to my heart for another reason too. I’m on the
 <a href="http://www.dart.dev">Dart team</a> and when Dart was announced, we were widely criticized for its
 type system. Generics are covariant in Dart, which is a mortal sin to many.</p>
-<p>Now when any new type system comes out, my first thought is, &ldquo;I wonder if it&rsquo;s
-got covariant generics?&rdquo; (My second thought is, &ldquo;God, I need a hobby that
-doesn&rsquo;t involve programming languages.&rdquo;)</p>
+<p>Now when any new type system comes out, my first thought is, “I wonder if it’s
+got covariant generics?” (My second thought is, “God, I need a hobby that
+doesn’t involve programming languages.”)</p>
 <p>Some more caveats before I get going:</p>
 <ul>
 <li>
 <p>I literally spent five minutes poking at this, so I may have things wrong.</p>
 </li>
 <li>
-<p>Compiling programs with a compiler that isn&rsquo;t 1.0 yet and claiming that says
+<p>Compiling programs with a compiler that isn’t 1.0 yet and claiming that says
 something about the language specification is asking for trouble.</p>
 </li>
 <li>
@@ -130,7 +130,7 @@ specs.</p>
 <p>I am currently drinking a <a href="http://www.ratebeer.com/beer/elysian-bete-blanche-belgian-tripel-2011-and-later/138973/">fairly strong beer</a>.</p>
 </li>
 </ul>
-<p>OK, party time! After playing around with it a bit, as far as I can tell, <em>TypeScript&rsquo;s subtype relations are more permissive than I expected</em>. This isn&rsquo;t necessarily bad, just surprising. As a preamble, let&rsquo;s define a supertype and subtype:</p>
+<p>OK, party time! After playing around with it a bit, as far as I can tell, <em>TypeScript’s subtype relations are more permissive than I expected</em>. This isn’t necessarily bad, just surprising. As a preamble, let’s define a supertype and subtype:</p>
 <pre class="highlight language-dart"><span class="k">class</span> <span class="t">Base</span> <span class="p">{}</span>
 <span class="k">class</span> <span class="t">Derived</span> <span class="k">extends</span> <span class="t">Base</span> <span class="p">{}</span></pre>
 <p>Now consider:</p>
@@ -147,7 +147,7 @@ specs.</p>
 any signature of call target.
 &#47;generics.ts(5,0): error TS2085: Could not select overload for
 &#39;new&#39; expression.</pre>
-<p>Looks about right. Now let&rsquo;s try covariance:</p>
+<p>Looks about right. Now let’s try covariance:</p>
 <pre class="highlight language-dart"><span class="k">var</span> <span class="i">c</span> <span class="p">:</span> <span class="t">Box</span><span class="o">&lt;</span><span class="t">Base</span><span class="o">&gt;</span> <span class="o">=</span> <span class="k">new</span> <span class="t">Box</span><span class="o">&lt;</span><span class="t">Derived</span><span class="o">&gt;</span><span class="p">(</span><span class="k">null</span><span class="p">);</span></pre>
 <p>No errors. Contravariance?</p>
 <pre class="highlight language-dart"><span class="k">var</span> <span class="i">d</span> <span class="p">:</span> <span class="t">Box</span><span class="o">&lt;</span><span class="t">Derived</span><span class="o">&gt;</span> <span class="o">=</span> <span class="k">new</span> <span class="t">Box</span><span class="o">&lt;</span><span class="t">Base</span><span class="o">&gt;</span><span class="p">(</span><span class="k">null</span><span class="p">);</span></pre>
@@ -158,10 +158,10 @@ Java, and more permissive than Dart. Generics are <em>bi</em>variant in TypeScri
 <pre class="highlight language-text">&#47;generics.ts(73,4): error TS2012: Cannot convert &#39;Box&lt;string&gt;&#39; to
 &#39;Box&lt;number&gt;&#39;: Types of property &#39;value&#39; of types &#39;Box&lt;string&gt;&#39; and
 &#39;Box&lt;number&gt;&#39; are incompatible.</pre>
-<p>So it doesn&rsquo;t just <em>ignore</em> the type parameters, it really is bivariant: it will
+<p>So it doesn’t just <em>ignore</em> the type parameters, it really is bivariant: it will
 allow either a subtype or supertype relation for the type parameters, but not no
 relation at all.</p>
-<p>Part of this may be because TypeScript&rsquo;s type system is structural (neat!). For
+<p>Part of this may be because TypeScript’s type system is structural (neat!). For
 example:</p>
 <pre class="highlight language-dart"><span class="k">class</span> <span class="t">A</span> <span class="p">{</span>
   <span class="i">foo</span><span class="p">(</span><span class="i">arg</span> <span class="p">:</span> <span class="t">Base</span><span class="p">)</span> <span class="p">{}</span>
@@ -171,10 +171,10 @@ example:</p>
   <span class="i">foo</span><span class="p">(</span><span class="i">arg</span> <span class="p">:</span> <span class="t">Derived</span><span class="p">)</span> <span class="p">{}</span>
 <span class="p">}</span></pre>
 <p>Here we have two unrelated types that happen to have the same shape (method
-names and signatures). Perhaps surprisingly, there&rsquo;s no error here:</p>
+names and signatures). Perhaps surprisingly, there’s no error here:</p>
 <pre class="highlight language-dart"><span class="k">var</span> <span class="i">f</span> <span class="p">:</span> <span class="t">A</span> <span class="o">=</span> <span class="k">new</span> <span class="t">B</span><span class="p">();</span>
 <span class="k">var</span> <span class="i">g</span> <span class="p">:</span> <span class="t">B</span> <span class="o">=</span> <span class="k">new</span> <span class="t">A</span><span class="p">();</span></pre>
-<p>This is perhaps extra surprising because <code>A</code> and <code>B</code> don&rsquo;t have the <em>exact</em> same
+<p>This is perhaps extra surprising because <code>A</code> and <code>B</code> don’t have the <em>exact</em> same
 signatures: their parameter types for <code>arg</code> are different. So the type system is
 both structural and allows either supertype or subtypes on parameters.</p>
 <p>If the type system is structural, maybe the <code>Box&lt;T&gt;</code> examples only worked then
@@ -195,7 +195,7 @@ arguments supplied in the type reference.</p>
 </blockquote>
 <p>I think this basically says that generics are structurally typed and the type
 relation is determined based on the <em>expanded</em> type where type arguments have
-been applied. In other words, generic types don&rsquo;t have type relations, just
+been applied. In other words, generic types don’t have type relations, just
 generic type <em>applications</em>. For example:</p>
 <pre class="highlight language-dart"><span class="k">class</span> <span class="t">Generic</span><span class="o">&lt;</span><span class="t">T</span><span class="o">&gt;</span> <span class="p">{</span>
   <span class="i">method</span><span class="p">(</span><span class="i">arg</span><span class="p">:</span> <span class="t">T</span><span class="p">)</span> <span class="p">{}</span>
@@ -231,30 +231,30 @@ corresponding parameter type in M</strong>,</p>
 subtype of that of M</p>
 </li>
 <li>
-<p>&hellip;</p>
+<p>…</p>
 </li>
 </ul>
 </li>
 <li>
-<p>&hellip;</p>
+<p>…</p>
 </li>
 </ul>
 </li>
 <li>
-<p>&hellip;</p>
+<p>…</p>
 </li>
 </ul>
 </blockquote>
 <p>My emphasis added. I believe this basically says that to compare two types, you
-walk their members and compare their types. For method parameters, &ldquo;subtype or
-supertype&rdquo; means bivariance: types go both ways. This is looser than the normal
+walk their members and compare their types. For method parameters, “subtype or
+supertype” means bivariance: types go both ways. This is looser than the normal
 function typing rule which is contravariance for parameters and covariance for
 returns.</p>
 <p>All in all, I find this pretty interesting. TypeScript has both a structural and
-prototypal type system, so it&rsquo;s already pretty fascinating from a language
+prototypal type system, so it’s already pretty fascinating from a language
 design perspective. Allowing bivariance of parameter types is a pretty bold
 extension of that.</p>
-<p>Oh, if you&rsquo;d like to see this for yourself, here&rsquo;s how:</p>
+<p>Oh, if you’d like to see this for yourself, here’s how:</p>
 <pre class="highlight language-text">$ git clone https:&#47;&#47;git01.codeplex.com&#47;typescript
 $ cd typescript
 $ git checkout develop

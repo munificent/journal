@@ -26,7 +26,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <title>
-    Ruby Blocks, Python&rsquo;s &ldquo;with&rdquo;, and Magpie&rsquo;s Test Suite &ndash; journal.stuffwithstuff.com
+    Ruby Blocks, Python’s “with”, and Magpie’s Test Suite &ndash; journal.stuffwithstuff.com
   </title>
 
   <script src="/aside.js"></script>
@@ -52,8 +52,8 @@
 <article>
 <h1>
   <a href="/2010/09/28/ruby-blocks-pythons-with-and-magpies-test-suite/" rel="bookmark"
-     title="Permanent Link to Ruby Blocks, Python&rsquo;s &ldquo;with&rdquo;, and Magpie&rsquo;s Test Suite">
-    Ruby Blocks, Python&rsquo;s &ldquo;with&rdquo;, and Magpie&rsquo;s Test Suite
+     title="Permanent Link to Ruby Blocks, Python’s “with”, and Magpie’s Test Suite">
+    Ruby Blocks, Python’s “with”, and Magpie’s Test Suite
   </a>
 </h1>
 <nav>
@@ -74,13 +74,13 @@
       <a href="/category/ruby">ruby</a>
       </div>
 </nav>
-<p>Part of moving a language from &ldquo;tiny hobby project&rdquo; to &ldquo;thing that I hope people
-will use&rdquo; is a solid test suite. <a href="https://magpie-lang.org/">Magpie</a> has a test suite now, but it&rsquo;s kind
-of ugly and is driven mostly from Java. What I&rsquo;d like is something more like
+<p>Part of moving a language from “tiny hobby project” to “thing that I hope people
+will use” is a solid test suite. <a href="https://magpie-lang.org/">Magpie</a> has a test suite now, but it’s kind
+of ugly and is driven mostly from Java. What I’d like is something more like
 <a href="http://www.rubyspec.org/">RubySpec</a> for Ruby: a highly readable executable specification for the
 language, written in itself.</p>
 <p>RubySpec is built on top of RSpec, a Ruby library that provides a DSL-like API
-for writing tests. Here&rsquo;s what a chunk of spec looks like:</p>
+for writing tests. Here’s what a chunk of spec looks like:</p>
 <pre class="highlight language-ruby"><span class="i">describe</span> <span class="s">&quot;The &#39;and&#39; statement&quot;</span> <span class="k">do</span>
   <span class="i">it</span> <span class="s">&quot;short-circuits evaluation at the first false condition&quot;</span> <span class="k">do</span>
     <span class="i">x</span> <span class="o">=</span> <span class="t">nil</span>
@@ -101,9 +101,9 @@ for writing tests. Here&rsquo;s what a chunk of spec looks like:</p>
 <p>I find that wonderful to read. This is exactly the kind of thing that I think
 gets people excited about Ruby. It relies on two nice features Ruby has: open
 classes, and block arguments.</p>
-<p>Open classes let us define the &ldquo;bare functions&rdquo; of that DSL: <code>describe</code> and <code>it</code>
-are both methods added to the base <code>Object</code> class. Inside the spec, you&rsquo;ll see a
-lot of calls to <code>.should</code>. That&rsquo;s also a method that&rsquo;s been patched into
+<p>Open classes let us define the “bare functions” of that DSL: <code>describe</code> and <code>it</code>
+are both methods added to the base <code>Object</code> class. Inside the spec, you’ll see a
+lot of calls to <code>.should</code>. That’s also a method that’s been patched into
 <code>Object</code>.</p>
 <h2 id="block-arguments-in-ruby"><a href="#block-arguments-in-ruby">Block arguments in Ruby<span class="anchor">#block-arguments-in-ruby</span></a></h2>
 <p>Block arguments are then what get used to create the block structure you see
@@ -119,13 +119,13 @@ desugared to:</p>
   <span class="i">puts</span> <span class="s">&quot;hi&quot;</span>
 <span class="p">})</span></pre>
 <p>The method that receives the block can then do stuff before and after it, and
-invoke it by using <code>yield</code>. It&rsquo;s the ability to do stuff before and after that&rsquo;s
+invoke it by using <code>yield</code>. It’s the ability to do stuff before and after that’s
 particularly nice. It makes it easy to write context managers or scoped behavior
 where you have some setup and teardown that you want to wrap around some
 user-provided behavior.</p>
 <h2 id="context-managers-in-python"><a href="#context-managers-in-python">Context Managers in Python<span class="anchor">#context-managers-in-python</span></a></h2>
-<p>When I thought &ldquo;context manager&rdquo;, that called to mind a <a href="http://www.python.org/dev/peps/pep-0343/">similar feature</a>
-in Python: <code>with</code>. Python&rsquo;s system is a bit more complex and more directly tied
+<p>When I thought “context manager”, that called to mind a <a href="http://www.python.org/dev/peps/pep-0343/">similar feature</a>
+in Python: <code>with</code>. Python’s system is a bit more complex and more directly tied
 to scoped behavior. It looks like this:</p>
 <pre class="highlight language-python"><span class="k">with</span> <span class="i">open</span><span class="p">(</span><span class="s">&#39;somefile.text&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="i">f</span><span class="p">:</span>
   <span class="i">contents</span> <span class="o">=</span> <span class="i">f</span><span class="p">.</span><span class="i">read</span><span class="p">()</span></pre>
@@ -148,14 +148,14 @@ manager can perform setup work.</p>
 <p>Finally, calls <code>__exit__</code> on the context manager so it can do teardown.</p>
 </li>
 </ol>
-<p>Python&rsquo;s system is a good bit more complex, but it&rsquo;s also more object-oriented
+<p>Python’s system is a good bit more complex, but it’s also more object-oriented
 and handles the common scenario of an object that needs to initialize and
 teardown well.</p>
 <h2 id="translating-python-to-ruby"><a href="#translating-python-to-ruby">Translating Python to Ruby<span class="anchor">#translating-python-to-ruby</span></a></h2>
-<p>Both Python and Ruby&rsquo;s solutions cover valid use cases, but they seem to overlap
+<p>Both Python and Ruby’s solutions cover valid use cases, but they seem to overlap
 so much that it would be overkill to add both. Fortunately, you can implement
-one in terms of the other. Ruby&rsquo;s system is much simpler, so here&rsquo;s <code>with</code>
-implemented using it (minus important exception-handling stuff that I&rsquo;ll ignore
+one in terms of the other. Ruby’s system is much simpler, so here’s <code>with</code>
+implemented using it (minus important exception-handling stuff that I’ll ignore
 for now):</p>
 <pre class="highlight language-ruby"><span class="k">class</span> <span class="t">Object</span>
   <span class="k">def</span> <span class="i">with</span><span class="p">(</span><span class="i">obj</span><span class="p">)</span>
@@ -168,7 +168,7 @@ for now):</p>
 <pre class="highlight language-ruby"><span class="i">with</span> <span class="t">File</span><span class="p">.</span><span class="i">open</span><span class="p">(</span><span class="s">&quot;somefile.text&quot;</span><span class="p">,</span> <span class="s">&quot;r&quot;</span><span class="p">)</span> <span class="k">do</span> <span class="o">|</span><span class="i">f</span><span class="o">|</span>
   <span class="i">contents</span> <span class="o">=</span> <span class="i">f</span><span class="p">.</span><span class="i">read</span>
 <span class="k">end</span></pre>
-<p>(Of course, you wouldn&rsquo;t actually do this in Ruby since its built-in <code>File</code>
+<p>(Of course, you wouldn’t actually do this in Ruby since its built-in <code>File</code>
 class already has a nice method to do just this.)</p>
 <h2 id="block-arguments-in-magpie"><a href="#block-arguments-in-magpie">Block arguments in Magpie<span class="anchor">#block-arguments-in-magpie</span></a></h2>
 <p>Given that, it seemed like supporting block arguments in Magpie would let me
@@ -176,13 +176,13 @@ cover both cases. The implementation ended up being only about a dozen lines of
 code in the parser. There is a new keyword <code>with</code>. If it appears after a message
 send, a subsequent block is parsed and wrapped in a function.</p>
 <p>That function is then be added as an argument to that message. Unlike Ruby, the
-block argument isn&rsquo;t unnamed. From the method&rsquo;s perspective it just becomes
+block argument isn’t unnamed. From the method’s perspective it just becomes
 another regular argument and it needs to declare a named parameter for it.</p>
 <p>There is one other small piece of syntactic sugar: when Magpie wraps the block
 in a function, it declares the function to take a single parameter: <code>it</code>. When
 the method that receives the block invokes it and passes in an argument, that
 will be bound to <code>it</code>.</p>
-<p>With this in place, I can start moving Magpie&rsquo;s test suite to something that
+<p>With this in place, I can start moving Magpie’s test suite to something that
 looks like this:</p>
 <pre class="highlight language-magpie"><span class="i">specify</span><span class="p">(</span><span class="s">&quot;An &#39;and&#39; expression&quot;</span><span class="p">)</span> <span class="k">with</span>
   <span class="k">it</span> <span class="i">should</span><span class="p">(</span><span class="s">&quot;return the first arg if it is false.&quot;</span><span class="p">)</span> <span class="k">with</span>
@@ -206,8 +206,8 @@ test. <code>specify</code> and <code>it</code> do the setup required to keep tra
 failure.</p>
 <p>The only method we have to patch into <code>Object</code> is <code>shouldBe</code> which is used to
 verify expected values. The end result is, I think, pretty nice looking, and
-doesn&rsquo;t require much language support or monkey patching.</p>
-<p>Here&rsquo;s some other fun stuff it enables:</p>
+doesn’t require much language support or monkey patching.</p>
+<p>Here’s some other fun stuff it enables:</p>
 <pre class="highlight language-magpie"><span class="c">// Functional idioms:</span>
 <span class="k">var</span> <span class="i">waldo</span> <span class="o">=</span> <span class="i">people</span> <span class="i">find</span> <span class="k">with</span> <span class="k">it</span> <span class="i">name</span> <span class="o">==</span> <span class="s">&quot;waldo&quot;</span>
 <span class="k">var</span> <span class="i">positives</span> <span class="o">=</span> <span class="i">numbers</span> <span class="i">filter</span> <span class="k">with</span> <span class="k">it</span> <span class="o">&gt;</span> <span class="n">0</span>
@@ -226,12 +226,12 @@ setup and teardown methods on the receiver, like:</p>
 <h2 id="multiple-arguments"><a href="#multiple-arguments">Multiple arguments<span class="anchor">#multiple-arguments</span></a></h2>
 <p>Automatically binding the argument to <code>it</code> is nice for a lot of cases, but what
 if you actually want to pass multiple arguments to the block? To enable that,
-I&rsquo;m planning to add an optional parameter list following <code>with</code>. When present,
+I’m planning to add an optional parameter list following <code>with</code>. When present,
 the interpreter uses that instead of <code>it</code>:</p>
 <pre class="highlight language-magpie"><span class="c">// Sort by name:</span>
 <span class="i">collection</span> <span class="i">sort</span> <span class="k">with</span><span class="p">(</span><span class="i">a</span><span class="p">,</span> <span class="i">b</span><span class="p">)</span> <span class="i">a</span> <span class="i">name</span> <span class="i">compareTo</span><span class="p">(</span><span class="i">b</span> <span class="i">name</span><span class="p">)</span></pre>
-<p>And that&rsquo;s about it. Not too bad for a handful of code, eh? Now I just have to
-rewrite Magpie&rsquo;s entire test suite to use it&hellip;</p>
+<p>And that’s about it. Not too bad for a handful of code, eh? Now I just have to
+rewrite Magpie’s entire test suite to use it…</p>
 <div class="comments">
   <div id="disqus_thread"></div>
   <script type="text/javascript">

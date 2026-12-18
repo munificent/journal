@@ -82,7 +82,7 @@ combinatorial sea of overloads.</p>
 really has a few core methods: <code>Write()</code> for writing text, <code>Fill()</code> to fill in a
 space, and <code>Draw()</code> to draw lines and boxes using awesome ASCII lines. The
 tricky part is that each of those can take a bunch of different parameters. For
-our talk, we&rsquo;ll simplify it down:</p>
+our talk, we’ll simplify it down:</p>
 <ol>
 <li>
 <p><strong>Position:</strong> You can specify where on the screen to write using a <code>Point</code>,
@@ -93,7 +93,7 @@ x and y coordinates, or not at all to write at the current cursor position.</p>
 foreground color, or neither to use the current colors.</p>
 </li>
 </ol>
-<p>And that&rsquo;s it. Three methods, and two kinds of parameters with three options
+<p>And that’s it. Three methods, and two kinds of parameters with three options
 each.</p>
 <h2 id="overloads-the-vanilla-solution"><a href="#overloads-the-vanilla-solution">Overloads: the vanilla solution<span class="anchor">#overloads-the-vanilla-solution</span></a></h2>
 <p>So the normal way to address this is by overloading <code>Write()</code>, <code>Fill()</code>, and
@@ -149,8 +149,8 @@ methods to implement every combination. Using the code looks like this:</p>
 just for our <em>toy</em> terminal. For my actual terminal lib, it would take <em>324</em>
 overloaded methods to support every combination. There has to be a better way.</p>
 <h2 id="variable-argument-lists-who-needs-strong-typing-anyway"><a href="#variable-argument-lists-who-needs-strong-typing-anyway">Variable argument lists: who needs strong typing anyway?<span class="anchor">#variable-argument-lists-who-needs-strong-typing-anyway</span></a></h2>
-<p>It&rsquo;s true that C# doesn&rsquo;t support default parameters, but it <em>does</em> support
-variable length argument lists. Maybe that&rsquo;s a solution that lets us pass in a
+<p>It’s true that C# doesn’t support default parameters, but it <em>does</em> support
+variable length argument lists. Maybe that’s a solution that lets us pass in a
 variety of options without having to overload. Calling it still looks like:</p>
 <pre class="highlight language-csharp"><span class="t">Terminal</span> <span class="i">terminal</span> <span class="o">=</span> <span class="k">new</span> <span class="t">Terminal</span><span class="p">();</span>
 
@@ -164,7 +164,7 @@ variety of options without having to overload. Calling it still looks like:</p>
     <span class="k">public</span> <span class="k">void</span> <span class="i">Fill</span><span class="p">(</span><span class="k">params</span> <span class="t">object</span><span class="p">[]</span> <span class="i">options</span><span class="p">)</span> <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
     <span class="k">public</span> <span class="k">void</span> <span class="i">Draw</span><span class="p">(</span><span class="k">params</span> <span class="t">object</span><span class="p">[]</span> <span class="i">options</span><span class="p">)</span> <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
 <span class="p">}</span></pre>
-<p>That doesn&rsquo;t look so bad. Except when you try to implement one of the methods:</p>
+<p>That doesn’t look so bad. Except when you try to implement one of the methods:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">void</span> <span class="i">Write</span><span class="p">(</span><span class="t">string</span> <span class="i">text</span><span class="p">,</span> <span class="k">params</span> <span class="t">object</span><span class="p">[]</span> <span class="i">options</span><span class="p">)</span>
 <span class="p">{</span>
     <span class="t">Point</span> <span class="i">pos</span> <span class="o">=</span> <span class="i">mCurrentPos</span><span class="p">;</span>
@@ -196,7 +196,7 @@ variety of options without having to overload. Calling it still looks like:</p>
 
     <span class="c">// write using pos, color, etc.</span>
 <span class="p">}</span></pre>
-<p>That&rsquo;s… just… no. And that doesn&rsquo;t even have any error handling. The following
+<p>That’s… just… no. And that doesn’t even have any error handling. The following
 is totally valid:</p>
 <pre class="highlight language-csharp"><span class="i">terminal</span><span class="p">.</span><span class="i">Write</span><span class="p">(</span><span class="s">&quot;foo&quot;</span><span class="p">,</span> <span class="n">17</span><span class="p">,</span> <span class="i">Color</span><span class="p">.</span><span class="i">White</span><span class="p">,</span> <span class="i">Color</span><span class="p">.</span><span class="i">Aqua</span><span class="p">,</span>
     <span class="i">Color</span><span class="p">.</span><span class="i">Beige</span><span class="p">,</span> <span class="s">&quot;wtf?&quot;</span><span class="p">);</span></pre>
@@ -228,15 +228,15 @@ solution.</p>
         <span class="p">{</span> <span class="i">Pos</span> <span class="o">=</span> <span class="k">new</span> <span class="t">Point</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">2</span><span class="p">),</span> <span class="i">Fore</span> <span class="o">=</span> <span class="i">Color</span><span class="p">.</span><span class="i">Red</span> <span class="p">});</span>
 <span class="i">terminal</span><span class="p">.</span><span class="i">Draw</span><span class="p">(</span><span class="k">new</span> <span class="t">TerminalParams</span>
         <span class="p">{</span> <span class="i">Fore</span> <span class="o">=</span> <span class="i">Color</span><span class="p">.</span><span class="i">Green</span><span class="p">,</span> <span class="i">Back</span> <span class="o">=</span> <span class="i">Color</span><span class="p">.</span><span class="i">Blue</span> <span class="p">});</span></pre>
-<p>I won&rsquo;t say that&rsquo;s the greatest thing ever, but it&rsquo;s not too bad. Of course, if
-you&rsquo;re not on 3.0 yet, you&rsquo;re up a creek. All you&rsquo;ve basically accomplished is
+<p>I won’t say that’s the greatest thing ever, but it’s not too bad. Of course, if
+you’re not on 3.0 yet, you’re up a creek. All you’ve basically accomplished is
 moved your overloads to constructor overloads in <code>TerminalParams</code>. And I still
-think there&rsquo;s a little too much… junk… in those lines of code. The <code>new TerminalParams {</code> and <code>new Point(...)</code> parts don&rsquo;t really add any value.</p>
+think there’s a little too much… junk… in those lines of code. The <code>new TerminalParams {</code> and <code>new Point(...)</code> parts don’t really add any value.</p>
 <h2 id="parameter-groups"><a href="#parameter-groups">Parameter groups<span class="anchor">#parameter-groups</span></a></h2>
 <p>Really, the overloaded methods do have the best <em>calling convention</em> so far.
-Let&rsquo;s look at it a little closer:</p>
+Let’s look at it a little closer:</p>
 <pre class="highlight language-csharp"><span class="i">terminal</span><span class="p">.</span><span class="i">Write</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">2</span><span class="p">,</span> <span class="i">Color</span><span class="p">.</span><span class="i">Blue</span><span class="p">,</span> <span class="i">Color</span><span class="p">.</span><span class="i">Red</span><span class="p">,</span> <span class="s">&quot;foo&quot;</span><span class="p">);</span></pre>
-<p>While that&rsquo;s an uninterrupted list of parameters, they&rsquo;re conceptually grouped
+<p>While that’s an uninterrupted list of parameters, they’re conceptually grouped
 like this:</p>
 <pre class="highlight language-csharp"><span class="i">terminal</span><span class="p">.</span><span class="i">Write</span><span class="p">(</span>    <span class="n">1</span><span class="p">,</span> <span class="n">2</span><span class="p">,</span> <span class="i">Color</span><span class="p">.</span><span class="i">Blue</span><span class="p">,</span> <span class="i">Color</span><span class="p">.</span><span class="i">Red</span><span class="p">,</span> <span class="s">&quot;foo&quot;</span><span class="p">);</span>
 <span class="c">//             ^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^  ^^^^</span>
@@ -244,25 +244,25 @@ like this:</p>
 <p>How cool would it be if we could actually group the parameters like that in
 the code? Something like:</p>
 <pre class="highlight language-csharp"><span class="i">terminal</span><span class="p">.</span><span class="i">Write</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">2</span><span class="p">)(</span><span class="i">Color</span><span class="p">.</span><span class="i">Blue</span><span class="p">,</span> <span class="i">Color</span><span class="p">.</span><span class="i">Red</span><span class="p">)(</span><span class="s">&quot;foo&quot;</span><span class="p">);</span></pre>
-<p>C# doesn&rsquo;t have functors, but maybe we&rsquo;re on to something.</p>
+<p>C# doesn’t have functors, but maybe we’re on to something.</p>
 <p><em>Insert several hours of mucking around with properties that return delegates
 that return delegates, etc.</em></p>
-<p>Or… not. But let&rsquo;s not give up yet. Let&rsquo;s try re-arranging things:</p>
+<p>Or… not. But let’s not give up yet. Let’s try re-arranging things:</p>
 <pre class="highlight language-csharp"><span class="i">terminal</span><span class="p">.</span><span class="i">Write</span><span class="p">(</span><span class="s">&quot;foo&quot;</span><span class="p">)(</span><span class="n">1</span><span class="p">,</span> <span class="n">2</span><span class="p">)(</span><span class="i">Color</span><span class="p">.</span><span class="i">Blue</span><span class="p">,</span> <span class="i">Color</span><span class="p">.</span><span class="i">Red</span><span class="p">);</span></pre>
 <p>This is a little better because it puts the method (<code>Write()</code>) next to the one
 parameter it really needs, the string. The problem is that that line, if it
 were possible to write, would execute from left to right. So we would have to
 write before we looked at the parameters.</p>
-<p>Let&rsquo;s do some more shuffling:</p>
+<p>Let’s do some more shuffling:</p>
 <pre class="highlight language-csharp"><span class="i">terminal</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">2</span><span class="p">)(</span><span class="i">Color</span><span class="p">.</span><span class="i">Blue</span><span class="p">,</span> <span class="i">Color</span><span class="p">.</span><span class="i">Red</span><span class="p">).</span><span class="i">Write</span><span class="p">(</span><span class="s">&quot;foo&quot;</span><span class="p">);</span></pre>
-<p>This looks promising, but we&rsquo;re stuck with the fact that C# doesn&rsquo;t have
-functors. We can&rsquo;t do <code>terminal()</code>. Is there anything that sort of <em>looks</em>
+<p>This looks promising, but we’re stuck with the fact that C# doesn’t have
+functors. We can’t do <code>terminal()</code>. Is there anything that sort of <em>looks</em>
 like <code>()</code>?</p>
-<h2 id="youre-using-what"><a href="#youre-using-what">You&rsquo;re using what?!<span class="anchor">#youre-using-what</span></a></h2>
-<p>So the question is, &ldquo;what kind of grouping construct can we define at the object
-level?&rdquo; Astute readers are already thinking it: <em>indexers</em>. Right now, some of
-you may be shuddering in horror at the weirdness we&rsquo;re about to unleash, but
-let&rsquo;s do it anyway. Can we make all of these lines of code work:</p>
+<h2 id="youre-using-what"><a href="#youre-using-what">You’re using what?!<span class="anchor">#youre-using-what</span></a></h2>
+<p>So the question is, “what kind of grouping construct can we define at the object
+level?” Astute readers are already thinking it: <em>indexers</em>. Right now, some of
+you may be shuddering in horror at the weirdness we’re about to unleash, but
+let’s do it anyway. Can we make all of these lines of code work:</p>
 <pre class="highlight language-csharp"><span class="i">terminal</span><span class="p">.</span><span class="i">Write</span><span class="p">(</span><span class="s">&quot;foo&quot;</span><span class="p">);</span>
 <span class="i">terminal</span><span class="p">[</span><span class="k">new</span> <span class="t">Point</span><span class="p">(</span><span class="n">3</span><span class="p">,</span> <span class="n">4</span><span class="p">)].</span><span class="i">Write</span><span class="p">(</span><span class="s">&quot;foo&quot;</span><span class="p">);</span>
 <span class="i">terminal</span><span class="p">[</span><span class="n">1</span><span class="p">,</span> <span class="n">2</span><span class="p">][</span><span class="a">Color.Red</span><span class="p">].</span><span class="i">Write</span><span class="p">(</span><span class="s">&quot;foo&quot;</span><span class="p">);</span>
@@ -320,8 +320,8 @@ interface inherits from it.</p>
 <p>This is all well and good for <em>defining</em> it, but is it possible to actually
 <em>implement</em> this thing?</p>
 <p>We can do that too. The idea is that the Terminal class really contains two
-kinds of state: the core &ldquo;set of characters on screen&rdquo; state and the ephemeral
-state that can be overridden by these indexers&mdash;current color and position. We
+kinds of state: the core “set of characters on screen” state and the ephemeral
+state that can be overridden by these indexers—current color and position. We
 let a Terminal create a shallow clone of itself that <em>shares</em> the core state,
 but has a <em>copy</em> of the ephemeral state that can be changed. All of the indexers
 create new Terminals that write to the same core terminal data but keep their
@@ -392,7 +392,7 @@ own copy of the position and color. Like so:</p>
     <span class="k">private</span> <span class="t">Color</span> <span class="i">mBack</span><span class="p">;</span>
 <span class="p">}</span></pre>
 <h2 id="is-it-worth-doing"><a href="#is-it-worth-doing">Is it worth doing?<span class="anchor">#is-it-worth-doing</span></a></h2>
-<p>So this is how <a href="https://github.com/munificent/malison-dotnet/blob/master/Malison.Core/ITerminal.cs">my little terminal library</a> works, and I&rsquo;ve grown
+<p>So this is how <a href="https://github.com/munificent/malison-dotnet/blob/master/Malison.Core/ITerminal.cs">my little terminal library</a> works, and I’ve grown
 pretty fond of it. However, this is a personal project, so my willingness to
 deal with very idiomatically strange code is pretty high. (Ask me about
 <a href="/2008/04/08/whats-the-opposite-of-nullable/"><code>NotNull&lt;T&gt;</code></a> sometime.)</p>

@@ -71,15 +71,15 @@
       </div>
 </nav>
 <p>Ever since I decided to mesh the worlds of static and dynamic typing together in
-Magpie, I&rsquo;ve been wondering when the gears would really grind together and halt.
-Today is the day. The issue I&rsquo;m running into is one of hidden state, both in
+Magpie, I’ve been wondering when the gears would really grind together and halt.
+Today is the day. The issue I’m running into is one of hidden state, both in
 closures and in objects. Consider this post a plea for assistance or ideas.</p>
 <h2 id="a-quick-intro"><a href="#a-quick-intro">A quick intro<span class="anchor">#a-quick-intro</span></a></h2>
 <p>Just to frame things since you are very likely not at all familiar with
-Magpie, here&rsquo;s the salient features of the language:</p>
+Magpie, here’s the salient features of the language:</p>
 <ul>
 <li>
-<p>It&rsquo;s a dynamically-typed OOP language like Python or Ruby.</p>
+<p>It’s a dynamically-typed OOP language like Python or Ruby.</p>
 </li>
 <li>
 <p>You can optionally add type annotations to method parameters or returns.</p>
@@ -87,10 +87,10 @@ Magpie, here&rsquo;s the salient features of the language:</p>
 <li>
 <p>After the top-level of a script is run, but before <code>main()</code> is called, it
 statically type checks the script to look for errors based on the
-annotations you&rsquo;ve provided.</p>
+annotations you’ve provided.</p>
 </li>
 </ul>
-<p>Here&rsquo;s a simple example:</p>
+<p>Here’s a simple example:</p>
 <pre class="highlight language-magpie"><span class="k">var</span> <span class="i">say</span><span class="p">(</span><span class="i">what</span> <span class="t">String</span> <span class="o">-&gt;</span><span class="p">)</span>
   <span class="i">print</span><span class="p">(</span><span class="i">what</span><span class="p">)</span>
 <span class="k">end</span>
@@ -102,8 +102,8 @@ annotations you&rsquo;ve provided.</p>
 <span class="k">end</span>
 
 <span class="i">say</span><span class="p">(</span><span class="n">123</span><span class="p">)</span></pre>
-<p>This one actually runs without errors too (and prints &ldquo;123″ since <code>print</code>
-converts its argument to a string anyway). That&rsquo;s because the call to <code>say(123)</code>
+<p>This one actually runs without errors too (and prints “123″ since <code>print</code>
+converts its argument to a string anyway). That’s because the call to <code>say(123)</code>
 is at the top level, which is run before type checking. If we change it to this:</p>
 <pre class="highlight language-magpie"><span class="k">var</span> <span class="i">say</span><span class="p">(</span><span class="i">what</span> <span class="t">String</span> <span class="o">-&gt;</span><span class="p">)</span>
     <span class="i">print</span><span class="p">(</span><span class="i">what</span><span class="p">)</span>
@@ -115,19 +115,19 @@ is at the top level, which is run before type checking. If we change it to this:
 <p>Now we correctly get a error that <code>say</code> expects a <code>String</code> and is being passed
 an <code>Int</code>. The interpreter then stops without ever calling <code>main()</code>.</p>
 <h2 id="conundrum"><a href="#conundrum">Conundrum!<span class="anchor">#conundrum</span></a></h2>
-<p>All that so far is fine and dandy. Now lets consider something a little&hellip;
+<p>All that so far is fine and dandy. Now lets consider something a little…
 softer:</p>
 <pre class="highlight language-magpie"><span class="k">var</span> <span class="i">returnString</span><span class="p">(</span><span class="o">-&gt;</span> <span class="t">String</span><span class="p">)</span>
   <span class="k">var</span> <span class="i">a</span> <span class="o">=</span> <span class="n">123</span>
   <span class="i">a</span> <span class="o">=</span> <span class="s">&quot;string&quot;</span>
   <span class="k">return</span> <span class="i">a</span>
 <span class="k">end</span></pre>
-<p>This type checks fine too. At the point that we&rsquo;re returning <code>a</code>, the type
+<p>This type checks fine too. At the point that we’re returning <code>a</code>, the type
 checker knows its a <code>String</code> as expected. But this highlights an important
 feature: variables can change their type. That makes sense given that Magpie is
 at its core a dynamic language. It also plays nicely with some other features
 like <a href="/2010/08/23/void-null-maybe-and-nothing/">or types</a>.</p>
-<p>Unfortunately, it&rsquo;s also the heart of the problem. Consider this example:</p>
+<p>Unfortunately, it’s also the heart of the problem. Consider this example:</p>
 <pre class="highlight language-magpie"><span class="k">var</span> <span class="i">a</span> <span class="o">=</span> <span class="n">123</span>
 
 <span class="k">var</span> <span class="i">returnInt</span><span class="p">(</span><span class="o">-&gt;</span> <span class="t">Int</span><span class="p">)</span>
@@ -139,14 +139,14 @@ like <a href="/2010/08/23/void-null-maybe-and-nothing/">or types</a>.</p>
 <p>The type checker runs through that top-down. First it evaluates <code>var a = 123</code>
 and records that <code>a</code> is defined with the type of <code>123</code>: <code>Int</code>. Then it verifies
 that <code>returnInt()</code> returns its declared type (<code>Int</code>) in the body of the
-function. It&rsquo;s just returning <code>a</code>. It&rsquo;s already noted that <code>a</code>&rsquo;s type is <code>Int</code>,
+function. It’s just returning <code>a</code>. It’s already noted that <code>a</code>’s type is <code>Int</code>,
 so everything looks fine.</p>
 <p>Later, it updates the type of <code>a</code> to <code>String</code> but at that point, the damage is
 done. When this program is run, <code>returnInt()</code> returns a <code>String</code> even though the
-type checker didn&rsquo;t notice the error.</p>
+type checker didn’t notice the error.</p>
 <p>In this example, the problem manifests through a closure (accessing a variable
-declared outside of a function&rsquo;s scope), but objects can have the exact same
-problem. A method&rsquo;s return type may be based on a field, but that field&rsquo;s type
+declared outside of a function’s scope), but objects can have the exact same
+problem. A method’s return type may be based on a field, but that field’s type
 could change at any time.</p>
 <h2 id="options"><a href="#options">Options<span class="anchor">#options</span></a></h2>
 <p>So, how should Magpie handle this? Options I can think of are:</p>
@@ -154,33 +154,33 @@ could change at any time.</p>
 <li>
 <p><strong>Do some really smart analysis to look at <em>every</em> place a field or
 closed-over variable is assigned to and set its type to the union of all of
-those.</strong> That seems like the Right Thing to Do, but I&rsquo;m pretty sure it&rsquo;s
+those.</strong> That seems like the Right Thing to Do, but I’m pretty sure it’s
 undecidable/intractable/impossible given recursion and other circular
 references.</p>
 </li>
 <li>
-<p><strong>Do nothing. Change a variable&rsquo;s type at your own risk.</strong> From the static
-type system point of view, that seems&hellip; dirty. But Magpie never promises
+<p><strong>Do nothing. Change a variable’s type at your own risk.</strong> From the static
+type system point of view, that seems… dirty. But Magpie never promises
 perfect type checking, just more than you get from a completely dynamic
-language. It doesn&rsquo;t give type guarantees, just type gentleman&rsquo;s agreements.</p>
-<p>Also, like a dynamic language, Magpie won&rsquo;t completely die if you pass a
-variable of the wrong type to a method, it&rsquo;ll just end up with some &ldquo;method
-not found&rdquo; error. In other words, the &ldquo;wrong&rdquo; behavior here is no worse than
+language. It doesn’t give type guarantees, just type gentleman’s agreements.</p>
+<p>Also, like a dynamic language, Magpie won’t completely die if you pass a
+variable of the wrong type to a method, it’ll just end up with some “method
+not found” error. In other words, the “wrong” behavior here is no worse than
 every other dynamic language on Earth.</p>
 </li>
 <li>
-<p><strong>Don&rsquo;t allow variables to change type.</strong> This is the static language
-solution. If a variable can&rsquo;t change type after initialization, this problem
+<p><strong>Don’t allow variables to change type.</strong> This is the static language
+solution. If a variable can’t change type after initialization, this problem
 vanishes completely. But it feels like a weird thing for a dynamic language
 to do.</p>
 </li>
 </ol>
 <h2 id="now-what"><a href="#now-what">Now what?<span class="anchor">#now-what</span></a></h2>
 <p>Not that anyone but me really cares about Magpie, but if you do care enough to
-have a suggestion, I&rsquo;m all ears. I tried scanning through the literature on
-gradual and optional typing, but I didn&rsquo;t see anything that caught my eye. (I
-believe <a href="http://ecee.colorado.edu/~siek/gradualtyping.html">Siek&rsquo;s</a> solution is to disallow references to change type.)</p>
-<p>For now, I&rsquo;ll just default to &ldquo;do nothing&rdquo;, but if there&rsquo;s a cleaner solution
+have a suggestion, I’m all ears. I tried scanning through the literature on
+gradual and optional typing, but I didn’t see anything that caught my eye. (I
+believe <a href="http://ecee.colorado.edu/~siek/gradualtyping.html">Siek’s</a> solution is to disallow references to change type.)</p>
+<p>For now, I’ll just default to “do nothing”, but if there’s a cleaner solution
 that can help users catch real type errors before their programs run, that would
 be super awesome.</p>
 <div class="comments">

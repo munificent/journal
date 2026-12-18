@@ -46,7 +46,7 @@
   </div>
     <div>
       <a href="/2008/04/08/whats-the-opposite-of-nullable/"
-         title="Newer Post &ldquo;What&rsquo;s the Opposite of &ldquo;Nullable&rdquo;?&rdquo;">next &gt;</a>
+         title="Newer Post &ldquo;What’s the Opposite of “Nullable”?&rdquo;">next &gt;</a>
     </div>
 </div>
 <article>
@@ -62,7 +62,7 @@
        title="Older Post &ldquo;Avoiding Overload Hell in C#&rdquo;">&lt;</a></span>
     <a href="/archive">march 05, 2008</a>
     <span class="thread-narrow"><a href="/2008/04/08/whats-the-opposite-of-nullable/"
-       title="Newer Post &ldquo;What&rsquo;s the Opposite of &ldquo;Nullable&rdquo;?&rdquo;">&gt;</a></span>
+       title="Newer Post &ldquo;What’s the Opposite of “Nullable”?&rdquo;">&gt;</a></span>
   </div>
   <div class="tags">
       <a href="/category/c-sharp">c-sharp</a>
@@ -73,10 +73,10 @@
 <p><em>Update 2021/09/22:</em> The Enum class has a built-in <a href="https://docs.microsoft.com/en-us/dotnet/api/system.enum.hasflag?view=net-5.0"><code>HasFlag()</code></a> method now.</p>
 </div>
 <p>I like C# <a href="https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/enum">enums</a> and I also like using them as <a href="https://docs.microsoft.com/en-us/dotnet/api/system.flagsattribute?view=net-5.0">bitfields</a>, even though
-apparently <a href="http://cleveralias.blogs.com/thought_spearmints/2004/01/more_c_enum_wac.html">not everyone does</a>. I realize they aren&rsquo;t perfectly
-typesafe, but then I don&rsquo;t think that&rsquo;s the problem <a href="http://blogs.msdn.com/brada/">Abrams</a> and company were
+apparently <a href="http://cleveralias.blogs.com/thought_spearmints/2004/01/more_c_enum_wac.html">not everyone does</a>. I realize they aren’t perfectly
+typesafe, but then I don’t think that’s the problem <a href="http://blogs.msdn.com/brada/">Abrams</a> and company were
 trying to solve anyway.</p>
-<p>Here&rsquo;s an example one:</p>
+<p>Here’s an example one:</p>
 <pre class="highlight language-csharp"><span class="p">[</span><span class="a">Flags</span><span class="p">]</span>
 <span class="k">public</span> <span class="k">enum</span> <span class="t">Fruits</span>
 <span class="p">{</span>
@@ -86,13 +86,13 @@ trying to solve anyway.</p>
     <span class="i">Date</span>        <span class="o">=</span> <span class="n">8</span><span class="p">,</span>
     <span class="i">Eggplant</span>    <span class="o">=</span> <span class="n">16</span>
 <span class="p">}</span></pre>
-<p>Nice, clean syntax. The way they solved C++&rsquo;s name collision issues with enum
+<p>Nice, clean syntax. The way they solved C++’s name collision issues with enum
 values is genius: <code>Fruits.Apple</code>. Clearly these guys are using the old noggin.</p>
 <h2 id="the-annoying-bit-argh-a-pun"><a href="#the-annoying-bit-argh-a-pun">The annoying bit (argh, a pun)<span class="anchor">#the-annoying-bit-argh-a-pun</span></a></h2>
 <p>The one thing that <em>does</em> annoy me about flag enums is the syntax to see if a
 given flag (or set of flags) is set:</p>
 <pre class="highlight language-csharp"><span class="k">if</span> <span class="p">((</span><span class="i">myFruit</span> <span class="o">&amp;</span> <span class="i">Fruits</span><span class="p">.</span><span class="i">Date</span><span class="p">)</span> <span class="o">==</span> <span class="i">Fruits</span><span class="p">.</span><span class="i">Date</span><span class="p">)</span></pre>
-<p>I&rsquo;m not afraid of bitwise operators, but there&rsquo;s some serious lameness in
+<p>I’m not afraid of bitwise operators, but there’s some serious lameness in
 here. Needing to specify the explicit <code>==</code> for type safety and having to use
 the parenthesis because the operator precedence puts <code>==</code> before <code>&amp;</code> first?
 Gross.</p>
@@ -107,7 +107,7 @@ Gross.</p>
 <span class="p">}</span></pre>
 <p>With that, you can just do:</p>
 <pre class="highlight language-csharp"><span class="k">if</span> <span class="p">(</span><span class="i">myFruit</span><span class="p">.</span><span class="i">IsSet</span><span class="p">(</span><span class="i">Fruits</span><span class="p">.</span><span class="i">Date</span><span class="p">))</span></pre>
-<p>Much nicer. For kicks, here&rsquo;s some other useful methods:</p>
+<p>Much nicer. For kicks, here’s some other useful methods:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="t">FruitsExtensions</span>
 <span class="p">{</span>
     <span class="k">public</span> <span class="k">static</span> <span class="t">bool</span> <span class="i">IsSet</span><span class="p">(</span><span class="k">this</span> <span class="t">Fruits</span> <span class="i">fruits</span><span class="p">,</span> <span class="t">Fruits</span> <span class="i">flags</span><span class="p">)</span>
@@ -132,8 +132,8 @@ Gross.</p>
 <span class="p">}</span></pre>
 <p>Useful, no?</p>
 <h2 id="why-solve-one-when-you-can-solve-n"><a href="#why-solve-one-when-you-can-solve-n">Why solve one when you can solve <em>n</em>?<span class="anchor">#why-solve-one-when-you-can-solve-n</span></a></h2>
-<p>So, if you&rsquo;re like me and <a href="https://web.archive.org/web/20120423104722/http://devlicious.com/blogs/christopher_bennage/archive/2007/09/13/my-new-little-friend-enum-lt-t-gt.aspx">this guy</a>, right now you&rsquo;re thinking, &ldquo;This
-just fixes one enum. Can I solve it for all enums?&rdquo; Ideally, you&rsquo;d do something
+<p>So, if you’re like me and <a href="https://web.archive.org/web/20120423104722/http://devlicious.com/blogs/christopher_bennage/archive/2007/09/13/my-new-little-friend-enum-lt-t-gt.aspx">this guy</a>, right now you’re thinking, “This
+just fixes one enum. Can I solve it for all enums?” Ideally, you’d do something
 like:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="t">EnumExtensions</span>
 <span class="p">{</span>
@@ -142,8 +142,8 @@ like:</p>
         <span class="k">return</span> <span class="p">(</span><span class="i">value</span> <span class="o">&amp;</span> <span class="i">flags</span><span class="p">)</span> <span class="o">==</span> <span class="i">flags</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span></pre>
-<p>Unfortunately, that doesn&rsquo;t fly. You can&rsquo;t use <code>Enum</code> as a constraint.
-Likewise, there&rsquo;s no way to require a typeparam to implement an operator (like
+<p>Unfortunately, that doesn’t fly. You can’t use <code>Enum</code> as a constraint.
+Likewise, there’s no way to require a typeparam to implement an operator (like
 <code>&amp;</code> above). You <em>can</em> implement a generic solution for this:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="t">EnumExtensions</span>
 <span class="p">{</span>
@@ -211,7 +211,7 @@ Likewise, there&rsquo;s no way to require a typeparam to implement an operator (
         <span class="k">return</span> <span class="i">op</span><span class="p">((</span><span class="t">T</span><span class="p">)</span><span class="i">value</span><span class="p">,</span> <span class="p">(</span><span class="t">T</span><span class="p">)</span><span class="i">flags</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span></pre>
-<p>&hellip;but, yeah, it&rsquo;s not exactly fun using reflection for this.</p>
+<p>…but, yeah, it’s not exactly fun using reflection for this.</p>
 <div class="comments">
   <div id="disqus_thread"></div>
   <script type="text/javascript">

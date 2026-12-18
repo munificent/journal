@@ -72,7 +72,7 @@
 </nav>
 <p>I just checked in a small change to <a href="http://finch.stuffwithstuff.com/">Finch</a> that I think makes the language read
 better. There is now <a href="http://en.wikipedia.org/wiki/Syntactic_sugar">syntactic sugar</a> for binding a method to an object.</p>
-<p>When Finch starts up, it runs a &ldquo;<a href="https://github.com/munificent/finch/blob/master/lib/core.fin">core</a>&rdquo; Finch script that builds a bunch of the standard objects and environment. It used to have a lot of code that looked like this:</p>
+<p>When Finch starts up, it runs a “<a href="https://github.com/munificent/finch/blob/master/lib/core.fin">core</a>” Finch script that builds a bunch of the standard objects and environment. It used to have a lot of code that looked like this:</p>
 <pre class="highlight language-finch"><span class="t">True</span> <span class="k">addMethod:</span> <span class="s">&quot;not&quot;</span> <span class="k">body:</span> <span class="p">{</span> <span class="t">False</span> <span class="p">}</span>
 
 <span class="c">&#39; Define a for-style loop.</span>
@@ -95,7 +95,7 @@ better. There is now <a href="http://en.wikipedia.org/wiki/Syntactic_sugar">synt
 
   <span class="i">result</span>
 <span class="p">}</span></pre>
-<p>The change is a new &ldquo;bind&rdquo; expression using <code>::</code>. This gets rid of the
+<p>The change is a new “bind” expression using <code>::</code>. This gets rid of the
 explicit calls to <code>addMethod:body:</code> and replaces them with this:</p>
 <pre class="highlight language-finch"><span class="t">True</span> <span class="p">::</span> <span class="i">not</span> <span class="p">{</span> <span class="t">False</span> <span class="p">}</span>
 
@@ -118,14 +118,14 @@ explicit calls to <code>addMethod:body:</code> and replaces them with this:</p>
 
   <span class="i">result</span>
 <span class="p">}</span></pre>
-<p>It&rsquo;s a little shorter and cleaner, but what I really like is that it lets the
+<p>It’s a little shorter and cleaner, but what I really like is that it lets the
 parser validate your method signature a bit. Where <code>addMethod:body:</code> takes any
 string as a method name, this ensures that your method name is something the
-parser won&rsquo;t choke on.</p>
+parser won’t choke on.</p>
 <p>It also ensures you have a single argument for an operator (<code>self</code> is the
 other, of course), or an argument for each keyword for a keyword message.</p>
-<p>I should take this opportunity to point out that I&rsquo;m also starting to get some
-<a href="http://finch.stuffwithstuff.com/">documentation</a> online too. This and the rest of Finch&rsquo;s expression syntax is now <a href="http://finch.stuffwithstuff.com/expressions.html">fully documented</a>. Almost like a real programming language!</p>
+<p>I should take this opportunity to point out that I’m also starting to get some
+<a href="http://finch.stuffwithstuff.com/">documentation</a> online too. This and the rest of Finch’s expression syntax is now <a href="http://finch.stuffwithstuff.com/expressions.html">fully documented</a>. Almost like a real programming language!</p>
 <div class="comments">
   <div id="disqus_thread"></div>
   <script type="text/javascript">

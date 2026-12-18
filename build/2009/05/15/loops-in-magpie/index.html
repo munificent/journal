@@ -72,9 +72,9 @@
       <a href="/category/magpie">magpie</a>
       </div>
 </nav>
-<p>I&rsquo;m working on the loop syntax in Magpie right now, and I think I more or less
-have the plan figured out. Looping is a bit tricky in a language: there&rsquo;s a ton
-of different ways to do it from C&rsquo;s basic <code>for (i = 0; i &lt; 100; i++)</code> to Lisp&rsquo;s
+<p>I’m working on the loop syntax in Magpie right now, and I think I more or less
+have the plan figured out. Looping is a bit tricky in a language: there’s a ton
+of different ways to do it from C’s basic <code>for (i = 0; i &lt; 100; i++)</code> to Lisp’s
 super-powerful (and super-complex) <code>loop</code> macro.</p>
 <p>My goals for loops are the same as my goals for the language in general:</p>
 <ul>
@@ -85,7 +85,7 @@ super-powerful (and super-complex) <code>loop</code> macro.</p>
 <p>Use function calls for as much of it as possible.</p>
 </li>
 <li>
-<p>There must be no visible line between &ldquo;baked-in&rdquo; loop functions and
+<p>There must be no visible line between “baked-in” loop functions and
 user-defined ones.</p>
 </li>
 <li>
@@ -96,7 +96,7 @@ user-defined ones.</p>
 of the language: the things users do the most should be the most terse. Sort of
 like <a href="http://en.wikipedia.org/wiki/Huffman_encoding">Huffman encoding</a> for a language.</p>
 <p>To accomplish that, I did a little archaeology: I looked at every place in the
-Magpie C# compiler where I&rsquo;m using <code>for</code> or <code>foreach</code>. The results are:</p>
+Magpie C# compiler where I’m using <code>for</code> or <code>foreach</code>. The results are:</p>
 <ul>
 <li>
 <p>There are 14 <code>for</code> loops and 40 <code>foreach</code> ones.</p>
@@ -118,7 +118,7 @@ Magpie C# compiler where I&rsquo;m using <code>for</code> or <code>foreach</code
 current item.</p>
 </li>
 </ul>
-<p>From this, it&rsquo;s pretty clear that I need to focus on iterating through
+<p>From this, it’s pretty clear that I need to focus on iterating through
 collections (i.e. <a href="https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerable?view=net-5.0">enumerators</a> or <a href="http://www.python.org/dev/peps/pep-0255/">generators</a>), and assume that the user
 wants a new variable for the current item. Also, iterating through multiple
 collections simultaneously should be fairly easy to do. This leads me to adding
@@ -128,7 +128,7 @@ just one new keyword, <code>for</code>:</p>
 <span class="k">end</span></pre>
 <p>In addition, multiple <code>for</code> clauses can be provided (but only one <code>do</code>) to
 iterate through multiple collections in parallel. I still need to work out the
-details, but I&rsquo;m thinking that the above code will be syntactic sugar for:</p>
+details, but I’m thinking that the above code will be syntactic sugar for:</p>
 <pre class="highlight language-magpie1"><span class="c">// Evaluate the generator expression once.</span>
 <span class="k">def</span> <span class="i">_generator</span> <span class="o">&lt;-</span> <span class="i">Generate</span> <span class="x">&lt;generator&gt;</span>
 
@@ -171,7 +171,7 @@ details, but I&rsquo;m thinking that the above code will be syntactic sugar for:
     <span class="i">Print</span> <span class="i">i</span><span class="p">.</span><span class="i">String</span>
 <span class="k">end</span></pre>
 <p>In those examples, <code>Reverse</code>, <code>Indexes</code>, <code>Times</code>, and <code>Range</code> can all be simple
-library functions. There&rsquo;s nothing magical about them. This may change when the
+library functions. There’s nothing magical about them. This may change when the
 rubber meets the road as I implement it, but it feels about right so far.</p>
 <div class="comments">
   <div id="disqus_thread"></div>

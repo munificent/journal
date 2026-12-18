@@ -26,7 +26,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <title>
-    What&rsquo;s the Opposite of &ldquo;Nullable&rdquo;? &ndash; journal.stuffwithstuff.com
+    What’s the Opposite of “Nullable”? &ndash; journal.stuffwithstuff.com
   </title>
 
   <script src="/aside.js"></script>
@@ -52,8 +52,8 @@
 <article>
 <h1>
   <a href="/2008/04/08/whats-the-opposite-of-nullable/" rel="bookmark"
-     title="Permanent Link to What&rsquo;s the Opposite of &ldquo;Nullable&rdquo;?">
-    What&rsquo;s the Opposite of &ldquo;Nullable&rdquo;?
+     title="Permanent Link to What’s the Opposite of “Nullable”?">
+    What’s the Opposite of “Nullable”?
   </a>
 </h1>
 <nav>
@@ -76,17 +76,17 @@ while, I noticed that half of the functions I wrote looked like this:</p>
 
     <span class="c">// ...</span>
 <span class="p">}</span></pre>
-<p>That&rsquo;s good code in the sense that it bails on <code>null</code>, but it&rsquo;s got a couple
-of things I don&rsquo;t like. First, I have to keep copying and pasting that exception line in every method. I know, it&rsquo;s just one line, but it started to
+<p>That’s good code in the sense that it bails on <code>null</code>, but it’s got a couple
+of things I don’t like. First, I have to keep copying and pasting that exception line in every method. I know, it’s just one line, but it started to
 annoy me.</p>
-<p>Worse is that to a <em>caller</em> of the function, there&rsquo;s no way to tell that
-<code>SomeMethod()</code> doesn&rsquo;t allow a <code>null</code> value for <code>foo</code> without looking at the
+<p>Worse is that to a <em>caller</em> of the function, there’s no way to tell that
+<code>SomeMethod()</code> doesn’t allow a <code>null</code> value for <code>foo</code> without looking at the
 method body (which may not be available to an API user).</p>
 <p>The <a href="https://docs.microsoft.com/en-us/dotnet/api/system.nullable-1?view=net-5.0"><code>Nullable&lt;T&gt;</code></a> type in the <a href="https://docs.microsoft.com/en-us/dotnet/standard/framework-libraries">BCL</a> (which is automatically
-aliased to it&rsquo;s more familiar <code>?</code>, as in <code>int?</code>) had me wondering. Can I make
-the opposite? A &ldquo;not nullable?&rdquo;</p>
+aliased to it’s more familiar <code>?</code>, as in <code>int?</code>) had me wondering. Can I make
+the opposite? A “not nullable?”</p>
 <h2 id="notnullt"><a href="#notnullt">NotNull&lt;T&gt;<span class="anchor">#notnullt</span></a></h2>
-<p>Let&rsquo;s build it a bit at a time. The core not-very-clever idea is just a class
+<p>Let’s build it a bit at a time. The core not-very-clever idea is just a class
 that wraps a reference. When you construct it, it throws our familiar
 <code>ArgumentNullException</code> if the reference is <code>null</code>:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">class</span> <span class="t">NotNull</span><span class="o">&lt;</span><span class="t">T</span><span class="o">&gt;</span>
@@ -138,25 +138,25 @@ providing a conversion the other way too:</p>
     <span class="c">// Can&#39;t do foo.SomeFooProperty, have to do:</span>
     <span class="i">foo</span><span class="p">.</span><span class="i">Value</span><span class="p">.</span><span class="i">SomeFooProperty</span><span class="p">;</span>
 <span class="p">}</span></pre>
-<p>Not too shabby. The bonus, and the real reason I like this is that you&rsquo;ve now
+<p>Not too shabby. The bonus, and the real reason I like this is that you’ve now
 <strong>decorated the function signature itself with its requirements</strong>. Any caller
 of <code>SomeMethod()</code> will now see in Intellisense that it requires a
-<code>NotNull&lt;Foo&gt;</code>. We&rsquo;ve moved an <em>imperative</em> exception check to a
+<code>NotNull&lt;Foo&gt;</code>. We’ve moved an <em>imperative</em> exception check to a
 <em><a href="http://en.wikipedia.org/wiki/Declarative_programming">declarative</a> property</em> of the argument itself.</p>
 <h2 id="caveats"><a href="#caveats">Caveats<span class="anchor">#caveats</span></a></h2>
-<p>I&rsquo;d like to say this is a perfect solution, but alas it&rsquo;s not. There&rsquo;s at
-least one caveat to be aware of. This won&rsquo;t work with interface types. That&rsquo;s
-because value types can implement interfaces too, and you can&rsquo;t compare a
+<p>I’d like to say this is a perfect solution, but alas it’s not. There’s at
+least one caveat to be aware of. This won’t work with interface types. That’s
+because value types can implement interfaces too, and you can’t compare a
 value type to <code>null</code>. If you can figure out a way around this, holler.</p>
-<p><strong>Edit:</strong> as Brad points out below, this does work with interfaces&hellip; sort of.
-The limitation is that implicit conversion operators don&rsquo;t work with them. The
-actual wrapping and <code>null</code> checks are fine. It&rsquo;s just that to use it with an
+<p><strong>Edit:</strong> as Brad points out below, this does work with interfaces… sort of.
+The limitation is that implicit conversion operators don’t work with them. The
+actual wrapping and <code>null</code> checks are fine. It’s just that to use it with an
 interface, you have to do:</p>
 <pre class="highlight language-csharp"><span class="i">SomeMethod</span><span class="p">(</span><span class="k">new</span> <span class="t">NotNull</span><span class="p">(</span><span class="i">myInterfaceFoo</span><span class="p">));</span></pre>
 <p>which is kind of lame. But aside from that, you can use interfaces with this.
 Thanks, B-Rad!</p>
 <h2 id="the-whole-shebang"><a href="#the-whole-shebang">The whole shebang<span class="anchor">#the-whole-shebang</span></a></h2>
-<p>Oh, and here&rsquo;s a prettier version with comments and stuff. Don&rsquo;t say I never
+<p>Oh, and here’s a prettier version with comments and stuff. Don’t say I never
 gave you nothing:</p>
 <pre class="highlight language-csharp"><span class="c">/// &lt;summary&gt;</span>
 <span class="c">/// &lt;para&gt;</span>
@@ -231,7 +231,7 @@ gave you nothing:</p>
 
     <span class="k">private</span> <span class="t">T</span> <span class="i">mValue</span><span class="p">;</span>
 <span class="p">}</span></pre>
-<p>Here&rsquo;s a unit test:</p>
+<p>Here’s a unit test:</p>
 <pre class="highlight language-csharp"><span class="p">[</span><span class="a">TestFixture</span><span class="p">]</span>
 <span class="k">public</span> <span class="k">class</span> <span class="t">NotNullFixture</span>
 <span class="p">{</span>

@@ -26,7 +26,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <title>
-    &ldquo;Constrained Compound&rdquo; Design Pattern &ndash; journal.stuffwithstuff.com
+    “Constrained Compound” Design Pattern &ndash; journal.stuffwithstuff.com
   </title>
 
   <script src="/aside.js"></script>
@@ -52,8 +52,8 @@
 <article>
 <h1>
   <a href="/2008/11/23/constrained-compound-design-pattern/" rel="bookmark"
-     title="Permanent Link to &ldquo;Constrained Compound&rdquo; Design Pattern">
-    &ldquo;Constrained Compound&rdquo; Design Pattern
+     title="Permanent Link to “Constrained Compound” Design Pattern">
+    “Constrained Compound” Design Pattern
   </a>
 </h1>
 <nav>
@@ -70,12 +70,12 @@
       <a href="/category/design">design</a>
       </div>
 </nav>
-<p>I&rsquo;ve seen a lot of people argue that inheritance is an anti-feature in a
-language and that it&rsquo;s never necessary. That rubs me the wrong way because I use
+<p>I’ve seen a lot of people argue that inheritance is an anti-feature in a
+language and that it’s never necessary. That rubs me the wrong way because I use
 inheritance pretty frequently in a recurring pattern, and I think it works well.
 I figured the least I could do was try to document it and add to the design
 pattern language. After thinking about it a bit more, I realized actually I
-<em>don&rsquo;t</em> need inheritance to do it anyway. So, here&rsquo;s a little design pattern for
+<em>don’t</em> need inheritance to do it anyway. So, here’s a little design pattern for
 you, solved with and without inheritance:</p>
 <blockquote>
 <p><strong>Problem:</strong></p>
@@ -87,9 +87,9 @@ own way, but all of them are drawn using a few primitive drawing operations:
 text, lines, and shapes. Since this drawing will happen frequently and at
 unpredictable times, you want to encourage the widget implementers to only use
 those basic operations and not call into all sorts of places in the codebase.</p>
-<p>As the API developer, there&rsquo;s basically two things you want to provide to your
+<p>As the API developer, there’s basically two things you want to provide to your
 clients: the set of operations, and the sandbox to combine them in. If you make
-both of those apparent enough, then <a href="http://blogs.msdn.com/brada/archive/2003/10/02/50420.aspx">they&rsquo;ll stick to those
+both of those apparent enough, then <a href="http://blogs.msdn.com/brada/archive/2003/10/02/50420.aspx">they’ll stick to those
 operations</a>.</p>
 <blockquote>
 <p><strong>Solution:</strong></p>
@@ -97,17 +97,17 @@ operations</a>.</p>
 <code>this</code> or an explicit parameter) that contains only the operations they should
 use to implement the function.</p>
 </blockquote>
-<p>There&rsquo;s two ways I&rsquo;ve found myself providing this kind of system, one of which
+<p>There’s two ways I’ve found myself providing this kind of system, one of which
 uses inheritance, one of which does not.</p>
 <h2 id="operations-as-protected-methods"><a href="#operations-as-protected-methods">Operations as protected methods<span class="anchor">#operations-as-protected-methods</span></a></h2>
 <p>The most frequent way I use the pattern is by defining a base class with a
 number of protected methods and a single abstract one. The protected methods are
-the atomic operations, and the abstract one is the sandbox where they&rsquo;re used.
+the atomic operations, and the abstract one is the sandbox where they’re used.
 By making the operations protected (but not virtual), the implication is clear
 to derivers: these methods are here for your use. The abstract sandbox method
-says, &ldquo;here&rsquo;s where you do your work&rdquo;. If you&rsquo;ve minimized global and static
-objects then the limited parameters to the sandbox say, &ldquo;you only really have
-access to the methods in <code>this</code>&rdquo; so just use those. Here&rsquo;s an example:</p>
+says, “here’s where you do your work”. If you’ve minimized global and static
+objects then the limited parameters to the sandbox say, “you only really have
+access to the methods in <code>this</code>” so just use those. Here’s an example:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">abstract</span> <span class="k">class</span> <span class="t">Widget</span>
 <span class="p">{</span>
     <span class="c">// The sandbox.</span>
@@ -132,9 +132,9 @@ access to the methods in <code>this</code>&rdquo; so just use those. Here&rsquo;
     <span class="p">}</span>
 <span class="p">}</span></pre>
 <p>If you try to go down this path, one limitation you will quickly realize is that
-often the base class itself doesn&rsquo;t have enough contextual information to
-provide those atomic functions. That needs to be passed in, but you don&rsquo;t want
-the sandbox to have it (since it could then poke at it directly). Here&rsquo;s a
+often the base class itself doesn’t have enough contextual information to
+provide those atomic functions. That needs to be passed in, but you don’t want
+the sandbox to have it (since it could then poke at it directly). Here’s a
 typical way around it:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">abstract</span> <span class="k">class</span> <span class="t">Widget</span>
 <span class="p">{</span>
@@ -163,11 +163,11 @@ typical way around it:</p>
 <p>Now <code>DrawString()</code>, etc. have access to the DrawContext, but the derived
 widget itself does not.</p>
 <h2 id="atomic-operations-on-a-parameter"><a href="#atomic-operations-on-a-parameter">Atomic operations on a parameter<span class="anchor">#atomic-operations-on-a-parameter</span></a></h2>
-<p>If you&rsquo;re not a fan of OOP or inheritance, here&rsquo;s another way to do the pattern.
-If you notice above, what we&rsquo;re basically doing is providing all of the atomic
+<p>If you’re not a fan of OOP or inheritance, here’s another way to do the pattern.
+If you notice above, what we’re basically doing is providing all of the atomic
 operations as methods available on <code>this</code>, which is then an implicit argument to
 the sandbox method <code>Draw()</code>. Instead of using <code>this</code> you can always make those
-operations on an explicit parameter. Here&rsquo;s a way to use that to have different
+operations on an explicit parameter. Here’s a way to use that to have different
 widgets draw differently without using inheritance:</p>
 <pre class="highlight language-csharp"><span class="k">public</span> <span class="k">class</span> <span class="t">Widget</span>
 <span class="p">{</span>
@@ -220,22 +220,22 @@ widgets draw differently without using inheritance:</p>
 baking it into the class hierarchy, but may be a bit odd to people with only
 class-based OOP language experience.</p>
 <h2 id="a-note-on-patterns"><a href="#a-note-on-patterns">A note on patterns<span class="anchor">#a-note-on-patterns</span></a></h2>
-<p>There&rsquo;s a lot of hype that surrounds the idea of <a href="http://en.wikipedia.org/wiki/Design_pattern_(computer_science)">design patterns</a>. When <a href="http://en.wikipedia.org/wiki/Design_Patterns">the
+<p>There’s a lot of hype that surrounds the idea of <a href="http://en.wikipedia.org/wiki/Design_pattern_(computer_science)">design patterns</a>. When <a href="http://en.wikipedia.org/wiki/Design_Patterns">the
 book</a> first came out, C++ people who were struggling to understand OOP
 swarmed to it like it contained revelation from on high. After a while, people
 (especially non-OOP people) rejected that outright and claimed Design Patterns
 was simply a collection of boilerplate to get around the limitations of crappy
-OOP languages. Neither of those were ever the intent of <a href="https://www.patternlanguage.com/archive/cityisnotatree.html">Alexander&rsquo;s</a>
+OOP languages. Neither of those were ever the intent of <a href="https://www.patternlanguage.com/archive/cityisnotatree.html">Alexander’s</a>
 <a href="http://en.wikipedia.org/wiki/A_Pattern_Language">pattern language</a> concept. Patterns are supposed to be a simple clarification
 of things people are already doing, and the language of patterns is intended to
-always be evolving and growing. It&rsquo;s neither revelation nor prescription (do
-this, don&rsquo;t do that). It&rsquo;s simply &ldquo;here&rsquo;s this problem we see often and here&rsquo;s a
-good way we see people solve it.&rdquo;</p>
+always be evolving and growing. It’s neither revelation nor prescription (do
+this, don’t do that). It’s simply “here’s this problem we see often and here’s a
+good way we see people solve it.”</p>
 <p>Patterns are <em>not</em> supposed to be complex high-tech innovations (an excellent
 pattern in <em>A Pattern Language</em> encourages you to put a bench by your front
-door). If you read the Constrained Compound pattern above and thought, &ldquo;Oh yeah,
-I&rsquo;ve done something similar a bunch of times,&rdquo; then <em>good</em>. That familiarity
-means it&rsquo;s a good solution because a lot of people have used it and is worth
+door). If you read the Constrained Compound pattern above and thought, “Oh yeah,
+I’ve done something similar a bunch of times,” then <em>good</em>. That familiarity
+means it’s a good solution because a lot of people have used it and is worth
 adding to the language. Now it has a name.</p>
 <div class="comments">
   <div id="disqus_thread"></div>

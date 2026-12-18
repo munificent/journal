@@ -26,7 +26,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <title>
-    The Hardest Program I&rsquo;ve Ever Written &ndash; journal.stuffwithstuff.com
+    The Hardest Program I’ve Ever Written &ndash; journal.stuffwithstuff.com
   </title>
 
   <script src="/aside.js"></script>
@@ -52,8 +52,8 @@
 <article>
 <h1>
   <a href="/2015/09/08/the-hardest-program-ive-ever-written/" rel="bookmark"
-     title="Permanent Link to The Hardest Program I&rsquo;ve Ever Written">
-    The Hardest Program I&rsquo;ve Ever Written
+     title="Permanent Link to The Hardest Program I’ve Ever Written">
+    The Hardest Program I’ve Ever Written
   </a>
 </h1>
 <nav>
@@ -82,45 +82,45 @@
   padding: 1px 6px 1px 4px;
 }
 </style>
-<p>The hardest program I&rsquo;ve ever written, once you strip out the whitespace, is
+<p>The hardest program I’ve ever written, once you strip out the whitespace, is
 3,835 lines long. That handful of code took me almost a year to write. Granted,
-that doesn&rsquo;t take into account the code that didn&rsquo;t make it. The <a href="https://github.com/dart-lang/dart_style/commits/master">commit
+that doesn’t take into account the code that didn’t make it. The <a href="https://github.com/dart-lang/dart_style/commits/master">commit
 history</a> shows that I deleted 20,704 lines of code over that time. Every
 surviving line has about three fallen comrades.</p>
-<p>If it took that much thrashing to get it right, you&rsquo;d expect it to do something
+<p>If it took that much thrashing to get it right, you’d expect it to do something
 pretty deep right? Maybe a low-level hardware interface or some wicked graphics
 demo with tons of math and pumping early-90s-style techno? A likely-to-turn-evil
 machine learning AI Skynet thing?</p>
 <p>Nope. It reads in a string and writes out a string. The only difference between
 the input and output strings is that it modifies some of the whitespace
-characters. I&rsquo;m talking, of course, about <a href="https://github.com/dart-lang/dart_style">an automated code
+characters. I’m talking, of course, about <a href="https://github.com/dart-lang/dart_style">an automated code
 formatter</a>.</p>
 <h2 id="introducing-dartfmt"><a href="#introducing-dartfmt">Introducing dartfmt<span class="anchor">#introducing-dartfmt</span></a></h2>
 <p>I work on the <a href="https://www.dartlang.org/">Dart</a> programming language. Part of my job is helping make Dart
 code more readable, idiomatic, and consistent, which is why I ended up writing
 our <a href="https://www.dartlang.org/articles/style-guide/">style guide</a>. That was a good first step, but any style guide written in
-English is either so brief that it&rsquo;s ambiguous, or so long that no one reads it.</p>
-<p>Go&rsquo;s <a href="https://golang.org/cmd/gofmt/">gofmt</a> tool showed a better solution: automatically format
-everything. Code is easier to read and contribute to because it&rsquo;s already in the
-style you&rsquo;re used to. Even if the output of the formatter isn&rsquo;t great, it ends
+English is either so brief that it’s ambiguous, or so long that no one reads it.</p>
+<p>Go’s <a href="https://golang.org/cmd/gofmt/">gofmt</a> tool showed a better solution: automatically format
+everything. Code is easier to read and contribute to because it’s already in the
+style you’re used to. Even if the output of the formatter isn’t great, it ends
 those interminable soul-crushing arguments on code reviews about formatting.</p>
 <p>Of course, I still have to sell users on running the formatter in the first
-place. For <em>that</em>, having great output really does matter. Also, I&rsquo;m pretty
-picky with the formatting in my own code, and I didn&rsquo;t want to tell users to use
-a tool that I didn&rsquo;t use myself.</p>
+place. For <em>that</em>, having great output really does matter. Also, I’m pretty
+picky with the formatting in my own code, and I didn’t want to tell users to use
+a tool that I didn’t use myself.</p>
 <p>Getting that kind of quality means applying pretty sophisticated formatting
 rules. That in turn makes <em>performance</em> difficult. I knew balancing quality and
-speed would be hard, but I didn&rsquo;t realize just how deep the rabbit hole went.</p>
-<p>I have finally emerged back into the sun, and I&rsquo;m pleased with what I brought
+speed would be hard, but I didn’t realize just how deep the rabbit hole went.</p>
+<p>I have finally emerged back into the sun, and I’m pleased with what I brought
 back. I like the output, and the performance is solid. On my laptop, it can blow
 through over two million lines of code in about 45 seconds, using a single core.</p>
 <h2 id="why-is-formatting-hard"><a href="#why-is-formatting-hard">Why is formatting hard?<span class="anchor">#why-is-formatting-hard</span></a></h2>
-<p>At this point, you&rsquo;re probably thinking, &ldquo;Wait. What&rsquo;s so hard about
-formatting?&rdquo; After you&rsquo;ve parsed, can&rsquo;t you just walk the <a href="https://en.wikipedia.org/wiki/Abstract_syntax_tree">AST</a> and
+<p>At this point, you’re probably thinking, “Wait. What’s so hard about
+formatting?” After you’ve parsed, can’t you just walk the <a href="https://en.wikipedia.org/wiki/Abstract_syntax_tree">AST</a> and
 <a href="https://en.wikipedia.org/wiki/Prettyprint">pretty-print</a> it with some whitespace?</p>
-<p>If every statement fit within the column limit of the page, yup. It&rsquo;s a piece of
-cake. (I think that&rsquo;s what gofmt does.) But our formatter also keeps your code
-within the line length limit. That means adding line breaks (or &ldquo;splits&rdquo; as the
+<p>If every statement fit within the column limit of the page, yup. It’s a piece of
+cake. (I think that’s what gofmt does.) But our formatter also keeps your code
+within the line length limit. That means adding line breaks (or “splits” as the
 formatter calls them), and determining the best place to add those is <a href="https://en.wikipedia.org/wiki/Line_wrap_and_word_wrap#Knuth.27s_algorithm">famously
 hard</a>.</p>
 <p>Check out this guy:</p>
@@ -128,7 +128,7 @@ hard</a>.</p>
     <span class="i">link</span><span class="p">.</span><span class="i">attributes</span><span class="p">[</span><span class="s">&#39;rel&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s">&#39;import&#39;</span> <span class="o">&amp;&amp;</span>
         <span class="i">link</span><span class="p">.</span><span class="i">attributes</span><span class="p">[</span><span class="s">&#39;href&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="i">POLYMER_EXPERIMENTAL_HTML</span><span class="p">);</span></pre>
 <p>There are thirteen places where a line break is possible here according to our
-style rules. That&rsquo;s 8,192 different combinations if we brute force them <span
+style rules. That’s 8,192 different combinations if we brute force them <span
 name="skull">all</span> <a id="1" href="#1-note" class="skull">1</a>. The search
 space we have to cover is <em>exponentially</em> large, and even ranking different
 solutions is a subtle problem. Is it better to split before the <code>.any()</code>? Why or
@@ -142,19 +142,19 @@ dead ends and failed attempts to footnotes. Click the skulls to laugh at my
 misfortune.</p>
 </aside>
 <p>In Dart, we made things harder on ourselves. We have anonymous functions, lots
-of <a href="https://api.dartlang.org/133511/dart-core/Iterable-class.html">higher-order functions</a>, and&mdash;until we added <a href="https://www.dartlang.org/articles/await-async/"><code>async</code> and
-<code>await</code></a>&mdash;used <a href="https://api.dartlang.org/1.12.1/dart-async/Future-class.html">futures</a> for concurrency. That means lots of
+of <a href="https://api.dartlang.org/133511/dart-core/Iterable-class.html">higher-order functions</a>, and—until we added <a href="https://www.dartlang.org/articles/await-async/"><code>async</code> and
+<code>await</code></a>—used <a href="https://api.dartlang.org/1.12.1/dart-async/Future-class.html">futures</a> for concurrency. That means lots of
 callbacks and lots of long method chains. Some Dart users really dig a
 functional style and appear to be playing a game where whoever writes the most
 code with the fewest semicolons wins.</p>
-<p>Here&rsquo;s real code from an amateur player:</p>
+<p>Here’s real code from an amateur player:</p>
 <pre class="highlight language-dart"><span class="i">_bindAssignablePropsOn</span><span class="p">.</span><span class="i">forEach</span><span class="p">((</span><span class="t">String</span> <span class="i">eventName</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="i">node</span>
     <span class="p">.</span><span class="i">addEventListener</span><span class="p">(</span><span class="i">eventName</span><span class="p">,</span> <span class="p">(</span><span class="i">_</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="i">zone</span><span class="p">.</span><span class="i">run</span><span class="p">(</span>
         <span class="p">()</span> <span class="o">=&gt;</span> <span class="i">bindAssignableProps</span><span class="p">.</span><span class="i">forEach</span><span class="p">(</span>
             <span class="p">(</span><span class="i">propAndExp</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="i">propAndExp</span><span class="p">[</span><span class="n">1</span><span class="p">].</span><span class="i">assign</span><span class="p">(</span>
                 <span class="i">scope</span><span class="p">.</span><span class="i">context</span><span class="p">,</span> <span class="i">jsNode</span><span class="p">[</span><span class="i">propAndExp</span><span class="p">[</span><span class="n">0</span><span class="p">]])))));</span></pre>
-<p>Yeah, that&rsquo;s four nested functions. 1,048,576 ways to split that one. Here&rsquo;s one
-of the best that I&rsquo;ve found. This is what a pro player brings to the game:</p>
+<p>Yeah, that’s four nested functions. 1,048,576 ways to split that one. Here’s one
+of the best that I’ve found. This is what a pro player brings to the game:</p>
 <pre class="highlight language-dart"><span class="k">return</span> <span class="i">doughnutFryer</span>
     <span class="p">.</span><span class="i">start</span><span class="p">()</span>
     <span class="p">.</span><span class="i">then</span><span class="p">((</span><span class="i">_</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="i">_frostingGlazer</span><span class="p">.</span><span class="i">start</span><span class="p">())</span>
@@ -178,12 +178,12 @@ of the best that I&rsquo;ve found. This is what a pro player brings to the game:
     <span class="p">.</span><span class="i">then</span><span class="p">((</span><span class="i">_</span><span class="p">)</span> <span class="p">{</span>
   <span class="i">_logger</span><span class="p">.</span><span class="i">info</span><span class="p">(</span><span class="s">&quot;Let&#39;s eat!&quot;</span><span class="p">);</span>
 <span class="p">});</span></pre>
-<p>(The funny names are because this was sanitized from internal code.) That&rsquo;s a
+<p>(The funny names are because this was sanitized from internal code.) That’s a
 <em>single</em> statement, all 565 characters of it. There are about 549 <em>billion</em> ways
 we could line break it.</p>
 <p>Ultimately, this is what the formatter does. It applies some fairly
 sophisticated ranking rules to find the best set of line breaks from an
-exponential solution space. Note that &ldquo;best&rdquo; is a property of the <em>entire
+exponential solution space. Note that “best” is a property of the <em>entire
 statement</em> being formatted. A line break changes the indentation of the
 remainder of the statement, which in turn affects which other line breaks are
 needed. Sorry, Knuth. No <a href="https://en.wikipedia.org/wiki/Dynamic_programming">dynamic programming</a> this time <a id="2"
@@ -194,7 +194,7 @@ the inner workings of its metal mind. And maybe try to justify to myself why it
 took me a year to write a program whose behavior in many ways is
 indistinguishable from <code>cat</code>.</p>
 <h2 id="how-the-formatter-sees-your-code"><a href="#how-the-formatter-sees-your-code">How the formatter sees your code<span class="anchor">#how-the-formatter-sees-your-code</span></a></h2>
-<p>As you&rsquo;d expect from a program that works on source code, the formatter is
+<p>As you’d expect from a program that works on source code, the formatter is
 structured much like a compiler. It has a <a href="https://en.wikipedia.org/wiki/Compiler#Structure_of_a_compiler">front end</a> that parses your code
 and converts that to an <a href="https://en.wikipedia.org/wiki/Intermediate_language#Intermediate_representation">intermediate representation</a> <a id="3"
 href="#3-note" class="skull">3</a>. It does some optimization and clean up on
@@ -202,7 +202,7 @@ that <a id="4" href="#4-note" class="skull">4</a>, and then the IR goes to a
 back end <a id="5" href="#5-note" class="skull">5</a> that produces the final
 output. The main objects here are <strong>chunks</strong>, <strong>rules</strong>, and <strong>spans</strong>.</p>
 <h3 id="chunks"><a href="#chunks">Chunks<span class="anchor">#chunks</span></a></h3>
-<p>A <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/chunk.dart">chunk</a> is an atomic unit of formatting. It&rsquo;s a contiguous region of
+<p>A <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/chunk.dart">chunk</a> is an atomic unit of formatting. It’s a contiguous region of
 characters that we know will not contain any line breaks. Given this code:</p>
 <pre class="highlight language-dart"><span class="i">format</span> <span class="c">/* comment */</span> <span class="k">this</span><span class="p">;</span></pre>
 <p>We break it into these chunks: <code>format</code>, <code>/* comment */</code>, and <code>this;</code>.</p>
@@ -217,9 +217,9 @@ class="skull">6</a>.</p>
 <p>We could treat an entire source file like a single flat sequence of chunks, but
 it would take forever and a day to line break the whole thing <a id="7"
 href="#7-note" class="skull">7</a>. With things like long chains of asynchronous
-code, a single &ldquo;statement&rdquo; may be hundreds of lines of code containing several
+code, a single “statement” may be hundreds of lines of code containing several
 nested functions or collections that each contain their own piles of code.</p>
-<p>We can&rsquo;t treat those nested functions or collection literals entirely
+<p>We can’t treat those nested functions or collection literals entirely
 independently because the surrounding expression affects how they are indented.
 That in turn affects how long their lines are. Indent a function body two more
 spaces and now its statements have two fewer spaces before they hit the end of
@@ -242,9 +242,9 @@ id="9" href="#9-note" class="skull">9</a>.</p>
 own the splits of several chunks. For example, a series of binary operators of
 the same kind like <code>a + b + c + d</code> uses a single rule for the splits after each
 <code>+</code> operator.</p>
-<p>A rule controls which of its splits break and which don&rsquo;t. It determines this
+<p>A rule controls which of its splits break and which don’t. It determines this
 based on the state that the rule is in, which it calls its <em>value</em>. You can
-think of a rule like a dial and the value is what you&rsquo;ve turned it to. Given a
+think of a rule like a dial and the value is what you’ve turned it to. Given a
 value, the rule will tell you which of its chunks get split.</p>
 <p>The simplest rule is a <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/rule/rule.dart#L85">hard split rule</a>. It says that its chunk <em>always</em>
 splits, so it only has one value: <code>0</code>. This is useful for things like line
@@ -287,9 +287,9 @@ us prohibit undesired outputs like:</p>
     <span class="i">third</span><span class="p">)</span></pre>
 <h3 id="constraints"><a href="#constraints">Constraints<span class="anchor">#constraints</span></a></h3>
 <p>Grouping a range of splits under a single rule helps us prevent split
-configurations we want to avoid like the previous example, but it&rsquo;s not enough.
-There are more complex constraints we want to enforce like: &ldquo;if a split occurs
-inside a list element, the list should split too&rdquo;. That avoids output like this:</p>
+configurations we want to avoid like the previous example, but it’s not enough.
+There are more complex constraints we want to enforce like: “if a split occurs
+inside a list element, the list should split too”. That avoids output like this:</p>
 <pre class="highlight language-dart"><span class="p">[</span><span class="i">first</span><span class="p">,</span> <span class="i">second</span> <span class="o">+</span>
     <span class="i">third</span><span class="p">,</span> <span class="i">fourth</span><span class="p">]</span></pre>
 <p>Here, the list and the <code>+</code> expression have their own rules, but those rules need
@@ -299,7 +299,7 @@ another rule is allowed to take based on its own value. Typically, constraints
 are used to make a subexpression rule force the surrounding rules to split
 when the subexpression splits <a id="11" href="#11-note" class="skull">11</a>.</p>
 <p>Finally, each rule has a <em>cost</em>. This is a numeric penalty that applies when any
-of that rule&rsquo;s chunks are split. This helps us determine which sets of splits
+of that rule’s chunks are split. This helps us determine which sets of splits
 are better or worse than others <a id="12" href="#12-note" class="skull">12</a>.
 Rule costs are only part of how overall fitness is calculated. Most of the cost
 calculation comes from spans.</p>
@@ -325,9 +325,9 @@ your code to an <a href="https://en.wikipedia.org/wiki/Abstract_syntax_tree">AST
 single byte of your program. Unlike many ASTs, it even includes comments.</p>
 <p>Once we have that, the formatter does a <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/source_visitor.dart">top-down traversal of the
 tree</a>. As it walks, it <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/chunk_builder.dart">writes out chunks, rules, and spans</a>
-for the various grammar productions. This is where the formatting &ldquo;style&rdquo; is
+for the various grammar productions. This is where the formatting “style” is
 determined.</p>
-<p>There&rsquo;s no rocket science here, but there are a <em>lot</em> of <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/chunk_builder.dart#L184">hairy</a>
+<p>There’s no rocket science here, but there are a <em>lot</em> of <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/chunk_builder.dart#L184">hairy</a>
 <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/chunk_builder.dart#L210">corner</a> <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/chunk_builder.dart#L283">cases</a>. Comments can appear in weird places. We have
 to handle weird things like:</p>
 <pre class="highlight language-dart"><span class="i">function</span><span class="p">(</span><span class="i">argument</span><span class="p">,</span> <span class="c">// comment</span>
@@ -338,25 +338,25 @@ after it, so we need to make sure the argument list rule handles that.</p>
 <p>Whitespace is only implicitly tracked by the AST so we have to <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/source_visitor.dart#L1979">reconstitute
 it</a> in the few places where your original whitespace affects the output.
 Having a detailed test suite really helps here.</p>
-<p>Once we&rsquo;ve visited the entire tree, the AST has been converted to a tree of
+<p>Once we’ve visited the entire tree, the AST has been converted to a tree of
 chunks and a bunch of spans wrapped around pieces of it.</p>
 <h2 id="formatting-chunks"><a href="#formatting-chunks">Formatting chunks<span class="anchor">#formatting-chunks</span></a></h2>
-<p>We&rsquo;ve got ourselves a big tree of chunks owned by a slew of rules. Earlier, I
+<p>We’ve got ourselves a big tree of chunks owned by a slew of rules. Earlier, I
 said rule values are like knobs. Now we get to dial those knobs in. Doing this
 naïvely is infeasible. Even a small source file contains hundreds of individual
 rules and the set of possible solutions is exponential in the number of rules.</p>
 <p>The first thing we do is <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/chunk_builder.dart#L736">divide the chunk list</a> into regions we <em>know</em>
-can&rsquo;t interfere with each other. These are roughly &ldquo;lines&rdquo; of code. So with:</p>
+can’t interfere with each other. These are roughly “lines” of code. So with:</p>
 <pre class="highlight language-dart"><span class="i">first</span><span class="p">(</span><span class="i">line</span><span class="p">);</span>
 <span class="i">second</span><span class="p">(</span><span class="i">line</span><span class="p">);</span></pre>
 <p>We know that how we split the first statement has no effect on the second one.
 So we run through the list of chunks and break them into shorter lists whenever
-we hit a hard split that isn&rsquo;t nested inside an expression.</p>
+we hit a hard split that isn’t nested inside an expression.</p>
 <p>Each of these shorter chunk lists is fed to the <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/line_splitting/line_splitter.dart">line splitter</a>. Its job is to
 pick the best set of values for all the rules used by the chunks in the line. In
 most cases, this is trivial: if the whole line fits on the page, every rule gets
-set to zero&mdash;no splits&mdash;and we&rsquo;re done.</p>
-<p>When a line doesn&rsquo;t fit, the splitter has to figure out which combination of
+set to zero—no splits—and we’re done.</p>
+<p>When a line doesn’t fit, the splitter has to figure out which combination of
 rule values produces the best result. That is:</p>
 <ol>
 <li>
@@ -367,16 +367,16 @@ rule values produces the best result. That is:</p>
 </li>
 </ol>
 <p>Calculating the cost for a set of rule values is pretty easy, but there are
-still way too many permutations to brute force it. If we can&rsquo;t brute force it,
+still way too many permutations to brute force it. If we can’t brute force it,
 how do we do it?</p>
 <h2 id="how-line-splitting-works"><a href="#how-line-splitting-works">How line splitting works<span class="anchor">#how-line-splitting-works</span></a></h2>
 <p>Since I dropped out of college, my knowledge of algorithms was fairly, um,
 rudimentary. So before I interviewed at Google, I spent two days in a hotel room
-cramming as many of them&mdash;mostly graph traversal&mdash;in my head as I could. At
-the time, I thought graphs would never come up in the interviews&hellip;</p>
+cramming as many of them—mostly graph traversal—in my head as I could. At
+the time, I thought graphs would never come up in the interviews…</p>
 <p>Then I had multiple interview questions that reduced down to doing the right
 kind of traversal over a graph. At the time, I thought this stuff would never be
-relevant to my actual job&hellip;</p>
+relevant to my actual job…</p>
 <p>Then I spent the past few years at Google discovering that damn near every
 program I have to write can be reduced down to some kind of graph search. I
 wrote a <a href="https://pub.dev/">package manager</a> where dependencies are a transitive closure and
@@ -384,20 +384,20 @@ version constraint solving is graph based. My <a href="https://github.com/munifi
 graphs for pathfinding. Graphs out the wazoo. I can do BFS in my sleep now.</p>
 <p>Naturally, after several other failed approaches, I found that line splitting
 can be handled like a graph search problem <a id="13" href="#13-note"
-class="skull">13</a>. Each node in the graph represents a <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/line_splitting/solve_state.dart">solution</a>&mdash;a set
+class="skull">13</a>. Each node in the graph represents a <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/line_splitting/solve_state.dart">solution</a>—a set
 of values for each rule. Solutions can be <em>partial</em>: some rules may be left with
 their values unbound.</p>
-<p>From a given partial solution (including the initial &ldquo;no rules bound&rdquo; one),
+<p>From a given partial solution (including the initial “no rules bound” one),
 there are edges to new partial solutions. Each edges binds one additional rule
 to a value. By starting from an empty solution and walking this graph, we
 eventually reach complete solutions where all of the rules have been bound to
 values.</p>
-<p>Graph search is great if you know where your destination is and you&rsquo;re trying to
-find the best path. But we don&rsquo;t actually know that. We don&rsquo;t know what the best
-complete solution <em>is</em>. (If we did, we&rsquo;ve be done already!)</p>
+<p>Graph search is great if you know where your destination is and you’re trying to
+find the best path. But we don’t actually know that. We don’t know what the best
+complete solution <em>is</em>. (If we did, we’ve be done already!)</p>
 <p>Given this, no textbook graph search algorithm is sufficient. We need to apply
-some domain knowledge&mdash;we need to take advantage of rules and conditions
-implicit in the <em>specific</em> problem we&rsquo;re solving.</p>
+some domain knowledge—we need to take advantage of rules and conditions
+implicit in the <em>specific</em> problem we’re solving.</p>
 <p>After a dozen dead ends, I found three (sort of four) that are enough to get it
 finding the right solution quickly:</p>
 <h3 id="bailing-early"><a href="#bailing-early">Bailing early<span class="anchor">#bailing-early</span></a></h3>
@@ -405,21 +405,21 @@ finding the right solution quickly:</p>
 <ol>
 <li>
 <p>We want to minimize the number of characters that overflow the line length
-limit. We can&rsquo;t make this a hard constraint that there is <em>no</em> overflow
-because it&rsquo;s possible for a long identifier or string literal to overflow in
-<em>every</em> solution. In that case, we still need to find the result that&rsquo;s
+limit. We can’t make this a hard constraint that there is <em>no</em> overflow
+because it’s possible for a long identifier or string literal to overflow in
+<em>every</em> solution. In that case, we still need to find the result that’s
 closest to fitting.</p>
 </li>
 <li>
-<p>We want to find the lowest cost&mdash;the fewest split rules and broken
+<p>We want to find the lowest cost—the fewest split rules and broken
 spans.</p>
 </li>
 </ol>
-<p>The first constraint dominates the second&mdash;we prefer a solution with any cost
+<p>The first constraint dominates the second—we prefer a solution with any cost
 if it fits one more character in. In practice, there is almost always a solution
 that does fit, so it usually comes down to picking the lowest cost solution <a
 id="14" href="#14-note" class="skull">14</a>.</p>
-<p>We don&rsquo;t know <em>a priori</em> what the cost of the winning solution will be, but we
+<p>We don’t know <em>a priori</em> what the cost of the winning solution will be, but we
 do know one useful piece of information: <em>forcing a rule to split always
 increases the cost</em>.</p>
 <p>If we treat any unbound rule as being implicitly unsplit <a id="15"
@@ -427,37 +427,37 @@ href="#15-note" class="skull">15</a>, that means the starting solution with
 every rule unbound always has the lowest cost (zero). We can then explore
 outward from there in order of increasing cost by adding one rule at a time.</p>
 <p>This is a basic <a href="https://en.wikipedia.org/wiki/Best-first_search">best-first search</a>. We keep a <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/line_splitting/solve_state_queue.dart">running queue</a> of all of
-the partial solutions we&rsquo;ve haven&rsquo;t explored yet, sorted from lowest cost to
+the partial solutions we’ve haven’t explored yet, sorted from lowest cost to
 highest. Each iteration, we pop a solution off.</p>
-<p>If the solution completely fits in the page width, then we know we&rsquo;ve won the
-overflow constraint. Since we&rsquo;re exploring in order of increasing cost, we also
-know it&rsquo;s the lowest cost. So, ta-da!, <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/line_splitting/line_splitter.dart#L171">we found the winner and can stop
+<p>If the solution completely fits in the page width, then we know we’ve won the
+overflow constraint. Since we’re exploring in order of increasing cost, we also
+know it’s the lowest cost. So, ta-da!, <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/line_splitting/line_splitter.dart#L171">we found the winner and can stop
 exploring</a>. Otherwise, if the current best solution has any unbound rules,
 we enqueue new solutions, each of which binds one of those to a value.</p>
 <p>We basically explore the entire solution space in order of increasing cost. As
 soon as we find a solution that fits in the page, we stop.</p>
 <h3 id="avoiding-dead-ends"><a href="#avoiding-dead-ends">Avoiding dead ends<span class="anchor">#avoiding-dead-ends</span></a></h3>
 <p>The above sounds pretty promising, but it turns out that there can be an
-imperial ton of &ldquo;low-cost but overflowing&rdquo; solutions. When you&rsquo;re trying to
+imperial ton of “low-cost but overflowing” solutions. When you’re trying to
 format a really long line, there are plenty of ways it can <em>not</em> fit, and this
-algorithm will try basically all of them. After all, they&rsquo;re low cost since they
-don&rsquo;t have many splits.</p>
-<p>We need to avoid wasting time tweaking rules that aren&rsquo;t part of the problem.
-For example, say we&rsquo;re looking at a partial solution like this:</p>
+algorithm will try basically all of them. After all, they’re low cost since they
+don’t have many splits.</p>
+<p>We need to avoid wasting time tweaking rules that aren’t part of the problem.
+For example, say we’re looking at a partial solution like this:</p>
 <pre class="highlight language-dart"><span class="c">// Blog-friendly 40-char line limit:    |</span>
 <span class="i">function</span><span class="p">(</span>
     <span class="i">firstCall</span><span class="p">(</span><span class="i">a</span><span class="p">,</span> <span class="i">b</span><span class="p">,</span> <span class="i">c</span><span class="p">,</span> <span class="i">d</span><span class="p">,</span> <span class="i">e</span><span class="p">,</span> <span class="i">f</span><span class="p">,</span> <span class="i">g</span><span class="p">,</span> <span class="i">h</span><span class="p">),</span>
     <span class="i">secondCall</span><span class="p">(</span><span class="s">&quot;very long argument string here&quot;</span><span class="p">));</span></pre>
 <p>There are a bunch of ways we can split the arguments to <code>firstCall()</code>, but <em>we
-don&rsquo;t need to</em>. Its line already fits. The only line we need to worry about is
+don’t need to</em>. Its line already fits. The only line we need to worry about is
 the <code>secondCall()</code> one.</p>
 <p>So, when we are expanding a partial solution, we only bind <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/line_splitting/solve_state.dart#L28">rules that have
-chunks <em>on overflowing lines</em></a>. If all of a rule&rsquo;s chunks are on lines
-that already fit, we don&rsquo;t mess with it. In fact, we don&rsquo;t even worry about
+chunks <em>on overflowing lines</em></a>. If all of a rule’s chunks are on lines
+that already fit, we don’t mess with it. In fact, we don’t even worry about
 rules on any overflowing line but the first. Since tweaking the first line will
-affect the others, there&rsquo;s no reason to worry about them yet <a id="16"
+affect the others, there’s no reason to worry about them yet <a id="16"
 href="#16-note" class="skull">16</a>.</p>
-<p>This <em>dramatically</em> cuts down &ldquo;branchiness&rdquo; of the graph. Even though a partial
+<p>This <em>dramatically</em> cuts down “branchiness” of the graph. Even though a partial
 solution may have dozens of unbound rules, usually only a couple are on long
 lines and only those get explored.</p>
 <h3 id="pruning-redundant-branches"><a href="#pruning-redundant-branches">Pruning redundant branches<span class="anchor">#pruning-redundant-branches</span></a></h3>
@@ -477,7 +477,7 @@ parts.</p>
     <span class="i">multi</span><span class="p">:</span> <span class="i">options</span><span class="p">.</span><span class="i">has</span><span class="p">(</span><span class="s">&#39;multi&#39;</span><span class="p">),</span>
     <span class="i">sourceMap</span><span class="p">:</span> <span class="i">options</span><span class="p">.</span><span class="i">has</span><span class="p">(</span><span class="s">&#39;source-map&#39;</span><span class="p">));</span></pre>
 <p>Each of those named arguments can be split in a few different ways. And, since
-those are less nested&mdash;which means fewer split spans&mdash;than that nasty
+those are less nested—which means fewer split spans—than that nasty
 <code>liveAnalysis:</code> line, <em>it will try every combination of all of them</em> before it
 finally gets down to the business of splitting that <code>check()</code> call.</p>
 <p>The best way to split the <code>liveAnalysis:</code> line is the best way to split it
@@ -486,9 +486,9 @@ there are big branches of the solution space that initially differ in irrelevant
 ways, but eventually reconvene to roughly the same solution. We traverse every
 single one of them.</p>
 <p>What we need is a way to prune entire branches of the solution space. Given two
-partial solutions A and B, if we could say not just &ldquo;A is better than B&rdquo; but
-&ldquo;every solution we can get to from A will be better than every solution we can
-get to from B&rdquo; then we can discard B <em>and the entire branch of solutions
+partial solutions A and B, if we could say not just “A is better than B” but
+“every solution we can get to from A will be better than every solution we can
+get to from B” then we can discard B <em>and the entire branch of solutions
 stemming from it</em>.</p>
 <p>It took some work, but I finally figured out that you <em>can</em> do this in many
 cases. Given two partial solutions, if one has a lower cost than the other and:</p>
@@ -510,8 +510,8 @@ solution</a> and everything that it leads to. Once I got <em>this</em> working,
 the formatter could line split damn near anything in record time <a id="17"
 href="#17-note" class="skull">17</a>.</p>
 <h3 id="an-escape-hatch"><a href="#an-escape-hatch">An escape hatch<span class="anchor">#an-escape-hatch</span></a></h3>
-<p>Alas, that &ldquo;damn near&rdquo; is significant. There are still a <em>few</em> cases where the
-formatter takes a long time. I&rsquo;ve only ever seen this on machine generated code.
+<p>Alas, that “damn near” is significant. There are still a <em>few</em> cases where the
+formatter takes a long time. I’ve only ever seen this on machine generated code.
 Stuff like:</p>
 <pre class="highlight language-dart"><span class="k">class</span> <span class="t">ResolutionCopier</span> <span class="p">{</span>
   <span class="a">@override</span>
@@ -552,7 +552,7 @@ the formatter. I want dartfmt to be usable in things like presubmit scripts
 where it will have a ton of weird code thrown at it and it <em>must</em> complete in a
 reliable amount of time.</p>
 <p>So there is one final escape hatch. If the line splitter tries, like, 5,000
-solutions and still hasn&rsquo;t found a winner yet, it just picks the best it found
+solutions and still hasn’t found a winner yet, it just picks the best it found
 so far and <a href="https://github.com/dart-lang/dart_style/blob/3b3277668b2ff0cb7be954c3217c73264454bd7c/lib/src/line_splitting/line_splitter.dart#L181">bails</a>.</p>
 <p>In practice, I only see it hit this case on generated code. Thank God.</p>
 <h2 id="finally-output"><a href="#finally-output">Finally, output<span class="anchor">#finally-output</span></a></h2>
@@ -566,7 +566,7 @@ work just to add or remove a few spaces!</p>
 <p><a id="1-note" href="#1" class="skull-note">1</a> Yes, I really did brute force
 all of the combinations at first. It let me focus on getting the output correct
 before I worried about performance. Speed was fine for most statements. The
-other few wouldn&rsquo;t finish until after the heat death of the universe.</p>
+other few wouldn’t finish until after the heat death of the universe.</p>
 <p><a id="2-note" href="#2" class="skull-note">2</a> For most of the time, the
 formatter <em>did</em> use dynamic programming and memoization. I felt like a wizard
 when I first figured out how to do it. It worked fairly well, but was a
@@ -582,18 +582,18 @@ Spans and rules were later additions. Even the way chunks tracked indentation
 changed frequently. Indentation used to be stored in levels, where each level
 was two spaces. Then directly in spaces. Expression nesting went through a
 number of representations.</p>
-<p>In all of this, the IR&rsquo;s job is to balance being easy for the front-end to
+<p>In all of this, the IR’s job is to balance being easy for the front-end to
 <em>produce</em> while being efficient for the back end to <em>consume</em>. The back end
 really drives this. The IR is structured to be the right data structure for the
 algorithm the back end wants to use.</p>
 <p><a id="4-note" href="#4" class="skull-note">4</a> Comments were the one of the
 biggest challenges. The formatter initially assumed there would be no newlines
 in some places. Who would expect a newline, say, between the keywords in
-<code>abstract class</code>? Alas, there&rsquo;s nothing preventing a user from doing:</p>
+<code>abstract class</code>? Alas, there’s nothing preventing a user from doing:</p>
 <pre class="highlight language-dart"><span class="k">abstract</span> <span class="c">// Oh, crap. A line comment.</span>
 <span class="k">class</span> <span class="t">Foo</span> <span class="p">{}</span></pre>
 <p>So I had to do a ton of work to make it resilient in the face of comments and
-newlines appearing in all sorts of weird places. There&rsquo;s no single clean
+newlines appearing in all sorts of weird places. There’s no single clean
 solution for this, just lots of edge cases and special handling.</p>
 <p><a id="5-note" href="#5" class="skull-note">5</a> The back end is where all of
 the performance challenges come from, and it went through two almost complete
@@ -601,34 +601,34 @@ rewrites before it ended up where it is today.</p>
 <p><a id="6-note" href="#6" class="skull-note">6</a> I started from a simpler
 formatter written by a teammate that treated text, whitespace, and splits all as
 separate chunks. I unified those so that each chunk included non-whitespace
-text, line split information, and whitespace information if it didn&rsquo;t split.
+text, line split information, and whitespace information if it didn’t split.
 That simplified a lot.</p>
 <p><a id="7-note" href="#7" class="skull-note">7</a> When I added support for
 better indentation of nested functions, I broke the code that handled dividing
 the source code into separate line-splittable regions. For a while, a single
 top-level statement would be split as a single unit, even if it contained nested
-functions with hundreds of lines of code. It was&hellip; not fast.</p>
+functions with hundreds of lines of code. It was… not fast.</p>
 <p><a id="8-note" href="#8" class="skull-note">8</a> Ideally, the split information
-in a chunk would describe the split <em>before</em> the chunk&rsquo;s text. This would avoid
+in a chunk would describe the split <em>before</em> the chunk’s text. This would avoid
 the pointless split information on the last chunk, and also solve annoying
 special-case handling of the indentation before the very first chunk.</p>
-<p>I&rsquo;ve tried to correct this mistake a number of times, but it causes a
-near-infinite number of off-by-one bugs and I just haven&rsquo;t had the time to push
+<p>I’ve tried to correct this mistake a number of times, but it causes a
+near-infinite number of off-by-one bugs and I just haven’t had the time to push
 it all the way through and fix everything.</p>
 <p><a id="9-note" href="#9" class="skull-note">9</a> Rules are a relatively recent
-addition. Originally each chunk&rsquo;s split was handled independently. You could
-specify some relations between them like &ldquo;if this chunk splits then this other
-one has to as well&rdquo;, but you could not express things like &ldquo;only one of these
-three chunks may split&rdquo;</p>
+addition. Originally each chunk’s split was handled independently. You could
+specify some relations between them like “if this chunk splits then this other
+one has to as well”, but you could not express things like “only one of these
+three chunks may split”</p>
 <p>Eventually, I realized the latter is what I really needed to get argument lists
 formatting well, so I conceived of rules as a separate concept and rewrote the
 front and line splitter to work using those.</p>
 <p><a id="10-note" href="#10" class="skull-note">10</a> At first, I thought hard
-splits weren&rsquo;t needed. Any place a mandatory newline appears (like between two
+splits weren’t needed. Any place a mandatory newline appears (like between two
 statements) is a place where you could just break the list of chunks in two and
-line split each half independently. From the line splitter&rsquo;s perspective, there
+line split each half independently. From the line splitter’s perspective, there
 would be no hard splits.</p>
-<p>Which would work&hellip; except for line comments:</p>
+<p>Which would work… except for line comments:</p>
 <pre class="highlight language-dart"><span class="i">some</span><span class="p">(</span><span class="i">expression</span><span class="p">,</span>
    <span class="c">// with a line comment</span>
    <span class="i">rightInTheMiddleOfIt</span><span class="p">);</span></pre>
@@ -636,7 +636,7 @@ would be no hard splits.</p>
 indentation correct, but it also contains a mandatory newline after the line
 comment.</p>
 <p><a id="11-note" href="#11" class="skull-note">11</a> There used to be a separate
-class for a &ldquo;multisplit&rdquo; to directly handle forcing outer expressions to split
+class for a “multisplit” to directly handle forcing outer expressions to split
 when inner ones did. Once rules came along, they also needed to express
 constraints between them, and eventually those constraints were expressive
 enough to be able to handle the multisplit behavior directly and multisplits
@@ -644,7 +644,7 @@ were removed.</p>
 <p><a id="12-note" href="#12" class="skull-note">12</a> I spent a <em>lot</em> of time
 tuning costs for different grammar productions to control how tightly bound
 different expressions were. The goal was to allow splits at the places where the
-reader thought code was &ldquo;loosest&rdquo;, so stuff like higher precedence expressions
+reader thought code was “loosest”, so stuff like higher precedence expressions
 would have higher costs.</p>
 <p>Tuning these costs was a nightmare. It was like a hanging mobile where tweaking
 one cost would unbalance all of the others. On more than one occasion, I found
@@ -653,16 +653,16 @@ of madness.</p>
 <p>It turns out spans are what you really want in order to express looseness.
 Nested infix operators then fall out naturally because you have more spans
 around the deeper nested operands. The parse tree gives it to you for free.</p>
-<p>These days, almost every chunk and span has a cost of 1, and it&rsquo;s the <em>quantity</em>
+<p>These days, almost every chunk and span has a cost of 1, and it’s the <em>quantity</em>
 of nested spans and contained chunks that determine where it splits.</p>
 <p><a id="13-note" href="#13" class="skull-note">13</a> I had known that
 <a href="http://clang.llvm.org/docs/ClangFormat.html">clang-format</a> worked this way for a long time, but I could never wrap my head
-around how to apply it to dartfmt&rsquo;s richer chunk/rule/span system.</p>
+around how to apply it to dartfmt’s richer chunk/rule/span system.</p>
 <p>I took a lot of walks along the bike trail next to work trying to think through
 a way to get graph search working when the two numbers being optimized (overflow
-characters and cost) are in direct opposition, and we don&rsquo;t even know what the
+characters and cost) are in direct opposition, and we don’t even know what the
 goal state looks like. It took a long time before it clicked. Even then, it
-didn&rsquo;t work at all until I figured out the right heuristics to use to optimize
+didn’t work at all until I figured out the right heuristics to use to optimize
 it.</p>
 <p><a id="14-note" href="#14" class="skull-note">14</a> For a long time, overflow
 and cost were treated as a single fitness function. Every overflow character
@@ -677,13 +677,13 @@ gives you solutions with fewer overflow characters sooner. Treating it as
 unsplit gives you lower costs.</p>
 <p><a id="16-note" href="#16" class="skull-note">16</a> Oh, God. I tried a million
 different ways to reduce the branchiness before I hit on only looking at rules
-in the first long line. I&rsquo;m still amazed that it works.</p>
+in the first long line. I’m still amazed that it works.</p>
 <p>I could also talk about how controlling branchiness lets us avoid reaching the
-same state from multiple different paths. After all, it&rsquo;s a <em>graph</em>, but
-everything I&rsquo;ve described talks about it like it&rsquo;s a tree. By carefully
+same state from multiple different paths. After all, it’s a <em>graph</em>, but
+everything I’ve described talks about it like it’s a tree. By carefully
 controlling how we extend partial solutions, we ensure we only take a single
 path to any given complete solution.</p>
-<p>Before I got that working, I had to keep a &ldquo;visited&rdquo; set to make sure we didn&rsquo;t
+<p>Before I got that working, I had to keep a “visited” set to make sure we didn’t
 explore the same regions twice, but just maintaining that set was a big
 performance sink.</p>
 <p><a id="17-note" href="#17" class="skull-note">17</a> Discarding overlapping
@@ -691,7 +691,7 @@ branches is the last macro-optimization I did and its behavior is very subtle.
 Correctly detecting when two partial solutions overlap took a <em>lot</em> of
 iteration. Every time I thought I had it, one random weird test would fail where
 it accidentally collapsed two branches that <em>would</em> eventually diverge.</p>
-<p>That bullet list was paid for in blood, sweat, and tears. I honestly don&rsquo;t think
+<p>That bullet list was paid for in blood, sweat, and tears. I honestly don’t think
 I could have figured them out at all until late in the project when I had a
 <a href="https://github.com/dart-lang/dart_style/tree/3b3277668b2ff0cb7be954c3217c73264454bd7c/test">comprehensive test suite</a>.</p>
 <div class="comments">

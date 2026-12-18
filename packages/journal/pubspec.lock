@@ -75,10 +75,11 @@ packages:
   chromatophore:
     dependency: "direct main"
     description:
-      path: "../chromatophore"
-      relative: true
-    source: path
-    version: "0.0.0"
+      name: chromatophore
+      sha256: "980faaa099eda78bdeb0555dd564f7414d9a8c4fed96ee5e213f86804c2a3bf5"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.0"
   cli_pkg:
     dependency: transitive
     description:

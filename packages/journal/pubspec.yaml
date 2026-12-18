@@ -6,8 +6,7 @@ dependencies:
   betwixt:
     path: ../betwixt # TODO: Make normal dependency.
   charcode: ^1.2.0
-  chromatophore:
-    path: ../chromatophore # TODO: Make normal dependency.
+  chromatophore: any
   collection: ^1.15.0
   markdown: ^7.4.0
   minibuild:

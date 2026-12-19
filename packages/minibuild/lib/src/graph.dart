@@ -27,11 +27,10 @@ class Graph {
   bool _hasRemoved = false;
 
   /// Whether a build is currently running.
+  bool get isBuilding => _isBuilding;
   bool _isBuilding = false;
 
   Graph(this._builders);
-
-  bool get isBuilding => _isBuilding;
 
   /// Adds or updates the [asset] with [key].
   void addAsset(Key key, Object asset) {
@@ -88,7 +87,7 @@ class Graph {
           if (_isDirty(previousNode, node)) {
             futures.add(_buildNode(previousNode, node));
           } else {
-            // If the node does not need to be built, preserve it and its outputs.
+            // If the node doesn't need to be built, keep it and its outputs.
             buildNodes[node.group] = previousNode!;
             _assets.addAll(previousNode.outputs);
           }
@@ -190,9 +189,10 @@ abstract class Builder<I> extends BuilderBase {
     await build(context, key, inputs.values.single as I);
   }
 
-  /// Override this and `true` if this builder should apply to [asset].
+  /// Override this and return `true` if this builder should apply to [asset].
   ///
-  /// Defaults to `true`.
+  /// Defaults to `true`. In other words, assumes that this builder applies to
+  /// every asset of type [I].
   bool matches(Key key, I asset) => true;
 
   /// Override this to apply this builder to the given key previously returned
@@ -257,23 +257,22 @@ class BuildContext {
 
   /// Gets the asset of type [T] with [key].
   T input<T extends Object>(Key key) {
-    var asset = _graph._assets[key];
-    if (asset is T) {
-      _node.readInputs.add(key);
-      return asset;
+    switch (_graph._assets[key]) {
+      case T asset:
+        _node.readInputs.add(key);
+        return asset;
+      case null:
+        throw MissingInputException(key);
+      case var asset:
+        throw WrongInputTypeException(key, asset, T);
     }
-
-    if (asset == null) throw MissingInputException(key);
-
-    throw WrongInputTypeException(key, asset, T);
   }
 
   /// Tries to get the asset of type [T] with [key].
   ///
   /// Returns `null` if the asset doesn't exist or has a different type.
   T? tryInput<T extends Object>(Key key) {
-    var asset = _graph._assets[key];
-    if (asset is T) {
+    if (_graph._assets[key] case T asset) {
       _node.readInputs.add(key);
       return asset;
     }

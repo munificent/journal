@@ -44,10 +44,11 @@ packages:
   betwixt:
     dependency: "direct main"
     description:
-      path: "../betwixt"
-      relative: true
-    source: path
-    version: "0.0.0"
+      name: betwixt
+      sha256: "990cffd65da422d09a1febe5a6f5ed1ed29c29722ac32a7d1dedb265f77c25df"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.0"
   boolean_selector:
     dependency: transitive
     description:
@@ -220,10 +221,10 @@ packages:
     dependency: transitive
     description:
       name: intl
-      sha256: "910f85bce16fb5c6f614e117efa303e85a1731bb0081edf3604a2ae6e9a3cc91"
+      sha256: "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867"
       url: "https://pub.dev"
     source: hosted
-    version: "0.17.0"
+    version: "0.20.3"
   io:
     dependency: transitive
     description:
@@ -467,10 +468,10 @@ packages:
     dependency: "direct main"
     description:
       name: source_span
-      sha256: "53e943d4206a5e30df338fd4c6e7a077e02254531b138a15aec3bd143c1a8b3c"
+      sha256: "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab"
       url: "https://pub.dev"
     source: hosted
-    version: "1.10.0"
+    version: "1.10.2"
   stack_trace:
     dependency: transitive
     description:

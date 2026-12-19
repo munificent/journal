@@ -3,8 +3,7 @@ description: The static site generator for journal.stuffwithstuff.com.
 environment:
   sdk: '^3.0.0'
 dependencies:
-  betwixt:
-    path: ../betwixt # TODO: Make normal dependency.
+  betwixt: any
   charcode: ^1.2.0
   chromatophore: any
   collection: ^1.15.0

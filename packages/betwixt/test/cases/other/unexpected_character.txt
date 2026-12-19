@@ -1,7 +1,0 @@
-{{ code # }}
---- compile errors
-line 1, column 9 of test: Unexpected character.
-  ╷
-1 │ {{ code # }}
-  │         ^
-  ╵

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:minibuild/minibuild.dart';
 import 'package:test/test.dart';
 
@@ -235,6 +237,51 @@ void main() {
       });
     });
   });
+
+  group('throws on modification during build', () {
+    test('addAsset()', () async {
+      var builder = SlowBuilder();
+      var graph = Graph([builder]);
+
+      graph.addAsset(Key('one.txt'), 'one');
+      var future = graph.build();
+
+      expect(() => graph.addAsset(Key('two.txt'), 'two'), throwsStateError);
+
+      builder.finish();
+      await future;
+
+      expectAssets(graph, {'one.txt': 'one'});
+    });
+
+    test('removeAsset()', () async {
+      var builder = SlowBuilder();
+      var graph = Graph([builder]);
+
+      graph.addAsset(Key('one.txt'), 'one');
+      var future = graph.build();
+
+      expect(() => graph.removeAsset(Key('one.txt')), throwsStateError);
+
+      builder.finish();
+      await future;
+
+      expectAssets(graph, {'one.txt': 'one'});
+    });
+
+    test('build()', () async {
+      var builder = SlowBuilder();
+      var graph = Graph([builder]);
+
+      graph.addAsset(Key('one.txt'), 'one');
+      var future = graph.build();
+
+      await expectLater(graph.build(), throwsStateError);
+
+      builder.finish();
+      await future;
+    });
+  });
 }
 
 /// Validates that calling `build()` on [graph] builds [expected] where each
@@ -317,4 +364,15 @@ class MergeBuilder extends GroupBuilder<String> {
 
     context.output(key.changeExtension('mer'), results.join(','));
   }
+}
+
+/// An asynchronous test builder that doesn't complete until [finish] is called.
+class SlowBuilder extends Builder<String> {
+  final Completer<void> _completer = Completer<void>();
+
+  @override
+  Future<void> build(BuildContext context, Key key, String input) =>
+      _completer.future;
+
+  void finish() => _completer.complete();
 }

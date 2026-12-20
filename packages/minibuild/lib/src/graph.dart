@@ -34,7 +34,6 @@ class Graph {
 
   /// Adds or updates the [asset] with [key].
   void addAsset(Key key, Object asset) {
-    // TODO: Test.
     if (_isBuilding) throw StateError('Cannot modify assets during a build.');
 
     // Don't touch anything if the value is the same.
@@ -48,7 +47,6 @@ class Graph {
   ///
   /// Does nothing if an asset with that key doesn't exist.
   void removeAsset(Key key) {
-    // TODO: Test.
     if (_isBuilding) throw StateError('Cannot remove assets during a build.');
 
     _sourceAssets.remove(key);
@@ -56,7 +54,6 @@ class Graph {
   }
 
   Future<List<Key>> build() async {
-    // TODO: Test.
     if (_isBuilding) throw StateError('A build is already running.');
 
     // If this isn't the first build and no assets are dirty, then we know

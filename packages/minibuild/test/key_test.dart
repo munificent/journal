@@ -1,6 +1,5 @@
-import 'package:test/test.dart';
-
 import 'package:minibuild/minibuild.dart';
+import 'package:test/test.dart';
 
 void main() {
   test('join', () {
@@ -50,13 +49,17 @@ void main() {
     expect(Key('dir/sub/file').relativeTo('dir'), Key('sub/file'));
     expect(Key('dir/sub/file').relativeTo('dir/sub'), Key('file'));
     expect(Key('dir/sub/file').relativeTo('dir/sub/file'), Key('.'));
-    expect(Key('dir/sub/file').relativeTo('unr/elated'),
-        Key('../../dir/sub/file'));
+    expect(
+      Key('dir/sub/file').relativeTo('unr/elated'),
+      Key('../../dir/sub/file'),
+    );
   });
 
   test('changeExtension()', () {
-    expect(Key('dir/sub/path.txt').changeExtension('bin'),
-        Key('dir/sub/path.bin'));
+    expect(
+      Key('dir/sub/path.txt').changeExtension('bin'),
+      Key('dir/sub/path.bin'),
+    );
     expect(Key('path.txt').changeExtension(''), Key('path.'));
     expect(Key('.dotfile').changeExtension('out'), Key('.dotfile.out'));
     expect(Key('path.foo.bar').changeExtension('new'), Key('path.foo.new'));
@@ -64,12 +67,18 @@ void main() {
 
   test('basenameWithExtension()', () {
     expect(
-        Key('dir/sub/path.txt').basenameWithExtension('bin'), Key('path.bin'));
+      Key('dir/sub/path.txt').basenameWithExtension('bin'),
+      Key('path.bin'),
+    );
     expect(Key('a/path.txt').basenameWithExtension(''), Key('path.'));
     expect(
-        Key('dir/.dotfile').basenameWithExtension('out'), Key('.dotfile.out'));
-    expect(Key('dir/path.foo.bar').basenameWithExtension('new'),
-        Key('path.foo.new'));
+      Key('dir/.dotfile').basenameWithExtension('out'),
+      Key('.dotfile.out'),
+    );
+    expect(
+      Key('dir/path.foo.bar').basenameWithExtension('new'),
+      Key('path.foo.new'),
+    );
   });
 
   test('hasExtension()', () {

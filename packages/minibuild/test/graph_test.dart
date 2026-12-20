@@ -1,12 +1,9 @@
-import 'package:test/test.dart';
-
 import 'package:minibuild/minibuild.dart';
+import 'package:test/test.dart';
 
 void main() {
   test('runs builder on multiple assets', () async {
-    var graph = Graph([
-      CapitalizeBuilder(),
-    ]);
+    var graph = Graph([CapitalizeBuilder()]);
 
     graph.addAsset(Key('one.txt'), 'one');
     graph.addAsset(Key('two.txt'), 'two');
@@ -28,10 +25,7 @@ void main() {
   });
 
   test('chains builders', () async {
-    var graph = Graph([
-      CapitalizeBuilder(),
-      DuplicateBuilder(),
-    ]);
+    var graph = Graph([CapitalizeBuilder(), DuplicateBuilder()]);
 
     graph.addAsset(Key('one.txt'), 'one');
     graph.addAsset(Key('two.txt'), 'two');
@@ -54,19 +48,13 @@ void main() {
 
   group('adding assets', () {
     test('creates new build', () async {
-      var graph = Graph([
-        CapitalizeBuilder(),
-      ]);
+      var graph = Graph([CapitalizeBuilder()]);
 
       graph.addAsset(Key('one.txt'), 'one');
-      await expectBuild(graph, {
-        'one.cap': 'ONE',
-      });
+      await expectBuild(graph, {'one.cap': 'ONE'});
 
       graph.addAsset(Key('two.txt'), 'two');
-      await expectBuild(graph, {
-        'two.cap': 'TWO',
-      });
+      await expectBuild(graph, {'two.cap': 'TWO'});
 
       expectAssets(graph, {
         'one.txt': 'one',
@@ -77,51 +65,31 @@ void main() {
     });
 
     test('creates downstream builders', () async {
-      var graph = Graph([
-        CapitalizeBuilder(),
-        DuplicateBuilder(),
-      ]);
+      var graph = Graph([CapitalizeBuilder(), DuplicateBuilder()]);
 
       graph.addAsset(Key('one.txt'), 'one');
-      await expectBuild(graph, {
-        'one.cap': 'ONE',
-        'one.dup': 'ONEONE',
-      });
+      await expectBuild(graph, {'one.cap': 'ONE', 'one.dup': 'ONEONE'});
 
       graph.addAsset(Key('two.txt'), 'two');
-      await expectBuild(graph, {
-        'two.cap': 'TWO',
-        'two.dup': 'TWOTWO',
-      });
+      await expectBuild(graph, {'two.cap': 'TWO', 'two.dup': 'TWOTWO'});
     });
 
     test('builds group builders that declare it as an input', () async {
-      var graph = Graph([
-        MergeBuilder(),
-      ]);
+      var graph = Graph([MergeBuilder()]);
 
       graph.addAsset(Key('two.txt'), '2');
-      await expectBuild(graph, {
-        't.mer': 'two.txt:2',
-      });
+      await expectBuild(graph, {'t.mer': 'two.txt:2'});
 
       graph.addAsset(Key('three.txt'), '3');
-      await expectBuild(graph, {
-        't.mer': 'three.txt:3,two.txt:2',
-      });
+      await expectBuild(graph, {'t.mer': 'three.txt:3,two.txt:2'});
     });
 
     test('does not touch unaffected group builders', () async {
-      var graph = Graph([
-        MergeBuilder(),
-      ]);
+      var graph = Graph([MergeBuilder()]);
 
       graph.addAsset(Key('one.txt'), '1');
       graph.addAsset(Key('two.txt'), '2');
-      await expectBuild(graph, {
-        'o.mer': 'one.txt:1',
-        't.mer': 'two.txt:2',
-      });
+      await expectBuild(graph, {'o.mer': 'one.txt:1', 't.mer': 'two.txt:2'});
 
       graph.addAsset(Key('three.txt'), '3');
       await expectBuild(graph, {
@@ -133,34 +101,21 @@ void main() {
 
   group('modifying assets', () {
     test('rebuilds only affected build', () async {
-      var graph = Graph([
-        CapitalizeBuilder(),
-      ]);
+      var graph = Graph([CapitalizeBuilder()]);
 
       graph.addAsset(Key('one.txt'), 'one');
       graph.addAsset(Key('two.txt'), 'two');
-      await expectBuild(graph, {
-        'one.cap': 'ONE',
-        'two.cap': 'TWO',
-      });
+      await expectBuild(graph, {'one.cap': 'ONE', 'two.cap': 'TWO'});
 
       graph.addAsset(Key('one.txt'), 'touched');
-      await expectBuild(graph, {
-        'one.cap': 'TOUCHED',
-      });
+      await expectBuild(graph, {'one.cap': 'TOUCHED'});
     });
 
     test('rebuilds downstream builders', () async {
-      var graph = Graph([
-        CapitalizeBuilder(),
-        DuplicateBuilder(),
-      ]);
+      var graph = Graph([CapitalizeBuilder(), DuplicateBuilder()]);
 
       graph.addAsset(Key('one.txt'), 'one');
-      await expectBuild(graph, {
-        'one.cap': 'ONE',
-        'one.dup': 'ONEONE',
-      });
+      await expectBuild(graph, {'one.cap': 'ONE', 'one.dup': 'ONEONE'});
 
       graph.addAsset(Key('one.txt'), 'changed');
       await expectBuild(graph, {
@@ -170,68 +125,43 @@ void main() {
     });
 
     test('rebuilds group builders that declare it as an input', () async {
-      var graph = Graph([
-        IncludeBuilder(),
-      ]);
+      var graph = Graph([IncludeBuilder()]);
 
       graph.addAsset(Key('one.txt'), 'one');
       graph.addAsset(Key('two.txt'), 'two');
       graph.addAsset(Key('main.inc'), 'one.txt,two.txt');
-      await expectBuild(graph, {
-        'main.out': 'one,two',
-      });
+      await expectBuild(graph, {'main.out': 'one,two'});
 
       graph.addAsset(Key('two.txt'), 'changed');
-      await expectBuild(graph, {
-        'main.out': 'one,changed',
-      });
+      await expectBuild(graph, {'main.out': 'one,changed'});
     });
 
     test('rebuilds builder that read affected build as an input', () async {
-      var graph = Graph([
-        CapitalizeBuilder(),
-        IncludeBuilder(),
-      ]);
+      var graph = Graph([CapitalizeBuilder(), IncludeBuilder()]);
 
       graph.addAsset(Key('one.txt'), 'one');
       graph.addAsset(Key('main.inc'), 'one.cap');
-      await expectBuild(graph, {
-        'one.cap': 'ONE',
-        'main.out': 'ONE',
-      });
+      await expectBuild(graph, {'one.cap': 'ONE', 'main.out': 'ONE'});
 
       graph.addAsset(Key('one.txt'), 'changed');
-      await expectBuild(graph, {
-        'one.cap': 'CHANGED',
-        'main.out': 'CHANGED',
-      });
+      await expectBuild(graph, {'one.cap': 'CHANGED', 'main.out': 'CHANGED'});
     });
 
     test('does not rebuild if the source is unchanged', () async {
-      var graph = Graph([
-        CapitalizeBuilder(),
-      ]);
+      var graph = Graph([CapitalizeBuilder()]);
 
       graph.addAsset(Key('one.txt'), 'one');
-      await expectBuild(graph, {
-        'one.cap': 'ONE',
-      });
+      await expectBuild(graph, {'one.cap': 'ONE'});
 
       graph.addAsset(Key('one.txt'), 'one'); // Same.
       await expectBuild(graph, {});
     });
 
     test('does not rebuild if a produced output is unchanged', () async {
-      var graph = Graph([
-        CapitalizeBuilder(),
-        DuplicateBuilder(),
-      ]);
+      var graph = Graph([CapitalizeBuilder(), DuplicateBuilder()]);
 
       graph.addAsset(Key('one.txt'), 'one');
-      await expectBuild(graph, {
-        'one.cap': 'ONE',
-        'one.dup': 'ONEONE',
-      });
+      await expectBuild(graph, {'one.cap': 'ONE', 'one.dup': 'ONEONE'});
 
       graph.addAsset(Key('one.txt'), 'OnE');
       await expectBuild(graph, {
@@ -258,16 +188,11 @@ void main() {
       graph.removeAsset(Key('one.txt'));
       await expectBuild(graph, {});
 
-      expectAssets(graph, {
-        'two.txt': 'two',
-      });
+      expectAssets(graph, {'two.txt': 'two'});
     });
 
     test('removes builders built from it', () async {
-      var graph = Graph([
-        CapitalizeBuilder(),
-        DuplicateBuilder(),
-      ]);
+      var graph = Graph([CapitalizeBuilder(), DuplicateBuilder()]);
 
       graph.addAsset(Key('one.txt'), 'one');
       graph.addAsset(Key('two.txt'), 'two');
@@ -275,7 +200,7 @@ void main() {
         'one.cap': 'ONE',
         'one.dup': 'ONEONE',
         'two.cap': 'TWO',
-        'two.dup': 'TWOTWO'
+        'two.dup': 'TWOTWO',
       });
 
       graph.removeAsset(Key('one.txt'));
@@ -289,9 +214,7 @@ void main() {
     });
 
     test('rebuilds group builders built from it', () async {
-      var graph = Graph([
-        MergeBuilder(),
-      ]);
+      var graph = Graph([MergeBuilder()]);
 
       graph.addAsset(Key('one.txt'), '1');
       graph.addAsset(Key('two.txt'), '2');
@@ -302,9 +225,7 @@ void main() {
       });
 
       graph.removeAsset(Key('three.txt'));
-      await expectBuild(graph, {
-        't.mer': 'two.txt:2',
-      });
+      await expectBuild(graph, {'t.mer': 'two.txt:2'});
 
       expectAssets(graph, {
         'one.txt': '1',
@@ -369,7 +290,7 @@ class IncludeBuilder extends Builder<String> {
   @override
   Future<void> build(BuildContext context, Key key, String string) async {
     var results = [
-      for (var line in string.split(',')) context.input<String>(Key(line))
+      for (var line in string.split(',')) context.input<String>(Key(line)),
     ];
 
     context.output(key.changeExtension('out'), results.join(','));
@@ -386,7 +307,10 @@ class MergeBuilder extends GroupBuilder<String> {
 
   @override
   Future<void> build(
-      BuildContext context, Key key, Map<Key, Object> strings) async {
+    BuildContext context,
+    Key key,
+    Map<Key, Object> strings,
+  ) async {
     var keys = strings.keys.toList();
     keys.sort((a, b) => a.toString().compareTo(b.toString()));
     var results = [for (var key in keys) '$key:${strings[key]}'];

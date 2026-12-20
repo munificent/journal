@@ -4,8 +4,8 @@ import 'package:betwixt/betwixt.dart';
 import 'package:journal/src/markdown.dart';
 import 'package:minibuild/minibuild.dart';
 
-import '../model/template.dart';
 import '../model/post.dart';
+import '../model/template.dart';
 
 /// Builds a page containing all code snippets.
 class CodePageBuilder extends GroupBuilder<Post> {
@@ -16,7 +16,10 @@ class CodePageBuilder extends GroupBuilder<Post> {
 
   @override
   Future<void> build(
-      BuildContext context, Key key, Map<Key, Post> posts) async {
+    BuildContext context,
+    Key key,
+    Map<Key, Post> posts,
+  ) async {
     var sorted = posts.values.toList();
     sorted.sort((a, b) => a.url.compareTo(b.url));
 
@@ -35,7 +38,7 @@ class CodePageBuilder extends GroupBuilder<Post> {
             inCode = false;
             snippets.add({
               'language': language,
-              'code': renderMarkdown(context, snippetLines)
+              'code': renderMarkdown(context, snippetLines),
             });
             snippetLines.clear();
           }
@@ -50,17 +53,18 @@ class CodePageBuilder extends GroupBuilder<Post> {
       }
 
       if (snippets.isNotEmpty) {
-        codePosts.add({
-          'post': post,
-          'snippets': snippets,
-        });
+        codePosts.add({'post': post, 'snippets': snippets});
       }
     }
 
-    var postTemplate =
-        context.input<Template>(Key('betwixt/asset/template/all_code.html'));
-    var html = await renderTemplate(postTemplate, context,
-        data: {'code_posts': codePosts});
+    var postTemplate = context.input<Template>(
+      Key('betwixt/asset/template/all_code.html'),
+    );
+    var html = await renderTemplate(
+      postTemplate,
+      context,
+      data: {'code_posts': codePosts},
+    );
     context.output(key, html);
   }
 }

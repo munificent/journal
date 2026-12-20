@@ -9,13 +9,7 @@ class Key {
   Key(this._key);
 
   factory Key.join(Object part1, Object part2, [Object? part3, Object? part4]) {
-    var parts = [
-      part1,
-      part2,
-      if (part3 != null) part3,
-      if (part4 != null) part4,
-    ];
-
+    var parts = [part1, part2, ?part3, ?part4];
     return Key(p.url.joinAll(parts.map((part) => part.toString())));
   }
 

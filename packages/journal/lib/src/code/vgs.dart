@@ -18,9 +18,10 @@ Language makeVgsLanguage() {
   });
 
   language.keywords(
-      Category.keyword,
-      'and break case continue def do each else end for if in is match or rec '
-      'return then val var while');
+    Category.keyword,
+    'and break case continue def do each else end for if in is match or rec '
+    'return then val var while',
+  );
 
   // For the post talking about access modifiers.
   language.keywords(Category.keyword, 'def_ rec_ val_ var_');

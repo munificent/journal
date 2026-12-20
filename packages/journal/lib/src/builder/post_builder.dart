@@ -6,13 +6,13 @@ import '../model/post.dart';
 /// Converts a Markdown file in the post directory to a [Post] object.
 class PostBuilder extends Builder<StringAsset> {
   static final _metadataPattern = RegExp(r'^(\w+):\s*(.*)$');
-  static final _titlePattern =
-      RegExp(r'^asset/post/(\d{4})-(\d\d)-(\d\d)-([a-z0-9-.]+)\.md$');
+  static final _titlePattern = RegExp(
+    r'^asset/post/(\d{4})-(\d\d)-(\d\d)-([a-z0-9-.]+)\.md$',
+  );
 
   final bool _includeTestPages;
 
-  PostBuilder({bool includeTestPages = false})
-      : _includeTestPages = includeTestPages;
+  PostBuilder({this._includeTestPages = false});
 
   /// Match Markdown files in the static directory.
   @override
@@ -21,11 +21,15 @@ class PostBuilder extends Builder<StringAsset> {
 
   @override
   Future<void> build(
-      BuildContext context, Key key, StringAsset markdownFile) async {
+    BuildContext context,
+    Key key,
+    StringAsset markdownFile,
+  ) async {
     var match = _titlePattern.firstMatch(key.toString());
     if (match == null) {
-      context
-          .error('Post filename should look like "1234-56-78-post-title.md".');
+      context.error(
+        'Post filename should look like "1234-56-78-post-title.md".',
+      );
       return;
     }
 
@@ -70,8 +74,10 @@ class PostBuilder extends Builder<StringAsset> {
                 tags.sort();
 
               default:
-                context.error('Unknown frontmatter metadata key "$key" '
-                    'on line ${i + 1}:\n$line');
+                context.error(
+                  'Unknown frontmatter metadata key "$key" '
+                  'on line ${i + 1}:\n$line',
+                );
             }
           } else {
             context.error('Unparseable frontmatter on line ${i + 1}:\n$line');
@@ -93,8 +99,15 @@ class PostBuilder extends Builder<StringAsset> {
 
     var postKey = Key.join('post', key.basenameWithoutExtension);
     context.output(
-        postKey,
-        Post(DateTime(year, month, day), title, titleUri, tags, contentLines,
-            html));
+      postKey,
+      Post(
+        DateTime(year, month, day),
+        title,
+        titleUri,
+        tags,
+        contentLines,
+        html,
+      ),
+    );
   }
 }

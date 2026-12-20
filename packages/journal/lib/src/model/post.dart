@@ -29,8 +29,14 @@ class Post implements TemplateData {
   /// The rendered HTML from the Markdown.
   final String html;
 
-  Post(this.date, this.title, this.titleUrl, this.tags, this.contents,
-      this.html);
+  Post(
+    this.date,
+    this.title,
+    this.titleUrl,
+    this.tags,
+    this.contents,
+    this.html,
+  );
 
   @override
   FutureOr<Object?> lookup(String property) {

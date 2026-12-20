@@ -14,7 +14,10 @@ class TagBuilder extends GroupBuilder<Post> {
 
   @override
   Future<void> build(
-      BuildContext context, Key key, Map<Key, Post> posts) async {
+    BuildContext context,
+    Key key,
+    Map<Key, Post> posts,
+  ) async {
     var keys = posts.keys.toList();
     keys.sort((a, b) => posts[b]!.date.compareTo(posts[a]!.date));
     context.output(key, Tag(key.basename, keys));

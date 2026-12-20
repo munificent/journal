@@ -10,43 +10,61 @@ Language makeMagpie1Language() {
   _literalRules(language);
 
   // Function types.
-  language.capture(r'(\bfn\b)( +)(\()', [
-    Category.keyword,
+  language
+      .capture(r'(\bfn\b)( +)(\()', [
+        Category.keyword,
+        Category.whitespace,
+        Category.punctuation,
+      ])
+      .push('fn type');
+  language
+      .capture('(\\bfn\\b)( +)($identifier)( +)(\\()', [
+        Category.keyword,
+        Category.whitespace,
+        Category.typeName,
+        Category.whitespace,
+        Category.punctuation,
+      ])
+      .push('fn type');
+  language
+      .capture(r'(->)( +)(\()', [
+        Category.operator,
+        Category.whitespace,
+        Category.punctuation,
+      ])
+      .push('fn type');
+  language.capture('(->)( +)($identifier)', [
+    Category.operator,
     Category.whitespace,
-    Category.punctuation
-  ]).push('fn type');
-  language.capture('(\\bfn\\b)( +)($identifier)( +)(\\()', [
+    Category.typeName,
+  ]);
+
+  language.capture('(\\bstruct\\b)( +)($capsIdentifier)', [
     Category.keyword,
     Category.whitespace,
     Category.typeName,
-    Category.whitespace,
-    Category.punctuation
-  ]).push('fn type');
-  language.capture(r'(->)( +)(\()', [
-    Category.operator,
-    Category.whitespace,
-    Category.punctuation
-  ]).push('fn type');
-  language.capture('(->)( +)($identifier)',
-      [Category.operator, Category.whitespace, Category.typeName]);
-
-  language.capture('(\\bstruct\\b)( +)($capsIdentifier)',
-      [Category.keyword, Category.whitespace, Category.typeName]);
+  ]);
 
   language.keywords(
-      Category.keyword,
-      'and as def do else end extend false fn for if import interface is let '
-      'or return struct then this true var while with');
+    Category.keyword,
+    'and as def do else end extend false fn for if import interface is let '
+    'or return struct then this true var while with',
+  );
 
   // Adjacent identifiers are typed declarations.
-  language.capture('($identifier)($ss)($capsIdentifier)',
-      [Category.identifier, Category.whitespace, Category.typeName]);
+  language.capture('($identifier)($ss)($capsIdentifier)', [
+    Category.identifier,
+    Category.whitespace,
+    Category.typeName,
+  ]);
 
   language.regExp(identifier, Category.identifier);
 
   // Uses "'" for type arguments.
-  language.capture(
-      "(')($capsIdentifier)", [Category.punctuation, Category.typeName]);
+  language.capture("(')($capsIdentifier)", [
+    Category.punctuation,
+    Category.typeName,
+  ]);
 
   // One post uses "<foo>" as a metasyntax, so treat it specially.
   language.regExp('<$identifier>', Category.metasyntax);
@@ -75,10 +93,11 @@ Language makeMagpieLanguage() {
   language.regExp(r'\btrue\?', Category.identifier);
 
   language.keywords(
-      Category.keyword,
-      'and as async case catch class def defclass do else end extend false fn '
-      'for if import interface in is it let loop match nothing null or return '
-      'shared struct then this true try val var while with');
+    Category.keyword,
+    'and as async case catch class def defclass do else end extend false fn '
+    'for if import interface in is it let loop match nothing null or return '
+    'shared struct then this true try val var while with',
+  );
 
   // Hack: These are not real keywords in Magpie, but a couple of posts use
   // Magpie as pseudo-code.

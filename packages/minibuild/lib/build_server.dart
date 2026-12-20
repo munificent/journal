@@ -31,11 +31,11 @@ class BuildServer {
   /// starts. This lets us batch file changes together.
   Timer? _changeDebounce;
 
-  BuildServer(
-      {this.sourceDirectories = const [],
-      this.buildDirectory = 'build',
-      required List<BuilderBase> builders})
-      : _graph = Graph(builders);
+  BuildServer({
+    this.sourceDirectories = const [],
+    this.buildDirectory = 'build',
+    required List<BuilderBase> builders,
+  }) : _graph = Graph(builders);
 
   Future<void> initialize() async {
     if (sourceDirectories.isNotEmpty) await _scanFiles();
@@ -72,24 +72,26 @@ class BuildServer {
     for (var key in built) {
       if (!key.isWithin(buildDirectory)) continue;
 
-      futures.add(_pool.withResource(() async {
-        var path = p.fromUri(key.toString());
-        await Directory(p.dirname(path)).create(recursive: true);
+      futures.add(
+        _pool.withResource(() async {
+          var path = p.fromUri(key.toString());
+          await Directory(p.dirname(path)).create(recursive: true);
 
-        switch (_graph.assets[key]) {
-          case BinaryAsset asset:
-            await File(path).writeAsBytes(await asset.readBytes());
-            written++;
-          case StringAsset asset:
-            await File(path).writeAsString(await asset.readString());
-            written++;
-          case String string:
-            await File(path).writeAsString(string);
-            written++;
-          case var other:
-            print("Don't know how to write '$path' (${other.runtimeType}).");
-        }
-      }));
+          switch (_graph.assets[key]) {
+            case BinaryAsset asset:
+              await File(path).writeAsBytes(await asset.readBytes());
+              written++;
+            case StringAsset asset:
+              await File(path).writeAsString(await asset.readString());
+              written++;
+            case String string:
+              await File(path).writeAsString(string);
+              written++;
+            case var other:
+              print("Don't know how to write '$path' (${other.runtimeType}).");
+          }
+        }),
+      );
     }
 
     await Future.wait(futures);
@@ -99,8 +101,10 @@ class BuildServer {
       var assets = built.length == 1 ? 'asset' : 'assets';
       var files = written == 1 ? 'file' : 'files';
 
-      print('Generated ${built.length} $assets and wrote $written $files in '
-          '${elapsed / 1000}s');
+      print(
+        'Generated ${built.length} $assets and wrote $written $files in '
+        '${elapsed / 1000}s',
+      );
     }
   }
 
@@ -176,10 +180,13 @@ class BuildServer {
         print("don't know how to serve $assetPath (${assetPath.runtimeType})");
       }
 
-      return shelf.Response.ok(contents, headers: {
-        // TODO: Handle unknown extension.
-        HttpHeaders.contentTypeHeader: mimeFromExtension(extension)!
-      });
+      return shelf.Response.ok(
+        contents,
+        headers: {
+          // TODO: Handle unknown extension.
+          HttpHeaders.contentTypeHeader: mimeFromExtension(extension)!,
+        },
+      );
     } else {
       print('${request.method} Not found: ${request.url} ($assetPath)');
       return shelf.Response.notFound('Could not find "$assetPath".');

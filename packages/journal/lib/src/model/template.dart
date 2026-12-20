@@ -10,8 +10,14 @@ import 'tag_set.dart';
 /// even though no input has changed.
 late final _buildDate = DateTime.now();
 
-Future<String> renderTemplate(Template template, BuildContext context,
-    {Key? postKey, Post? post, Tag? tag, Map<String, Object?>? data}) async {
+Future<String> renderTemplate(
+  Template template,
+  BuildContext context, {
+  Key? postKey,
+  Post? post,
+  Tag? tag,
+  Map<String, Object?>? data,
+}) async {
   Object? getProperty(String property) {
     switch (property) {
       case 'build_date':
@@ -44,7 +50,7 @@ Future<String> renderTemplate(Template template, BuildContext context,
         var tags = tagSet.tags.toList();
         tags.sort();
         var tagMaps = [
-          for (var tag in tags) {'name': tag, 'count': tagSet.postCount(tag)}
+          for (var tag in tags) {'name': tag, 'count': tagSet.postCount(tag)},
         ];
 
         return tagMaps;
@@ -59,8 +65,10 @@ Future<String> renderTemplate(Template template, BuildContext context,
     }
   }
 
-  return await template.render(getProperty,
-      reporter: MinibuildErrorReporter(context));
+  return await template.render(
+    getProperty,
+    reporter: MinibuildErrorReporter(context),
+  );
 }
 
 /// A Betwixt error reporter that plumbs the error through to Minibuild.

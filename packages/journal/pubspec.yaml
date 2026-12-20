@@ -1,7 +1,7 @@
 name: journal
 description: The static site generator for journal.stuffwithstuff.com.
 environment:
-  sdk: '^3.0.0'
+  sdk: '^3.13.0'
 dependencies:
   betwixt: any
   charcode: ^1.2.0

@@ -116,7 +116,7 @@ class Graph {
   /// Stores any outputs produced by the build and uses [previousNode] to
   /// determine which outputs have actually changed.
   Future<void> _buildNode(_BuildNode? previousNode, _BuildNode node) async {
-    var context = BuildContext(this, node);
+    var context = BuildContext._(this, node);
 
     try {
       await node.builder._build(context, node.group, node.declaredInputs);
@@ -185,7 +185,10 @@ abstract class Builder<I> extends BuilderBase {
 
   @override
   Future<void> _build(
-      BuildContext context, Key key, Map<Key, Object> inputs) async {
+    BuildContext context,
+    Key key,
+    Map<Key, Object> inputs,
+  ) async {
     await build(context, key, inputs.values.single as I);
   }
 
@@ -210,7 +213,10 @@ abstract class GroupBuilder<I> extends BuilderBase {
 
   @override
   Future<void> _build(
-      BuildContext context, Key key, Map<Key, Object> inputs) async {
+    BuildContext context,
+    Key key,
+    Map<Key, Object> inputs,
+  ) async {
     await build(context, key, Map<Key, I>.from(inputs));
   }
 
@@ -253,7 +259,7 @@ class BuildContext {
   final Graph _graph;
   final _BuildNode _node;
 
-  BuildContext(this._graph, this._node);
+  BuildContext._(this._graph, this._node);
 
   /// Gets the asset of type [T] with [key].
   T input<T extends Object>(Key key) {
@@ -298,15 +304,23 @@ class BuildContext {
 
   /// Reports a fatal error.
   void error(String message) {
-    print(term.red('ERROR ${_node.group} (${_node.builder.runtimeType}):\n'
-        '${_indentLines(message)}'));
+    print(
+      term.red(
+        'ERROR ${_node.group} (${_node.builder.runtimeType}):\n'
+        '${_indentLines(message)}',
+      ),
+    );
     // TODO: Should cause this build's output to be discarded.
   }
 
   void _uncaughtException(Object exception, StackTrace stackTrace) {
     var chain = Chain.forTrace(stackTrace).terse.toString().trim();
-    print(term.red('ERROR ${_node.group} (${_node.builder.runtimeType}) '
-        'uncaught exception:\n  $exception\n${_indentLines(chain)}'));
+    print(
+      term.red(
+        'ERROR ${_node.group} (${_node.builder.runtimeType}) '
+        'uncaught exception:\n  $exception\n${_indentLines(chain)}',
+      ),
+    );
     // TODO: Should cause this build's output to be discarded.
   }
 
@@ -349,5 +363,6 @@ class WrongInputTypeException implements Exception {
 
   @override
   toString() =>
-      'Input $key had type ${asset.runtimeType} ' 'but expected $expectedType.';
+      'Input $key had type ${asset.runtimeType} '
+      'but expected $expectedType.';
 }

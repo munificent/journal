@@ -13,16 +13,23 @@ class TemplateBuilder extends Builder<StringAsset> {
 
   @override
   Future<void> build(
-      BuildContext context, Key key, StringAsset htmlFile) async {
+    BuildContext context,
+    Key key,
+    StringAsset htmlFile,
+  ) async {
     Future<String> readInclude(String name) {
       var includeSource = context.input<StringAsset>(
-          Key.join('asset', 'template_include', '$name.html'));
+        Key.join('asset', 'template_include', '$name.html'),
+      );
       return includeSource.readString();
     }
 
     var template = await Template.compile(
-        await htmlFile.readString(), key.toString(),
-        loader: readInclude, reporter: MinibuildErrorReporter(context));
+      await htmlFile.readString(),
+      key.toString(),
+      loader: readInclude,
+      reporter: MinibuildErrorReporter(context),
+    );
 
     if (template != null) {
       context.output(Key.join('betwixt', key), template);

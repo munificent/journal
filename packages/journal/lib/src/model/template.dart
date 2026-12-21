@@ -8,7 +8,7 @@ import 'tag_set.dart';
 
 /// Make the build date final so that the output doesn't spontaneously change
 /// even though no input has changed.
-late final _buildDate = DateTime.now();
+final _buildDate = DateTime.now();
 
 Future<String> renderTemplate(
   Template template,

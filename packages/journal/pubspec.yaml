@@ -8,8 +8,7 @@ dependencies:
   chromatophore: any
   collection: ^1.15.0
   markdown: ^7.4.0
-  percolator:
-    path: ../percolator # TODO: Make normal dependency.
+  percolator: any
   sass: ^1.93.2
   source_span: any
   typographic_markdown: any

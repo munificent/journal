@@ -1,5 +1,5 @@
 import 'package:betwixt/betwixt.dart';
-import 'package:minibuild/minibuild.dart';
+import 'package:percolator/percolator.dart';
 
 import '../model/template.dart';
 
@@ -28,7 +28,7 @@ class TemplateBuilder extends Builder<StringAsset> {
       await htmlFile.readString(),
       key.toString(),
       loader: readInclude,
-      reporter: MinibuildErrorReporter(context),
+      reporter: PercolatorErrorReporter(context),
     );
 
     if (template != null) {

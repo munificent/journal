@@ -1,4 +1,4 @@
-name: minibuild
+name: percolator
 description: A simple in-memory incremental build graph thing.
 environment:
   sdk: ^3.13.0

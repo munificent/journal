@@ -1,5 +1,5 @@
 import 'package:betwixt/betwixt.dart';
-import 'package:minibuild/minibuild.dart';
+import 'package:percolator/percolator.dart';
 import 'package:source_span/source_span.dart';
 
 import '../model/post.dart';
@@ -67,15 +67,15 @@ Future<String> renderTemplate(
 
   return await template.render(
     getProperty,
-    reporter: MinibuildErrorReporter(context),
+    reporter: PercolatorErrorReporter(context),
   );
 }
 
-/// A Betwixt error reporter that plumbs the error through to Minibuild.
-class MinibuildErrorReporter implements ErrorReporter {
+/// A Betwixt error reporter that plumbs the error through to package:percolator/.
+class PercolatorErrorReporter implements ErrorReporter {
   final BuildContext _context;
 
-  MinibuildErrorReporter(this._context);
+  PercolatorErrorReporter(this._context);
 
   @override
   void report(SourceSpan span, String message) {

@@ -1,4 +1,4 @@
-import 'package:minibuild/minibuild.dart';
+import 'package:percolator/percolator.dart';
 import 'package:sass/sass.dart' as sass;
 
 /// Compiles SCSS files to CSS.

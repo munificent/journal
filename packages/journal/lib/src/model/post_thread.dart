@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:minibuild/minibuild.dart';
+import 'package:percolator/percolator.dart';
 
 /// The lists of posts in newest to oldest order.
 class PostThread {

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:betwixt/betwixt.dart';
 import 'package:journal/src/markdown.dart';
-import 'package:minibuild/minibuild.dart';
+import 'package:percolator/percolator.dart';
 
 import '../model/post.dart';
 import '../model/template.dart';

@@ -11,7 +11,7 @@ import 'package:journal/src/builder/tag_page_builder.dart';
 import 'package:journal/src/builder/tag_set_builder.dart';
 import 'package:journal/src/builder/template_builder.dart';
 import 'package:journal/src/builder/template_page_builder.dart';
-import 'package:minibuild/build_server.dart';
+import 'package:percolator/build_server.dart';
 
 Future<void> main(List<String> arguments) async {
   var isServing = arguments.contains('--serve');

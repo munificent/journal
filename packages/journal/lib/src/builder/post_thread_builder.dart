@@ -1,4 +1,4 @@
-import 'package:minibuild/minibuild.dart';
+import 'package:percolator/percolator.dart';
 
 import '../model/post.dart';
 import '../model/post_thread.dart';

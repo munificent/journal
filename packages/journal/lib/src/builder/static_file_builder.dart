@@ -1,4 +1,4 @@
-import 'package:minibuild/minibuild.dart';
+import 'package:percolator/percolator.dart';
 
 class StaticFileBuilder extends Builder<BinaryAsset> {
   /// Match files in the static directory not matched by other builders.

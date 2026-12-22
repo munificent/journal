@@ -305,13 +305,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.1"
-  minibuild:
-    dependency: "direct main"
-    description:
-      path: "../minibuild"
-      relative: true
-    source: path
-    version: "0.0.0"
   native_stack_traces:
     dependency: transitive
     description:
@@ -360,6 +353,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.9.1"
+  percolator:
+    dependency: "direct main"
+    description:
+      path: "../percolator"
+      relative: true
+    source: path
+    version: "0.0.0"
   petitparser:
     dependency: transitive
     description:

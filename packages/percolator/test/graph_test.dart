@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:minibuild/minibuild.dart';
+import 'package:percolator/percolator.dart';
 import 'package:test/test.dart';
 
 void main() {

@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:minibuild/minibuild.dart';
+import 'package:percolator/percolator.dart';
 
 /// All of the tags and their post counts.
 class TagSet {
